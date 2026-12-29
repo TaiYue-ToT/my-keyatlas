@@ -578,10 +578,10 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 /* ===== OnePlus 15T (6.32" 2640x1216, 1.1mm narrow bezels, 165Hz) Adaptation ===== */
 @media (max-width: 440px) {
   .app-shell {
-    padding: 0 14px 98px;
+    padding: 0 16px calc(108px + env(safe-area-inset-bottom));
   }
   .top-app-bar {
-    padding-top: max(14px, env(safe-area-inset-top));
+    padding-top: max(12px, env(safe-area-inset-top));
     padding-bottom: 6px;
   }
   .headline-block { margin: 2px 0 12px; }
@@ -599,12 +599,22 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
     padding: 0 18px;
   }
   .m3-navbar {
-    bottom: max(16px, env(safe-area-inset-bottom));
-    padding: 5px;
-    gap: 2px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: calc(100% - 28px);
+    max-width: 392px;
+    padding: 6px;
+    gap: 4px;
   }
-  .m3-nav-item { height: 40px; padding: 0 9px; font-size: 12px; gap: 4px; }
-  .m3-nav-item.active { padding: 0 12px; }
+  .m3-nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    height: 54px;
+    padding: 4px 2px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .m3-nav-item.active { padding: 4px 2px; }
 }
 .id-card, .list-item, .m3-nav-item, .m3-fab, .g-node {
   will-change: transform, opacity;
@@ -781,37 +791,41 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
 /* ===== MD3 Expressive Floating Dock ===== */
 .m3-navbar {
   position: fixed;
-  bottom: max(18px, env(safe-area-inset-bottom));
+  bottom: max(16px, env(safe-area-inset-bottom));
   left: 50%; transform: translateX(-50%);
   z-index: 35;
-  display: inline-flex; align-items: center; gap: 4px;
+  width: min(calc(100% - 32px), 392px);
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
   padding: 6px;
   border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--md-surface-lowest) 88%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--md-outline-variant);
+  background: color-mix(in srgb, var(--md-surface-lowest) 92%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 70%, transparent);
   box-shadow: var(--elev-3);
 }
 .m3-nav-item {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 44px; padding: 0 14px;
+  flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  height: 54px; padding: 4px 2px;
   border-radius: var(--r-full);
   color: var(--md-on-surface-variant);
-  font-size: 13px; font-weight: 600;
+  font-size: 11px; font-weight: 600; line-height: 1.1;
   white-space: nowrap;
-  transition: background 220ms var(--ease-emp), color 220ms, padding 220ms var(--ease-emp);
+  transition: background 220ms var(--ease-emp), color 220ms, transform 140ms;
 }
 .m3-nav-pill {
   display: grid; place-items: center;
   width: 22px; height: 22px;
 }
 .m3-nav-item:hover { background: var(--md-state-hover); color: var(--md-on-surface); }
+.m3-nav-item:active { transform: scale(0.95); }
 .m3-nav-item.active {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
   font-weight: 700;
-  padding: 0 18px;
+  padding: 4px 2px;
 }
 
 /* ===== MD3 Menu Surface (Overflow ...) ===== */
@@ -1474,6 +1488,9 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
     const subT = document.getElementById('themeModeSub');
     if (subT) subT.textContent = state.theme === 'dark' ? '当前：深色' : '当前：浅色';
     document.querySelectorAll('.seed-dot').forEach(d => d.classList.toggle('active', d.dataset.seed === state.seed));
+    if (window.KeyAtlasNative && typeof window.KeyAtlasNative.setTheme === 'function') {
+      try { window.KeyAtlasNative.setTheme(state.theme); } catch (e) {}
+    }
   }
   document.getElementById('swTheme').addEventListener('click', (e) => {
     const next = state.theme === 'light' ? 'dark' : 'light';
