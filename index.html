@@ -362,8 +362,12 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 .carousel-track {
   display: flex; gap: 12px; overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 4px 2px 18px;
-  margin: 0 -2px;
+  scroll-padding-inline: 20px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  padding: 6px 20px 18px;
+  margin: 0 -20px;
   scrollbar-width: none;
 }
 .carousel-track::-webkit-scrollbar { display: none; }
@@ -382,9 +386,11 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 
 .id-card {
   position: relative;
-  flex: 0 0 84%;
-  min-height: 182px;
+  flex: 0 0 100%;
+  max-width: 100%;
+  min-height: 184px;
   scroll-snap-align: center;
+  scroll-snap-stop: always;
   border-radius: var(--r-xl);
   padding: 20px;
   color: #FFFFFF;
@@ -392,7 +398,7 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
   overflow: hidden;
   background-size: cover; background-position: center;
   box-shadow: 0 12px 26px -6px var(--glow, rgba(27, 110, 243, 0.28)), 0 2px 6px rgba(0, 0, 0, 0.08);
-  transition: transform 200ms var(--ease-emp);
+  transform: translateZ(0);
   cursor: pointer;
 }
 .id-card::before {
@@ -443,15 +449,17 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 
 /* Dashed Ghost Add Card */
 .ghost-card {
-  flex: 0 0 54%; min-height: 182px;
+  flex: 0 0 100%; min-height: 184px;
   scroll-snap-align: center;
+  scroll-snap-stop: always;
   border-radius: var(--r-xl);
   border: 1.5px dashed var(--md-outline-variant);
   background: var(--md-surface-low);
   color: var(--md-on-surface-variant);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   font-size: 13.5px; font-weight: 600;
-  transition: all 180ms var(--ease-emp);
+  transform: translateZ(0);
+  transition: background 180ms var(--ease-emp), border-color 180ms;
 }
 .ghost-card:hover { border-color: var(--md-primary); color: var(--md-primary); background: var(--md-primary-container); }
 
@@ -586,10 +594,16 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
   }
   .headline-block { margin: 2px 0 12px; }
   .m3-display { font-size: 28px; }
-  .id-card {
-    flex: 0 0 88%;
-    min-height: 168px;
-    padding: 17px 18px;
+  .carousel-track {
+    margin: 0 -16px;
+    padding: 6px 16px 18px;
+    scroll-padding-inline: 16px;
+    gap: 12px;
+  }
+  .id-card, .ghost-card {
+    flex: 0 0 100%;
+    min-height: 178px;
+    padding: 18px 20px;
   }
   .ic-addr { font-size: 17px; }
   .m3-fab {
@@ -1612,6 +1626,19 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
     const c = e.target.closest('.id-card');
     if (c) { activeCardId = c.dataset.cid; renderWallet(); }
   });
+  let carRaf = 0;
+  document.getElementById('walletCarousel').addEventListener('scroll', (e) => {
+    if (carRaf) return;
+    carRaf = requestAnimationFrame(() => {
+      carRaf = 0;
+      const el = e.target;
+      const w = el.clientWidth;
+      if (!w) return;
+      const idx = Math.round(el.scrollLeft / (w - 20));
+      const dots = document.querySelectorAll('#carouselDots .c-dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    });
+  }, { passive: true });
   document.getElementById('boundTray').addEventListener('click', (e) => {
     if (e.target.closest('#btnTrayAddTile')) return openAppSheet();
     const t = e.target.closest('[data-edit]');
