@@ -1202,7 +1202,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
   <div class="m3-sheet" role="dialog" aria-modal="true">
     <div class="sheet-handle"></div>
     <div class="sheet-head">
-      <div class="sheet-title">新身份卡</div>
+      <div class="sheet-title" id="idSheetTitle">新身份卡</div>
       <button class="m3-icon-btn" data-close="sheetId" aria-label="关闭">✕</button>
     </div>
 
@@ -1451,7 +1451,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
   let picked = new Set();
   let editingId = null;
   let revealed = new Set();
-  let formSkin = 'ocean', formType = 'email', formBg = '';
+  let formSkin = 'ocean', formType = 'email', formBg = '', editingCardId = null;
   let graphSel = null, graphFocus = false;
   let undoBuf = null, snackTmr = null, clipTmr = null, confCb = null;
   const genOpts = { upper: true, lower: true, num: true, sym: true };
@@ -1614,6 +1614,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
             </div>
             <div class="ic-btns">
               <button class="ic-pill-btn" data-cact="copy" data-val="${esc(c.addr)}" title="复制">${SVG.copy}</button>
+              <button class="ic-pill-btn" data-cact="edit" data-cid="${esc(c.id)}" title="编辑">${SVG.edit}</button>
               <button class="ic-pill-btn" data-cact="del" data-cid="${esc(c.id)}" title="删除">${SVG.trash}</button>
             </div>
           </div>
@@ -1654,6 +1655,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     if (a) {
       e.stopPropagation();
       if (a.dataset.cact === 'copy') copy(a.dataset.val, '身份地址', false);
+      if (a.dataset.cact === 'edit') openEditId(a.dataset.cid);
       if (a.dataset.cact === 'del') delIdentity(a.dataset.cid);
       return;
     }
@@ -1669,7 +1671,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
       const w = el.clientWidth;
       if (!w) return;
       const idx = Math.round(el.scrollLeft / (w - 20));
-      const dots = document.querySelectorAll('#carouselDots .c-dot');
+      const dots = document.querySelectorAll('#carouselDots .dot');
       dots.forEach((d, i) => d.classList.toggle('active', i === idx));
     });
   }, { passive: true });
@@ -1905,11 +1907,31 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
   }
   function openIdSheet(type = 'email') {
     closeMenu();
+    editingCardId = null;
     formType = type; formSkin = type === 'phone' ? 'bay' : type === 'social' ? 'lime' : 'ocean';
     formBg = '';
+    document.getElementById('idSheetTitle').textContent = '新身份卡';
+    document.getElementById('btnSaveId').textContent = '创建身份卡';
     document.getElementById('inpIdAddr').value = '';
     document.getElementById('inpIdLabel').value = '';
     document.getElementById('inpIdNote').value = '';
+    document.querySelectorAll('#idTypeSeg .m3-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.t === formType));
+    renderSkins(); syncPrev();
+    document.getElementById('sheetId').classList.add('open');
+  }
+  function openEditId(id) {
+    const obj = state.identities.find(i => i.id === id);
+    if (!obj) return;
+    closeMenu();
+    editingCardId = obj.id;
+    formType = obj.type || 'email';
+    formSkin = obj.skin || 'ocean';
+    formBg = obj.bg || '';
+    document.getElementById('idSheetTitle').textContent = '编辑身份卡';
+    document.getElementById('btnSaveId').textContent = '保存修改';
+    document.getElementById('inpIdAddr').value = obj.addr || '';
+    document.getElementById('inpIdLabel').value = obj.label || '';
+    document.getElementById('inpIdNote').value = obj.note || '';
     document.querySelectorAll('#idTypeSeg .m3-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.t === formType));
     renderSkins(); syncPrev();
     document.getElementById('sheetId').classList.add('open');
@@ -1936,9 +1958,21 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
   };
   document.getElementById('btnSaveId').onclick = () => {
     const addr = document.getElementById('inpIdAddr').value.trim();
-    const label = document.getElementById('inpIdLabel').value.trim() || (formType === 'phone' ? '手机卡' : '新邮箱');
+    const label = document.getElementById('inpIdLabel').value.trim() || (formType === 'phone' ? '手机卡' : formType === 'social' ? '社交账号' : '新邮箱');
     if (!addr) return snack('请填写地址、号码或账号');
-    const obj = { id: uid('id'), type: formType, label, addr, skin: formSkin, bg: formBg, note: document.getElementById('inpIdNote').value.trim() };
+    const note = document.getElementById('inpIdNote').value.trim();
+    if (editingCardId) {
+      const idx = state.identities.findIndex(i => i.id === editingCardId);
+      if (idx !== -1) {
+        state.identities[idx] = { ...state.identities[idx], type: formType, label, addr, skin: formSkin, bg: formBg, note };
+        walletTab = formType; activeCardId = editingCardId;
+      }
+      editingCardId = null;
+      save(); document.getElementById('sheetId').classList.remove('open'); renderWallet(); renderVault(); renderGraph();
+      snack(`已更新「${label}」`);
+      return;
+    }
+    const obj = { id: uid('id'), type: formType, label, addr, skin: formSkin, bg: formBg, note };
     state.identities.push(obj); walletTab = formType; activeCardId = obj.id;
     save(); document.getElementById('sheetId').classList.remove('open'); renderWallet(); renderGraph();
     snack(`已创建「${label}」`);
