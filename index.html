@@ -490,6 +490,29 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 .m3-btn-danger { background: var(--md-error-container); color: var(--md-on-error-container); }
 .m3-btn-sm { height: 32px; padding: 0 14px; font-size: 12.5px; }
 
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 24px;
+  gap: 10px;
+}
+.empty-box h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  margin: 0;
+}
+.empty-box p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--md-on-surface-variant);
+  max-width: 260px;
+  margin: 0 0 6px;
+}
+
 /* ===== Elevated Tonal Card Tray (Bound Apps) ===== */
 .elev-card {
   background: var(--md-surface-lowest);
@@ -1652,7 +1675,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
           <div class="squircle" style="background:${esc(m.color)};">${esc(m.short)}</div>
           <div class="li-body">
             <div class="li-title">${esc(a.name)}<span class="li-chip">${esc(a.cat)}</span></div>
-            <div class="li-sub maskable">${esc(a.user || idObj?.addr || '未指定账号')}${idObj ? ' · ' + esc(idObj.label) : ''}</div>
+            <div class="li-sub maskable">${esc(a.user || idObj?.addr || '未指定账号')}${idObj ? ' · ' + esc(idObj.label) : ''}</div>${a.note && cid === 'vaultList' ? `<div class="li-sub" style="opacity:0.78; font-size:11.5px;">备注：${esc(a.note)}</div>` : ''}
             ${a.pw ? `<div class="li-pw">
               <span class="st-dot" style="background:${st.color};" title="${esc(st.label)}"></span>
               <span class="pw-pill maskable">${rev ? esc(a.pw) : '••••••••••'}</span>
@@ -1751,10 +1774,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     ).join('');
     const q = document.getElementById('vaultSearch').value.trim().toLowerCase();
     const list = state.accounts.filter(a => {
-      if (vaultCat !== '全部' && a.cat !== vaultCat) return false;
-      if (!q) return true;
+      if (!q) return vaultCat === '全部' || a.cat === vaultCat;
       const i = state.identities.find(x => x.id === a.identityId);
-      return [a.name, a.user, a.cat, a.note, i?.label, i?.addr].join(' ').toLowerCase().includes(q);
+      const hay = [a.name, a.user, a.note, a.cat, i?.label, i?.addr].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(q);
     });
     document.getElementById('vaultSub').textContent = `共 ${list.length} 条记录`;
     if (!state.accounts.length) {
@@ -1763,7 +1786,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
     } else renderList('vaultList', list, '没有匹配的账号记录。');
   }
   document.getElementById('vaultChips').addEventListener('click', e => { const c = e.target.closest('[data-vc]'); if (c) { vaultCat = c.dataset.vc; renderVault(); } });
-  document.getElementById('vaultSearch').addEventListener('input', renderVault);
+  const vsEl = document.getElementById('vaultSearch');
+  vsEl.addEventListener('input', renderVault);
+  vsEl.addEventListener('search', renderVault);
+  vsEl.addEventListener('compositionend', renderVault);
 
   // Identity Sheet
   function renderSkins() {
