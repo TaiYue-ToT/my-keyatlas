@@ -397,7 +397,7 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
   display: flex; flex-direction: column; justify-content: space-between;
   overflow: hidden;
   background-size: cover; background-position: center;
-  box-shadow: 0 12px 26px -6px var(--glow, rgba(27, 110, 243, 0.28)), 0 2px 6px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.06);
   transform: translateZ(0);
   cursor: pointer;
 }
@@ -435,7 +435,7 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
 .ic-count-num { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
 .ic-count-lbl { font-size: 11px; opacity: 0.88; margin-top: 3px; }
 .ic-bottom { align-items: flex-end; margin-top: 22px; }
-.ic-addr { font-size: 18.5px; font-weight: 700; letter-spacing: -0.01em; word-break: break-all; line-height: 1.25; }
+.ic-addr { font-size: clamp(13.5px, 4.1vw, 17px); font-weight: 700; letter-spacing: -0.01em; word-break: normal; overflow-wrap: anywhere; line-height: 1.28; }
 .ic-meta { font-size: 12px; opacity: 0.86; margin-top: 3px; }
 .ic-btns { display: flex; gap: 6px; flex-shrink: 0; }
 .ic-pill-btn {
@@ -605,7 +605,7 @@ button { cursor: pointer; border: none; background: none; padding: 0; }
     min-height: 178px;
     padding: 18px 20px;
   }
-  .ic-addr { font-size: 17px; }
+  .ic-addr { font-size: clamp(13px, 4vw, 16px); }
   .m3-fab {
     right: 14px;
     bottom: calc(82px + env(safe-area-inset-bottom));
@@ -888,26 +888,65 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
 }
 .sheet-backdrop.open { display: flex; animation: fadeIn 180ms ease; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 .m3-sheet {
   width: 100%; max-width: 540px; max-height: 90vh;
   background: var(--md-surface-low);
   border-radius: 28px 28px 0 0;
-  padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
+  padding: 0 20px calc(24px + env(safe-area-inset-bottom));
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   box-shadow: var(--elev-3);
   animation: sheetUp 260ms var(--ease-emp);
 }
+.m3-sheet::-webkit-scrollbar { display: none; }
 @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-.sheet-handle { width: 34px; height: 4px; border-radius: 2px; background: var(--md-outline-variant); margin: 0 auto 14px; }
-.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.sheet-title { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+.sheet-handle {
+  width: 34px; height: 4px; border-radius: 2px;
+  background: var(--md-outline-variant);
+  margin: 10px auto 10px;
+}
+.sheet-head {
+  position: sticky; top: 10px; z-index: 12;
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0 0 14px;
+  background: transparent;
+  pointer-events: none;
+}
+.sheet-title {
+  display: inline-flex; align-items: center;
+  height: 36px; padding: 0 16px;
+  font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--md-surface-lowest) 92%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+  box-shadow: var(--elev-1);
+  pointer-events: auto;
+}
+.sheet-head .m3-icon-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--md-surface-lowest) 92%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+  box-shadow: var(--elev-1);
+  color: var(--md-on-surface-variant);
+  font-size: 14px;
+  pointer-events: auto;
+}
+.sheet-head .m3-icon-btn:hover { background: var(--md-surface-container); color: var(--md-on-surface); }
 
 /* Live Preview Card in New Identity Sheet */
 .preview-card {
   width: 100%; height: 112px; border-radius: var(--r-xl); padding: 14px 18px;
   color: #fff; display: flex; flex-direction: column; justify-content: space-between;
   margin-bottom: 16px; background-size: cover; background-position: center;
-  box-shadow: 0 10px 22px -6px var(--glow, rgba(27,110,243,0.28));
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 /* M3 Outlined Input Fields */
@@ -941,7 +980,7 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
 
 /* M3 App Picker Grid */
 .picker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px; padding: 4px 0 12px; }
-.pick-tile {
+.pick-tile { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 8px 4px; border-radius: var(--r-md);
   transition: background 140ms;
@@ -1044,7 +1083,7 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
 
     <div class="m3-search">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--md-on-surface-variant); flex-shrink:0;"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
-      <input type="search" id="vaultSearch" placeholder="搜索网站、账号名、邮箱或备注…" />
+      <input type="search" id="vaultSearch" style="min-width:0; font-size:14px;" />
       <button class="m3-icon-btn" id="btnOpenGenBar" title="强密码生成器" style="width:34px;height:34px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
       </button>
@@ -1072,14 +1111,12 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
       <div class="list-item" style="justify-content:space-between;">
         <div>
           <div class="li-title">隐私打码</div>
-          <div class="li-sub">隐藏邮箱、号码与密码</div>
-        </div>
+                  </div>
         <button type="button" class="m3-switch" id="swPrivacy" role="switch" aria-checked="false"></button>
       </div>
       <div class="list-item" style="justify-content:space-between;">
         <div>
           <div class="li-title">深色模式</div>
-          <div class="li-sub" id="themeModeSub">当前：浅色</div>
         </div>
         <button type="button" class="m3-switch" id="swTheme" role="switch" aria-checked="false"></button>
       </div>
@@ -1098,15 +1135,13 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
       <button type="button" class="list-item" id="setGen" style="width:100%; text-align:left; justify-content:space-between;">
         <div>
           <div class="li-title">强密码生成器</div>
-          <div class="li-sub">随机生成高强度密码</div>
-        </div>
+                  </div>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
       </button>
       <button type="button" class="list-item" id="setBackup" style="width:100%; text-align:left; justify-content:space-between;">
         <div>
           <div class="li-title">加密备份</div>
-          <div class="li-sub">AES-GCM-256 导入导出</div>
-        </div>
+                  </div>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
       </button>
     </div>
@@ -1152,12 +1187,12 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
 <div class="menu-backdrop" id="menuBackdrop"></div>
 <div class="m3-menu" id="m3Menu" style="width:220px;">
   <button class="menu-item" id="menuNewId">
-    <div><div class="menu-item-t">新增身份卡</div><div class="menu-item-s">邮箱、手机号、社交</div></div>
+    <div><div class="menu-item-t">新增身份卡</div></div>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg>
   </button>
   <div class="menu-div"></div>
   <button class="menu-item" id="menuNewApp">
-    <div><div class="menu-item-t">添加网站或 App</div><div class="menu-item-s">绑定身份并记密码</div></div>
+    <div><div class="menu-item-t">添加网站或 App</div></div>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>
   </button>
 </div>
@@ -1190,11 +1225,11 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
 
     <div class="m3-field">
       <label for="inpIdAddr" id="lblAddr">邮箱地址</label>
-      <input class="m3-input" id="inpIdAddr" placeholder="name@example.com" />
+      <input class="m3-input" id="inpIdAddr" />
     </div>
     <div class="m3-field">
       <label for="inpIdLabel">卡片标签</label>
-      <input class="m3-input" id="inpIdLabel" placeholder="主力、工作、小号…" />
+      <input class="m3-input" id="inpIdLabel" />
     </div>
 
     <div style="font-size:12px; font-weight:600; color:var(--md-on-surface-variant); margin:0 0 8px 4px;">卡面渐变</div>
@@ -1208,7 +1243,7 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
 
     <div class="m3-field">
       <label for="inpIdNote">备注（可选）</label>
-      <textarea class="m3-textarea" id="inpIdNote" placeholder="运营商、是否实名、找回方式…"></textarea>
+      <textarea class="m3-textarea" id="inpIdNote"></textarea>
     </div>
     <button class="m3-btn m3-btn-filled" style="width:100%; height:46px;" id="btnSaveId">创建身份卡</button>
   </div>
@@ -1226,7 +1261,7 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
     <div id="stepPick">
       <div class="m3-search" style="height:44px; margin-bottom:10px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--md-on-surface-variant);"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
-        <input type="search" id="pickSearch" placeholder="搜索常用 App，或点「自定义」" />
+        <input type="search" id="pickSearch" />
       </div>
       <div class="chip-row" id="pickCats"></div>
       <div class="picker-grid" id="pickGrid"></div>
@@ -1239,7 +1274,7 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
     <div id="stepForm" class="hidden">
       <div class="m3-field">
         <label for="fName">网站 / App 名称</label>
-        <input class="m3-input" id="fName" placeholder="例如：GitHub、招商银行" />
+        <input class="m3-input" id="fName" />
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="m3-field">
@@ -1253,12 +1288,12 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
       </div>
       <div class="m3-field">
         <label for="fUser">登录账号 / 用户名</label>
-        <input class="m3-input" id="fUser" placeholder="留空默认使用身份地址" />
+        <input class="m3-input" id="fUser" />
       </div>
       <div class="m3-field">
         <label for="fPw">登录密码</label>
         <div class="inp-row">
-          <input type="password" class="m3-input mono" id="fPw" placeholder="可选，本地安全记录" />
+          <input type="password" class="m3-input mono" id="fPw" />
           <button type="button" class="m3-btn m3-btn-tonal m3-btn-sm" id="btnGenInline" style="height:48px;">随机</button>
         </div>
         <div class="st-bar"><div class="st-fill" id="fStFill"></div></div>
@@ -1266,7 +1301,7 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
       </div>
       <div class="m3-field">
         <label for="fNote">备注（可选）</label>
-        <textarea class="m3-textarea" id="fNote" placeholder="2FA 状态、会员续费日等…"></textarea>
+        <textarea class="m3-textarea" id="fNote"></textarea>
       </div>
       <button class="m3-btn m3-btn-filled" style="width:100%; height:46px;" id="btnSaveAcc">保存账号记录</button>
     </div>
@@ -1283,7 +1318,7 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
     </div>
     <div class="m3-field">
       <label for="inpMaster">备份主密码</label>
-      <input type="password" class="m3-input" id="inpMaster" placeholder="用于本地 AES-GCM-256 加密与解密" />
+      <input type="password" class="m3-input" id="inpMaster" />
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
       <button class="m3-btn m3-btn-filled" style="flex:1;" id="btnEncExport">加密导出</button>
@@ -1403,6 +1438,7 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
       theme: 'light', seed: 'sapphire', privacy: false,
       identities: [],
       accounts: [],
+      hiddenApps: [],
     };
   }
 
@@ -1492,8 +1528,6 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
     if (swP) { swP.classList.toggle('on', !!state.privacy); swP.setAttribute('aria-checked', String(!!state.privacy)); }
     const swT = document.getElementById('swTheme');
     if (swT) { swT.classList.toggle('on', state.theme === 'dark'); swT.setAttribute('aria-checked', String(state.theme === 'dark')); }
-    const subT = document.getElementById('themeModeSub');
-    if (subT) subT.textContent = state.theme === 'dark' ? '当前：深色' : '当前：浅色';
     document.querySelectorAll('.seed-dot').forEach(d => d.classList.toggle('active', d.dataset.seed === state.seed));
     if (window.KeyAtlasNative && typeof window.KeyAtlasNative.setTheme === 'function') {
       try { window.KeyAtlasNative.setTheme(state.theme); } catch (e) {}
@@ -1916,7 +1950,8 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
       `<button type="button" class="m3-chip ${pickCat === c ? 'selected' : ''}" data-pc="${esc(c)}">${pickCat === c ? '✓ ' : ''}${esc(c)}</button>`
     ).join('');
     const q = document.getElementById('pickSearch').value.trim().toLowerCase();
-    const items = CATALOG.filter(c => q ? (c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q)) : (pickCat === '常用' ? !!c.hot : c.cat === pickCat));
+    const hidden = new Set(state.hiddenApps || []);
+    const items = CATALOG.filter(c => !hidden.has(c.name) && (q ? (c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q)) : (pickCat === '常用' ? !!c.hot : c.cat === pickCat)));
     document.getElementById('pickGrid').innerHTML = items.map(c =>
       `<button type="button" class="pick-tile ${picked.has(c.name) ? 'selected' : ''}" data-pn="${esc(c.name)}">
         <div class="squircle" style="background:${c.color};">${esc(c.short)}</div>
@@ -1959,7 +1994,42 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
   document.getElementById('menuNewApp').onclick = () => openAppSheet();
   document.getElementById('pickSearch').oninput = renderPicker;
   document.getElementById('pickCats').addEventListener('click', e => { const c = e.target.closest('[data-pc]'); if (c) { pickCat = c.dataset.pc; renderPicker(); } });
-  document.getElementById('pickGrid').addEventListener('click', e => {
+  let lpTimer = null, lpFired = false, lpStartX = 0, lpStartY = 0;
+  const pickGridEl = document.getElementById('pickGrid');
+  const clearLp = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
+  pickGridEl.addEventListener('pointerdown', e => {
+    const t = e.target.closest('[data-pn]');
+    if (!t) return;
+    lpFired = false;
+    lpStartX = e.clientX; lpStartY = e.clientY;
+    const name = t.dataset.pn;
+    clearLp();
+    lpTimer = setTimeout(() => {
+      lpTimer = null;
+      lpFired = true;
+      try { navigator.vibrate?.(18); } catch (err) {}
+      confirmBox(`删除「${name}」？`, '将从常用 App 列表中移除（可撤销，也不影响已保存的账号）。', () => {
+        if (!Array.isArray(state.hiddenApps)) state.hiddenApps = [];
+        if (!state.hiddenApps.includes(name)) state.hiddenApps.push(name);
+        picked.delete(name);
+        save();
+        renderPicker();
+        snack(`已删除「${name}」`, '撤销', () => {
+          state.hiddenApps = (state.hiddenApps || []).filter(n => n !== name);
+          save();
+          renderPicker();
+        });
+      });
+    }, 500);
+  });
+  pickGridEl.addEventListener('pointermove', e => {
+    if (lpTimer && (Math.abs(e.clientX - lpStartX) > 10 || Math.abs(e.clientY - lpStartY) > 10)) clearLp();
+  });
+  pickGridEl.addEventListener('pointerup', clearLp);
+  pickGridEl.addEventListener('pointercancel', clearLp);
+  pickGridEl.addEventListener('contextmenu', e => { if (e.target.closest('[data-pn]')) e.preventDefault(); });
+  pickGridEl.addEventListener('click', e => {
+    if (lpFired) { lpFired = false; e.preventDefault(); e.stopPropagation(); return; }
     if (e.target.closest('#btnManual')) return setStep(2);
     const t = e.target.closest('[data-pn]'); if (!t) return;
     picked.has(t.dataset.pn) ? picked.delete(t.dataset.pn) : picked.add(t.dataset.pn);
