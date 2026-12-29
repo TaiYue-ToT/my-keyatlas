@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#F2F3F7" />
+<title>钥图 KeyAtlas · 账号与密码管家</title>
+<style>
+/* ===== Design Tokens: Airy MD3 Expressive + Wallet Minimalism ===== */
+:root {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+
+  /* Light Palette */
+  --bg: #F2F3F7;
+  --surface: #FFFFFF;
+  --surface-subtle: #F7F8FA;
+  --surface-track: #E7E8EE;
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --surface-btn: rgba(255, 255, 255, 0.92);
+  --text: #11131A;
+  --text-secondary: #686E7E;
+  --text-muted: #9AA0B0;
+  --border: rgba(15, 23, 42, 0.06);
+  --border-strong: rgba(15, 23, 42, 0.11);
+  --accent: #181A22;
+  --accent-fg: #FFFFFF;
+  --brand: #0B6BFF;
+  --brand-soft: rgba(11, 107, 255, 0.1);
+  --danger: #E53935;
+  --danger-soft: rgba(229, 57, 53, 0.1);
+  --shadow-pill: 0 2px 10px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-dock: 0 12px 34px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+  --shadow-pop: 0 18px 46px rgba(15, 23, 42, 0.16), 0 2px 10px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  --inverse-bg: #181A22;
+  --inverse-fg: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --bg: #0B0C10;
+  --surface: #16181F;
+  --surface-subtle: #1D202A;
+  --surface-track: #1F222C;
+  --surface-glass: rgba(22, 24, 31, 0.82);
+  --surface-btn: rgba(28, 31, 40, 0.92);
+  --text: #F2F4F8;
+  --text-secondary: #98A0B3;
+  --text-muted: #646B7E;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --accent: #F2F4F8;
+  --accent-fg: #11131A;
+  --brand: #4D96FF;
+  --brand-soft: rgba(77, 150, 255, 0.16);
+  --danger: #FF6B6B;
+  --danger-soft: rgba(255, 107, 107, 0.14);
+  --shadow-pill: 0 2px 12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-dock: 0 14px 38px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --shadow-pop: 0 20px 52px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --inverse-bg: #F2F4F8;
+  --inverse-fg: #11131A;
+}
+
+/* Circular Theme Reveal */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; padding: 0; }
+
+/* Layout Shell */
+.app-wrap {
+  width: 100%;
+  max-width: 560px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 20px 124px;
+  position: relative;
+}
+
+/* ===== Floating Top Utility Bar ===== */
+.top-utility {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  padding: max(14px, env(safe-area-inset-top)) 0 10px;
+  pointer-events: none;
+}
+.top-utility > * { pointer-events: auto; }
+.circle-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--surface-btn);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-pill);
+  color: var(--text);
+  display: grid; place-items: center;
+  transition: transform 140ms var(--ease), background var(--dur);
+}
+.circle-btn:hover { transform: translateY(-1px); }
+.circle-btn:active { transform: scale(0.92); }
+.circle-btn.active { background: var(--brand); color: #fff; }
+
+/* ===== Editorial Page Header ===== */
+.page-head { margin: 4px 0 16px; }
+.page-title {
+  font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+  margin: 0;
+}
+.page-sub {
+  font-size: 13.5px; color: var(--text-secondary); margin-top: 6px;
+}
+
+/* View Switching */
+.view-pane { display: none; animation: paneIn 260ms var(--ease); }
+.view-pane.active { display: block; }
+@keyframes paneIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Segmented Capsule Control ===== */
+.seg-capsule {
+  display: inline-flex;
+  background: var(--surface-track);
+  border-radius: 14px;
+  padding: 4px;
+  gap: 2px;
+  margin-bottom: 22px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg-capsule::-webkit-scrollbar { display: none; }
+.seg-btn {
+  height: 34px; padding: 0 14px;
+  border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex; align-items: center; gap: 6px;
+  white-space: nowrap;
+  transition: all 200ms var(--ease);
+}
+.seg-btn .cnt { font-weight: 500; opacity: 0.72; font-size: 12px; }
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* ===== Radiant Luminous Wallet Card Carousel ===== */
+.carousel-viewport {
+  display: flex; gap: 14px; overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 20px;
+  margin: 0 -4px;
+  scrollbar-width: none;
+  align-items: stretch;
+}
+.carousel-viewport::-webkit-scrollbar { display: none; }
+
+/* 10 Luminous Card Skins */
+.skin-ocean { background: radial-gradient(circle at 22% 18%, #63B3FF 0%, #0077FF 38%, #0F2B9C 100%); --glow: rgba(0, 119, 255, 0.34); }
+.skin-lime { background: radial-gradient(circle at 18% 18%, #B4F556 0%, #1ED760 46%, #0B6E4F 100%); --glow: rgba(30, 215, 96, 0.3); }
+.skin-sunset { background: radial-gradient(circle at 20% 20%, #FFD166 0%, #FF7A18 48%, #C43B3B 100%); --glow: rgba(255, 122, 24, 0.32); }
+.skin-berry { background: radial-gradient(circle at 20% 18%, #FF7AA2 0%, #F42C5E 48%, #7E1D5D 100%); --glow: rgba(244, 44, 94, 0.32); }
+.skin-aurora { background: radial-gradient(circle at 18% 18%, #B388FF 0%, #6C5CE7 48%, #341F97 100%); --glow: rgba(108, 92, 231, 0.34); }
+.skin-glacier { background: radial-gradient(circle at 22% 15%, #9AE6FF 0%, #38A3F1 45%, #1D4E89 100%); --glow: rgba(56, 163, 241, 0.3); }
+.skin-coral { background: radial-gradient(circle at 18% 18%, #FF9F7A 0%, #F24E3E 48%, #8F1D2C 100%); --glow: rgba(242, 78, 62, 0.32); }
+.skin-indigo { background: radial-gradient(circle at 20% 18%, #8E9EFF 0%, #4E54C8 50%, #242466 100%); --glow: rgba(78, 84, 200, 0.34); }
+.skin-bay { background: radial-gradient(circle at 20% 18%, #5EFCE8 0%, #0EA5A4 48%, #0E4D64 100%); --glow: rgba(14, 165, 164, 0.32); }
+.skin-obsidian { background: radial-gradient(circle at 22% 18%, #525866 0%, #232730 52%, #0D0F13 100%); --glow: rgba(15, 23, 42, 0.38); }
+
+.wallet-card {
+  position: relative;
+  flex: 0 0 82%;
+  min-height: 184px;
+  scroll-snap-align: center;
+  border-radius: 24px;
+  padding: 18px 20px;
+  color: #FFFFFF;
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+  background-size: cover; background-position: center;
+  box-shadow: 0 14px 30px -6px var(--glow, rgba(0, 119, 255, 0.28)), 0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+  cursor: pointer;
+}
+.wallet-card.selected { transform: translateY(-2px); }
+.wallet-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,0.14) 100%);
+  pointer-events: none;
+}
+.wallet-card.type-phone {
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+}
+.wc-top, .wc-bottom {
+  position: relative; z-index: 2;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+}
+.wc-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.12);
+}
+.wc-apple {
+  font-size: 10.5px; font-weight: 700;
+  background: rgba(255,255,255,0.22); backdrop-filter: blur(8px);
+  padding: 2px 7px; border-radius: 99px;
+}
+.wc-count-box { text-align: right; line-height: 1; }
+.wc-count-num { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
+.wc-count-lbl { font-size: 11px; opacity: 0.88; margin-top: 3px; }
+.sim-chip {
+  width: 34px; height: 24px; border-radius: 6px; margin-top: 6px;
+  background: linear-gradient(135deg, #FBE29D 0%, #CFA243 100%);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+  position: relative;
+}
+.sim-chip::before {
+  content: ""; position: absolute; inset: 4px; border: 1px solid rgba(0,0,0,0.22); border-radius: 3px;
+}
+.wc-bottom { align-items: flex-end; margin-top: 24px; }
+.wc-addr-wrap { min-width: 0; }
+.wc-addr {
+  font-size: 19px; font-weight: 700; letter-spacing: -0.01em;
+  word-break: break-all; line-height: 1.25;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.16);
+}
+.wc-meta { font-size: 12px; opacity: 0.86; margin-top: 4px; }
+.wc-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.wc-eye {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+  color: #fff; display: grid; place-items: center;
+  transition: background 150ms;
+}
+.wc-eye:hover { background: rgba(255,255,255,0.34); }
+
+/* Ghost Add Card */
+.ghost-card {
+  flex: 0 0 58%;
+  min-height: 184px;
+  scroll-snap-align: center;
+  border-radius: 24px;
+  border: 1.5px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  font-size: 13.5px; font-weight: 600;
+  transition: background 180ms, color 180ms, border-color 180ms;
+}
+.ghost-card:hover { background: var(--surface); color: var(--text-secondary); border-color: var(--brand); }
+
+/* Dots Indicator */
+.carousel-dots {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: -6px; margin-bottom: 24px;
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 99px;
+  background: var(--border-strong);
+  transition: width 220ms var(--ease), background 220ms;
+}
+.dot.active { width: 18px; background: var(--text); }
+
+/* ===== Section Header ===== */
+.sec-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+  margin: 22px 0 12px;
+}
+.sec-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.sec-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+.pill-btn {
+  height: 30px; padding: 0 12px; border-radius: 99px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pill);
+  font-size: 12.5px; font-weight: 600; color: var(--text);
+  display: inline-flex; align-items: center; gap: 5px;
+  white-space: nowrap;
+  transition: transform 130ms, background 150ms;
+}
+.pill-btn:active { transform: scale(0.95); }
+.pill-btn-dark {
+  height: 40px; padding: 0 22px; border-radius: 99px;
+  background: var(--accent); color: var(--accent-fg);
+  font-size: 14px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform 130ms, opacity 150ms;
+}
+.pill-btn-dark:active { transform: scale(0.96); }
+.pill-btn-soft {
+  height: 38px; padding: 0 18px; border-radius: 99px;
+  background: var(--surface-track); color: var(--text);
+  font-size: 13.5px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.pill-btn-danger {
+  height: 38px; padding: 0 18px; border-radius: 99px;
+  background: var(--danger-soft); color: var(--danger);
+  font-size: 13.5px; font-weight: 600;
+}
+
+/* ===== Bound Apps Tray ===== */
+.bound-tray {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex; gap: 14px; overflow-x: auto;
+  scrollbar-width: none;
+}
+.bound-tray::-webkit-scrollbar { display: none; }
+.tray-item {
+  flex: 0 0 60px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  cursor: pointer;
+}
+.squircle {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: grid; place-items: center;
+  color: #fff; font-weight: 800; font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 140ms var(--ease);
+}
+.tray-item:active .squircle { transform: scale(0.92); }
+.tray-item.add .squircle {
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.tray-name {
+  font-size: 11.5px; font-weight: 500; color: var(--text-secondary);
+  max-width: 60px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ===== Account Rows Card ===== */
+.group-card {
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.acc-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background 150ms;
+}
+.acc-row:last-child { border-bottom: none; }
+.acc-row:hover { background: var(--surface-subtle); }
+.acc-row .squircle { width: 42px; height: 42px; border-radius: 12px; font-size: 15px; flex-shrink: 0; }
+.acc-info { flex: 1; min-width: 0; }
+.acc-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.acc-tag {
+  font-size: 10.5px; font-weight: 600;
+  color: var(--text-secondary); background: var(--surface-track);
+  padding: 1px 6px; border-radius: 6px;
+}
+.acc-sub {
+  font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.acc-pw-line { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.pw-chip {
+  font-family: var(--font-mono); font-size: 12px;
+  background: var(--surface-subtle); padding: 2px 8px; border-radius: 6px;
+  max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.st-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.row-acts { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.mini-icon-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  color: var(--text-secondary); display: grid; place-items: center;
+  transition: background 140ms, color 140ms;
+}
+.mini-icon-btn:hover { background: var(--surface-track); color: var(--text); }
+
+/* Privacy Mask */
+body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
+.maskable { transition: filter 180ms ease; }
+.footnote {
+  font-size: 12px; color: var(--text-muted); line-height: 1.55;
+  margin-top: 20px; padding: 0 4px;
+}
+
+/* ===== Search Bar ===== */
+.search-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 0 14px; height: 44px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+}
+.search-pill input {
+  flex: 1; border: none; background: transparent; outline: none; font-size: 14px;
+}
+.search-pill input::placeholder { color: var(--text-muted); }
+
+/* Filter Chips (Dark Solid Active like screenshot) */
+.chip-strip {
+  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.chip-strip::-webkit-scrollbar { display: none; }
+.f-chip {
+  flex-shrink: 0;
+  height: 31px; padding: 0 13px; border-radius: 99px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pill);
+  font-size: 12.5px; font-weight: 600; color: var(--text-secondary);
+  transition: all 160ms var(--ease);
+}
+.f-chip.selected {
+  background: var(--accent); color: var(--accent-fg);
+  box-shadow: none;
+}
+
+/* ===== Relationship Graph ===== */
+.graph-box {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.graph-svg { width: 100%; display: block; }
+.graph-node { cursor: pointer; transition: opacity 200ms; }
+.graph-edge { fill: none; transition: opacity 200ms, stroke-width 200ms; }
+
+/* ===== Empty State ===== */
+.empty-block {
+  text-align: center; padding: 56px 24px 30px;
+}
+.empty-block h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+.empty-block p { font-size: 13.5px; color: var(--text-secondary); margin: 0 0 20px; line-height: 1.5; }
+
+/* ===== Floating Capsule Bottom Dock ===== */
+.dock-wrap {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%; transform: translateX(-50%);
+  z-index: 35;
+}
+.dock {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-dock);
+}
+.dock-btn {
+  width: 58px; height: 44px; border-radius: 999px;
+  display: grid; place-items: center;
+  color: var(--text-secondary);
+  transition: all 220ms var(--ease);
+}
+.dock-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+[data-theme="dark"] .dock-btn.active {
+  background: rgba(255,255,255,0.12);
+}
+
+/* ===== Popover Menus (+ and ...) ===== */
+.pop-backdrop {
+  position: fixed; inset: 0; z-index: 50; display: none;
+}
+.pop-backdrop.open { display: block; }
+.popover {
+  position: fixed;
+  top: calc(max(14px, env(safe-area-inset-top)) + 48px);
+  right: max(20px, calc(50% - 260px));
+  width: 248px;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: var(--shadow-pop);
+  z-index: 55;
+  display: none;
+  animation: popIn 180ms var(--ease);
+  transform-origin: top right;
+}
+.popover.open { display: block; }
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92) translateY(-6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.pop-item {
+  width: 100%; text-align: left;
+  padding: 11px 12px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  transition: background 140ms;
+}
+.pop-item:hover { background: var(--surface-subtle); }
+.pop-item-title { font-size: 14px; font-weight: 600; }
+.pop-item-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+.pop-item.danger .pop-item-title, .pop-item.danger svg { color: var(--danger); }
+.pop-sep { height: 1px; background: var(--border); margin: 6px 10px; }
+
+/* ===== Centered Modal Sheets (New Identity / App Picker / etc.) ===== */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; animation: fadeIn 180ms ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-card {
+  width: 100%; max-width: 440px; max-height: 88vh;
+  background: var(--surface-subtle);
+  border-radius: 28px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: modalUp 240ms var(--ease);
+}
+@keyframes modalUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.modal-title { font-size: 16.5px; font-weight: 700; }
+.modal-action { font-size: 15px; font-weight: 600; color: var(--brand); }
+.modal-action.cancel { color: var(--text-secondary); font-weight: 500; }
+.modal-body {
+  padding: 16px 18px 22px; overflow-y: auto; flex: 1;
+}
+
+/* Form group cards inside modal (iOS/MD3 hybrid grouped feel) */
+.form-group {
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+.form-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.form-row:last-child { border-bottom: none; }
+.form-lbl { width: 72px; font-size: 13.5px; font-weight: 600; flex-shrink: 0; }
+.form-inp, .form-sel, .form-ta {
+  flex: 1; border: none; background: transparent; outline: none;
+  font-size: 14px; min-width: 0;
+}
+.form-ta { width: 100%; min-height: 64px; resize: vertical; padding: 10px 14px; }
+.form-caption { font-size: 11.5px; color: var(--text-muted); margin: -8px 6px 14px; line-height: 1.45; }
+
+/* Live Card Preview inside New Identity Modal */
+.preview-card {
+  width: 100%; height: 112px; border-radius: 20px; padding: 14px 16px;
+  color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+  margin-bottom: 14px; background-size: cover; background-position: center;
+  box-shadow: 0 10px 22px -6px var(--glow, rgba(0,119,255,0.28));
+}
+
+/* 10 Card Skin Swatch Grid */
+.skin-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  background: var(--surface); border-radius: 16px; padding: 12px; margin-bottom: 14px;
+}
+.skin-swatch {
+  height: 46px; border-radius: 11px; padding: 6px;
+  color: #fff; font-size: 11px; font-weight: 700;
+  display: flex; align-items: flex-end;
+  position: relative;
+  transition: transform 130ms;
+}
+.skin-swatch:active { transform: scale(0.94); }
+.skin-swatch.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand); }
+
+/* App Picker Grid */
+.picker-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px;
+  padding: 6px 2px 12px;
+}
+.pick-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 6px 2px; border-radius: 14px;
+  transition: background 140ms;
+}
+.pick-tile.selected { background: var(--brand-soft); }
+.pick-tile .squircle { width: 50px; height: 50px; border-radius: 14px; position: relative; }
+.pick-tile.selected .squircle { box-shadow: 0 0 0 2.5px var(--brand), 0 4px 12px rgba(11,107,255,0.24); }
+.pick-name { font-size: 11.5px; font-weight: 500; color: var(--text); text-align: center; }
+
+/* Toggle Switch */
+.sw {
+  position: relative; width: 46px; height: 28px; flex-shrink: 0;
+  border-radius: 99px; background: var(--surface-track);
+  transition: background 200ms var(--ease);
+}
+.sw::after {
+  content: ""; position: absolute; left: 3px; top: 3px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+  transition: transform 200ms var(--ease);
+}
+.sw.on { background: var(--brand); }
+.sw.on::after { transform: translateX(18px); }
+
+/* Strength Bar */
+.st-bar { height: 4px; border-radius: 2px; background: var(--surface-track); overflow: hidden; margin-top: 6px; }
+.st-fill { height: 100%; width: 0%; transition: width 200ms, background 200ms; }
+
+/* Snackbar / Toast */
+.toast {
+  position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(16px);
+  z-index: 90;
+  background: var(--inverse-bg); color: var(--inverse-fg);
+  border-radius: 14px; padding: 11px 16px;
+  font-size: 13.5px; font-weight: 500;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+  opacity: 0; pointer-events: none;
+  transition: opacity 180ms, transform 220ms var(--ease);
+  max-width: calc(100% - 32px);
+}
+.toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.toast-act { color: #5DA2FF; font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+.mono { font-family: var(--font-mono); }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app-wrap">
+  <!-- Floating Top-Right Utility Pills -->
+  <div class="top-utility">
+    <button class="circle-btn" id="btnTheme" title="切换浅色 / 深色" aria-label="切换主题">
+      <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+    </button>
+    <button class="circle-btn" id="btnSearchJump" title="搜索账号与密码" aria-label="搜索">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+    </button>
+    <button class="circle-btn" id="btnAddPop" title="添加" aria-label="添加">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="circle-btn" id="btnMorePop" title="更多菜单" aria-label="更多">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>
+    </button>
+  </div>
+
+  <!-- VIEW 1: 账号 (Wallet) -->
+  <section class="view-pane active" id="view-wallet">
+    <div class="page-head">
+      <h1 class="page-title">账号</h1>
+      <div class="page-sub" id="walletSubtitle">0 个邮箱、0 个手机号，关联着 0 个网站与 App</div>
+    </div>
+
+    <div class="seg-capsule" id="walletSeg">
+      <button class="seg-btn active" data-type="email">邮箱 <span class="cnt" id="cntEmail">0</span></button>
+      <button class="seg-btn" data-type="phone">手机号 <span class="cnt" id="cntPhone">0</span></button>
+      <button class="seg-btn" data-type="social">社交账号 <span class="cnt" id="cntSocial">0</span></button>
+    </div>
+
+    <div class="carousel-viewport" id="walletCarousel"></div>
+    <div class="carousel-dots" id="carouselDots"></div>
+
+    <div class="sec-head">
+      <div>
+        <div class="sec-title" id="activeCardTitle">主力</div>
+        <div class="sec-sub" id="activeCardSub">用它注册或绑定的 0 个网站与 App</div>
+      </div>
+      <button class="pill-btn" id="btnQuickAddFromCard">+ 添加</button>
+    </div>
+    <div class="bound-tray" id="boundTray"></div>
+
+    <div class="sec-head" style="margin-top:26px;">
+      <div>
+        <div class="sec-title">最近添加</div>
+        <div class="sec-sub">按时间排列，点击小眼睛查看或一键复制密码</div>
+      </div>
+      <button class="pill-btn" id="btnToggleAllRecent">查看全部</button>
+    </div>
+    <div id="recentContainer"></div>
+
+    <div class="footnote">
+      数据默认仅保存在当前设备的浏览器本地，可随时通过右上角「⋯」导出 AES-GCM-256 加密备份，或按项目同样方式托管到 GitHub Pages / 自动打包 APK。
+    </div>
+  </section>
+
+  <!-- VIEW 2: 网站与 App (Vault) -->
+  <section class="view-pane" id="view-vault">
+    <div class="page-head">
+      <h1 class="page-title">网站与 App</h1>
+      <div class="page-sub" id="vaultSubtitle">管理所有关联账号与登录密码</div>
+    </div>
+
+    <div class="search-pill">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted); flex-shrink:0;"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+      <input type="search" id="vaultSearch" placeholder="搜索网站、账号名、邮箱或备注..." />
+    </div>
+    <div class="chip-strip" id="vaultChips"></div>
+    <div id="vaultListContainer"></div>
+  </section>
+
+  <!-- VIEW 3: 关系图 (Graph) -->
+  <section class="view-pane" id="view-graph">
+    <div class="page-head">
+      <h1 class="page-title">关系图</h1>
+      <div class="page-sub">点击卡片高亮关联应用，双击只看它和它连着的 App</div>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:14px;">
+      <button class="pill-btn" id="btnGraphReset">重置视图</button>
+      <button class="pill-btn" id="btnGraphFocus">聚焦选中</button>
+    </div>
+    <div class="graph-box" id="graphBox">
+      <svg class="graph-svg" id="graphSvg" viewBox="0 0 480 340"></svg>
+    </div>
+    <div class="footnote">点左侧身份或右侧应用即可查看连接关系；再点一次可单独聚焦。</div>
+  </section>
+</div>
+
+<!-- Floating Capsule Bottom Dock -->
+<div class="dock-wrap">
+  <nav class="dock" aria-label="主导航">
+    <button class="dock-btn active" data-tab="wallet" title="账号">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M5 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/><path d="M7 13h10"/></svg>
+    </button>
+    <button class="dock-btn" data-tab="vault" title="网站与 App">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>
+    </button>
+    <button class="dock-btn" data-tab="graph" title="关系图">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/><path d="M10.8 7.7 7.2 15.3M13.2 7.7l3.6 7.6M8.5 17.5h7"/></svg>
+    </button>
+  </nav>
+</div>
+
+<!-- Popover Backdrop -->
+<div class="pop-backdrop" id="popBackdrop"></div>
+
+<!-- + Popover Menu -->
+<div class="popover" id="popAdd">
+  <button class="pop-item" id="menuNewId">
+    <div>
+      <div class="pop-item-title">添加身份</div>
+      <div class="pop-item-sub">邮箱、手机号、Apple ID…</div>
+    </div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg>
+  </button>
+  <div class="pop-sep"></div>
+  <button class="pop-item" id="menuNewApp">
+    <div>
+      <div class="pop-item-title">添加网站或 App</div>
+      <div class="pop-item-sub">批量点选或记录密码</div>
+    </div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>
+  </button>
+</div>
+
+<!-- ... More Popover Menu -->
+<div class="popover" id="popMore">
+  <button class="pop-item" id="menuBackup">
+    <div>
+      <div class="pop-item-title">加密备份与同步</div>
+      <div class="pop-item-sub">AES-GCM-256 本地加密</div>
+    </div>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+  </button>
+  <button class="pop-item" id="menuPrivacy">
+    <div>
+      <div class="pop-item-title">默认隐藏账号</div>
+      <div class="pop-item-sub" id="privacyStatusSub">关 · 点击一键打码</div>
+    </div>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+  </button>
+  <button class="pop-item" id="menuGen">
+    <div>
+      <div class="pop-item-title">强密码生成器</div>
+      <div class="pop-item-sub">本地随机生成</div>
+    </div>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+  </button>
+  <div class="pop-sep"></div>
+  <button class="pop-item" id="menuExportPlain">
+    <div><div class="pop-item-title">导出结构备份</div><div class="pop-item-sub">不含密码 JSON</div></div>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+  </button>
+  <button class="pop-item" id="menuRestoreDemo">
+    <div><div class="pop-item-title">恢复示例数据</div></div>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>
+  </button>
+  <div class="pop-sep"></div>
+  <button class="pop-item danger" id="menuClear">
+    <div><div class="pop-item-title">清空全部数据</div></div>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+  </button>
+</div>
+
+<!-- Modal: 新身份 -->
+<div class="modal-backdrop" id="modalId">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <button class="modal-action cancel" data-close="modalId">取消</button>
+      <div class="modal-title">新身份</div>
+      <button class="modal-action" id="btnSaveId">添加</button>
+    </div>
+    <div class="modal-body">
+      <div class="preview-card skin-ocean" id="idPreviewCard">
+        <div class="wc-top">
+          <div class="wc-label" id="prevLabel">主力邮箱</div>
+          <div class="wc-count-num" style="font-size:22px;">0</div>
+        </div>
+        <div class="wc-bottom" style="margin-top:0;">
+          <div class="wc-addr" id="prevAddr" style="font-size:16px;">name@example.com</div>
+          <div class="wc-meta" id="prevType">邮箱</div>
+        </div>
+      </div>
+
+      <div class="seg-capsule" style="display:grid; grid-template-columns:repeat(3,1fr); width:100%; margin-bottom:14px;" id="idTypeSeg">
+        <button class="seg-btn active" data-t="email" style="justify-content:center;">邮箱</button>
+        <button class="seg-btn" data-t="phone" style="justify-content:center;">手机号</button>
+        <button class="seg-btn" data-t="social" style="justify-content:center;">社交账号</button>
+      </div>
+
+      <div class="form-group">
+        <div class="form-row">
+          <label class="form-lbl" for="inpIdAddr" id="lblIdAddr">地址</label>
+          <input class="form-inp" id="inpIdAddr" placeholder="name@example.com" />
+        </div>
+        <div class="form-row">
+          <label class="form-lbl" for="inpIdLabel">标签</label>
+          <input class="form-inp" id="inpIdLabel" placeholder="主力、小号、工作…" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="form-row" style="justify-content:space-between;">
+          <span style="font-size:13.5px; font-weight:600;">也是 Apple ID</span>
+          <button type="button" class="sw" id="swAppleId" role="switch" aria-checked="false"></button>
+        </div>
+      </div>
+      <div class="form-caption">Apple ID 也是某个邮箱或手机号，打开开关就行，不用单独建卡。</div>
+
+      <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin:0 4px 6px;">卡面</div>
+      <div class="skin-grid" id="skinGrid"></div>
+
+      <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin:0 4px 6px;">卡片背景（可选本地图片）</div>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button type="button" class="pill-btn" id="btnBgNone">无背景图</button>
+        <button type="button" class="pill-btn" id="btnBgUpload">+ 自己的图片</button>
+        <input type="file" id="inpBgFile" accept="image/*" class="hidden" />
+      </div>
+
+      <div class="form-group">
+        <textarea class="form-ta" id="inpIdNote" placeholder="备注：运营商、是否实名、找回方式…"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: 选择网站或 App / 记录密码 -->
+<div class="modal-backdrop" id="modalApp">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <button class="modal-action cancel" data-close="modalApp">取消</button>
+      <div class="modal-title" id="appModalTitle">选择网站或 App</div>
+      <button class="modal-action" id="btnAppModalAction">下一步</button>
+    </div>
+    <div class="modal-body">
+      <div id="appStep1">
+        <div class="search-pill" style="background:var(--surface); box-shadow:none; margin-bottom:10px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+          <input type="search" id="pickerSearch" placeholder="搜索，或直接点「自定义」添加" />
+        </div>
+        <div class="chip-strip" id="pickerCats"></div>
+        <div class="picker-grid" id="pickerGrid"></div>
+      </div>
+
+      <div id="appStep2" class="hidden">
+        <div class="form-group">
+          <div class="form-row">
+            <label class="form-lbl" for="accName">名称</label>
+            <input class="form-inp" id="accName" placeholder="例如：GitHub、招商银行" />
+          </div>
+          <div class="form-row">
+            <label class="form-lbl" for="accCat">分类</label>
+            <select class="form-sel" id="accCat"></select>
+          </div>
+          <div class="form-row">
+            <label class="form-lbl" for="accIdSel">关联身份</label>
+            <select class="form-sel" id="accIdSel"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="form-row">
+            <label class="form-lbl" for="accUser">账号名</label>
+            <input class="form-inp" id="accUser" placeholder="留空默认使用身份地址" />
+          </div>
+          <div class="form-row">
+            <label class="form-lbl" for="accPw">密码</label>
+            <input type="password" class="form-inp mono" id="accPw" placeholder="可选，本地安全记录" />
+            <button type="button" class="pill-btn" id="btnGenInForm" style="height:28px; font-size:11.5px;">生成</button>
+          </div>
+        </div>
+        <div class="st-bar"><div class="st-fill" id="formStFill"></div></div>
+        <div class="form-caption" id="formStText" style="margin:5px 4px 12px;">未设置密码</div>
+        <div class="form-group">
+          <textarea class="form-ta" id="accNote" placeholder="备注：是否开启 2FA、会员续费日等…"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: 加密备份与同步 -->
+<div class="modal-backdrop" id="modalBackup">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <button class="modal-action cancel" data-close="modalBackup">关闭</button>
+      <div class="modal-title">加密备份与同步</div>
+      <span style="width:36px;"></span>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <div class="form-row">
+          <label class="form-lbl" for="inpPassphrase">主密码</label>
+          <input type="password" class="form-inp" id="inpPassphrase" placeholder="用于 AES-GCM-256 加密/解密" />
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+        <button class="pill-btn-dark" id="btnEncExport" style="flex:1; height:40px; font-size:13.5px;">加密导出 JSON</button>
+        <button class="pill-btn-soft" id="btnEncImport" style="flex:1; height:40px;">导入 JSON</button>
+        <input type="file" id="inpImportJson" accept=".json,application/json" class="hidden" />
+      </div>
+      <div class="form-group">
+        <div class="form-row">
+          <label class="form-lbl" for="syncProv">同步端</label>
+          <select class="form-sel" id="syncProv">
+            <option value="gitee">Gitee 私密代码片段（国内直连）</option>
+            <option value="github">GitHub Secret Gist</option>
+            <option value="webdav">WebDAV（坚果云 / NAS）</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-lbl" for="syncId">Gist ID</label>
+          <input class="form-inp" id="syncId" placeholder="正式版部署后填写" />
+        </div>
+      </div>
+      <div class="form-caption">此预览版仅在本地运行，不连接私人服务器；正式通过 GitHub Actions 打包安卓 APK 或部署 GitHub Pages 后即可开启云端密文同步。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: 强密码生成器 -->
+<div class="modal-backdrop" id="modalGen">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <button class="modal-action cancel" data-close="modalGen">关闭</button>
+      <div class="modal-title">强密码生成器</div>
+      <button class="modal-action" id="btnCopyGen">复制</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--surface); border-radius:16px; padding:18px; text-align:center; margin-bottom:16px;">
+        <div class="mono" id="genResult" style="font-size:18px; font-weight:700; word-break:break-all;"></div>
+      </div>
+      <div class="form-group" style="padding:12px 16px;">
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:6px;">
+          <span>密码长度</span><span id="genLenTxt">16 位</span>
+        </div>
+        <input type="range" id="genLen" min="8" max="32" value="16" style="width:100%; accent-color:var(--brand);" />
+      </div>
+      <div class="chip-strip" style="flex-wrap:wrap; margin-bottom:14px;">
+        <button class="f-chip selected" data-gopt="upper">大写 A-Z</button>
+        <button class="f-chip selected" data-gopt="lower">小写 a-z</button>
+        <button class="f-chip selected" data-gopt="num">数字 0-9</button>
+        <button class="f-chip selected" data-gopt="sym">符号 !@#$</button>
+      </div>
+      <button class="pill-btn-dark" id="btnRegen" style="width:100%;">重新生成</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: 确认对话框 -->
+<div class="modal-backdrop" id="modalConfirm">
+  <div class="modal-card" style="max-width:340px;">
+    <div class="modal-body" style="text-align:center; padding:24px 20px 18px;">
+      <div style="font-size:17px; font-weight:700; margin-bottom:8px;" id="confirmTitle">确认操作</div>
+      <div style="font-size:13.5px; color:var(--text-secondary); margin-bottom:20px;" id="confirmMsg"></div>
+      <div style="display:flex; gap:10px;">
+        <button class="pill-btn-soft" id="btnConfCancel" style="flex:1;">取消</button>
+        <button class="pill-btn-danger" id="btnConfOk" style="flex:1;">确定</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast / Snackbar -->
+<div class="toast" id="toast"><span id="toastMsg"></span><button class="toast-act hidden" id="toastAct"></button></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const KEY = 'keyatlas_v2_state';
+  const SKINS = [
+    { id: 'ocean', name: '深海' },
+    { id: 'lime', name: '青柠' },
+    { id: 'sunset', name: '落日' },
+    { id: 'berry', name: '莓果' },
+    { id: 'aurora', name: '极光' },
+    { id: 'glacier', name: '冰川' },
+    { id: 'coral', name: '珊瑚' },
+    { id: 'indigo', name: '靛蓝' },
+    { id: 'bay', name: '海湾' },
+    { id: 'obsidian', name: '曜石' },
+  ];
+  const CATS = ['常用', '社交', '购物', '支付金融', '开发', 'AI', '娱乐', '游戏', '工具'];
+  const CATALOG = [
+    { name: '微信', cat: '社交', hot: 1, color: '#07C160', short: '微' },
+    { name: 'QQ', cat: '社交', hot: 1, color: '#12B7F5', short: 'Q' },
+    { name: '支付宝', cat: '支付金融', hot: 1, color: '#1677FF', short: '支' },
+    { name: '淘宝', cat: '购物', hot: 1, color: '#FF5000', short: '淘' },
+    { name: '京东', cat: '购物', hot: 1, color: '#E1251B', short: '京' },
+    { name: '拼多多', cat: '购物', hot: 1, color: '#E02E24', short: '拼' },
+    { name: '抖音', cat: '娱乐', hot: 1, color: '#181818', short: '抖' },
+    { name: '小红书', cat: '社交', hot: 1, color: '#FF2442', short: '红' },
+    { name: '哔哩哔哩', cat: '娱乐', hot: 1, color: '#FB7299', short: 'B' },
+    { name: '微博', cat: '社交', hot: 1, color: '#FF8200', short: '微' },
+    { name: '美团', cat: '购物', hot: 1, color: '#FFC300', short: '美' },
+    { name: '知乎', cat: '社交', hot: 1, color: '#0066FF', short: '知' },
+    { name: 'GitHub', cat: '开发', hot: 0, color: '#24292F', short: 'GH' },
+    { name: 'Gitee', cat: '开发', hot: 0, color: '#C71D23', short: 'GE' },
+    { name: 'Cloudflare', cat: '开发', hot: 0, color: '#F38020', short: 'CF' },
+    { name: 'Gemini', cat: 'AI', hot: 0, color: '#3B7BFF', short: 'Gm' },
+    { name: 'ChatGPT', cat: 'AI', hot: 0, color: '#10A37F', short: 'GP' },
+    { name: 'Claude', cat: 'AI', hot: 0, color: '#D97757', short: 'Cl' },
+    { name: 'DeepSeek', cat: 'AI', hot: 0, color: '#4D6BFE', short: 'DS' },
+    { name: '招商银行', cat: '支付金融', hot: 0, color: '#C8161D', short: '招' },
+    { name: 'PayPal', cat: '支付金融', hot: 0, color: '#003087', short: 'PP' },
+    { name: 'Google', cat: '工具', hot: 0, color: '#4285F4', short: 'G' },
+    { name: 'Notion', cat: '工具', hot: 0, color: '#2B2F36', short: 'N' },
+    { name: 'Obsidian', cat: '工具', hot: 0, color: '#7C3AED', short: 'Ob' },
+    { name: '飞书', cat: '工具', hot: 0, color: '#3370FF', short: '飞' },
+    { name: 'Figma', cat: '工具', hot: 0, color: '#A259FF', short: 'Fg' },
+    { name: 'YouTube', cat: '娱乐', hot: 0, color: '#FF0000', short: 'YT' },
+    { name: 'Spotify', cat: '娱乐', hot: 0, color: '#1DB954', short: 'Sp' },
+    { name: '网易云音乐', cat: '娱乐', hot: 0, color: '#C20C0C', short: '云' },
+    { name: 'Steam', cat: '游戏', hot: 0, color: '#1B2838', short: 'St' },
+    { name: '米哈游', cat: '游戏', hot: 0, color: '#4E8DF5', short: '米' },
+    { name: 'Nintendo', cat: '游戏', hot: 0, color: '#E60012', short: 'NS' },
+  ];
+
+  const SVG = {
+    eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeOff: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>',
+    copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+    mail: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>',
+    phone: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>',
+    user: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+  };
+
+  function seedDemo() {
+    return {
+      theme: 'light',
+      privacy: false,
+      identities: [
+        { id: 'id_1', type: 'email', label: '主力', addr: 'ji.chen@gmail.com', appleId: true, skin: 'ocean', bg: '', note: '主力工作与开发邮箱' },
+        { id: 'id_2', type: 'email', label: '国内邮箱', addr: 'chen_life@qq.com', appleId: false, skin: 'indigo', bg: '', note: '日常购物与国内服务' },
+        { id: 'id_3', type: 'phone', label: '主卡 5G', addr: '138 0013 8866', appleId: false, skin: 'bay', bg: '', note: '中国移动实名主号' },
+        { id: 'id_4', type: 'social', label: '主力微信', addr: 'wxid_chen01', appleId: false, skin: 'lime', bg: '', note: '日常社交与登录授权' },
+      ],
+      accounts: [
+        { id: 'a1', name: 'GitHub', cat: '开发', identityId: 'id_1', user: 'jichen-dev', pw: 'Gh#2026!k9Vx@mQ', note: '已开启 2FA', color: '#24292F' },
+        { id: 'a2', name: 'Gemini', cat: 'AI', identityId: 'id_1', user: 'ji.chen@gmail.com', pw: 'Gm9$zR2!qW8&nT', note: 'Google 账号直连', color: '#3B7BFF' },
+        { id: 'a3', name: 'Notion', cat: '工具', identityId: 'id_1', user: 'ji.chen@gmail.com', pw: 'Nt#safe2026_key', note: '笔记同步', color: '#2B2F36' },
+        { id: 'a4', name: '招商银行', cat: '支付金融', identityId: 'id_3', user: '13800138866', pw: 'Cmb@8829#Pass!', note: '指纹登录', color: '#C8161D' },
+        { id: 'a5', name: '哔哩哔哩', cat: '娱乐', identityId: 'id_3', user: '星海漫游', pw: 'Bili!56789#xQ', note: '大会员', color: '#FB7299' },
+        { id: 'a6', name: '淘宝', cat: '购物', identityId: 'id_2', user: 'chen_shop', pw: 'Tb2026$BuySafe', note: '常用收货', color: '#FF5000' },
+        { id: 'a7', name: 'Steam', cat: '游戏', identityId: 'id_2', user: 'chen_play99', pw: 'Stm#99K!vR2mZ', note: '令牌已绑', color: '#1B2838' },
+      ],
+      sync: { prov: 'gitee', id: '' },
+    };
+  }
+
+  let state = load();
+  let walletTab = 'email';
+  let activeCardId = null;
+  let showAllRecent = false;
+  let vaultCat = '全部';
+  let pickerCat = '常用';
+  let pickerSelected = new Set();
+  let appStep = 1;
+  let editingAccId = null;
+  let revealedPws = new Set();
+  let formSkin = 'ocean';
+  let formType = 'email';
+  let formAppleId = false;
+  let formBg = '';
+  let graphSel = null;
+  let graphFocus = false;
+  let undoBuf = null;
+  let toastTmr = null;
+  let clipTmr = null;
+  let confCb = null;
+  const genOpts = { upper: true, lower: true, num: true, sym: true };
+
+  function load() {
+    try {
+      const r = localStorage.getItem(KEY);
+      if (r) {
+        const p = JSON.parse(r);
+        if (Array.isArray(p.identities) && Array.isArray(p.accounts)) return { ...seedDemo(), ...p };
+      }
+    } catch (e) {}
+    return seedDemo();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function uid(p) { return p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
+  function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function appMeta(name, fallback) {
+    const f = CATALOG.find(c => c.name.toLowerCase() === String(name || '').toLowerCase());
+    if (f) return { color: f.color, short: f.short };
+    const pals = ['#0B6BFF', '#1ED760', '#FF7A18', '#F42C5E', '#6C5CE7', '#0EA5A4'];
+    const i = Math.abs([...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0)) % pals.length;
+    return { color: fallback || pals[i], short: String(name || '?').slice(0, 2).toUpperCase() };
+  }
+  function maskAddr(str) {
+    if (!str) return '';
+    if (!state.privacy) return str;
+    if (str.includes('@')) {
+      const [u, d] = str.split('@');
+      return (u.slice(0, 2) || '••') + '•••@' + d;
+    }
+    return str.slice(0, 3) + ' •••• ' + str.slice(-2);
+  }
+  function pwScore(pw) {
+    if (!pw) return { s: 0, label: '未设置密码', color: 'var(--text-muted)' };
+    let s = 0;
+    if (pw.length >= 8) s += 25;
+    if (pw.length >= 12) s += 20;
+    if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s += 20;
+    if (/\d/.test(pw)) s += 15;
+    if (/[^a-zA-Z0-9]/.test(pw)) s += 20;
+    if (s < 40) return { s, label: '弱 · 建议加长并含符号', color: '#E53935' };
+    if (s < 75) return { s, label: '中 · 尚可', color: '#F59E0B' };
+    return { s: Math.min(100, s), label: '强 · 安全度高', color: '#10B981' };
+  }
+
+  // Toast
+  function toast(msg, actLabel = null, onAct = null) {
+    const el = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    const btn = document.getElementById('toastAct');
+    if (actLabel && onAct) {
+      btn.textContent = actLabel; btn.classList.remove('hidden');
+      btn.onclick = () => { onAct(); el.classList.remove('show'); };
+    } else {
+      btn.classList.add('hidden'); btn.onclick = null;
+    }
+    el.classList.add('show');
+    clearTimeout(toastTmr);
+    toastTmr = setTimeout(() => el.classList.remove('show'), actLabel ? 4800 : 2400);
+  }
+
+  function copy(text, label, secret = false) {
+    const done = () => {
+      if (secret) {
+        clearTimeout(clipTmr);
+        toast(`已复制${label}，30 秒后自动尝试清空剪贴板`);
+        clipTmr = setTimeout(() => { try { navigator.clipboard?.writeText(''); } catch (e) {} }, 30000);
+      } else toast(`已复制 ${label}`);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(t, cb) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); cb();
+  }
+
+  function confirmBox(title, msg, cb) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMsg').textContent = msg;
+    confCb = cb;
+    document.getElementById('modalConfirm').classList.add('open');
+  }
+  document.getElementById('btnConfCancel').onclick = () => { document.getElementById('modalConfirm').classList.remove('open'); confCb = null; };
+  document.getElementById('btnConfOk').onclick = () => { document.getElementById('modalConfirm').classList.remove('open'); if (confCb) { confCb(); confCb = null; } };
+
+  // Theme with Circular Reveal
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.body.classList.toggle('privacy-mode', !!state.privacy);
+    document.getElementById('privacyStatusSub').textContent = state.privacy ? '开 · 正在隐藏敏感信息' : '关 · 点击一键打码';
+    document.getElementById('themeIcon').innerHTML = state.theme === 'dark'
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/>'
+      : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+  }
+  document.getElementById('btnTheme').addEventListener('click', (e) => {
+    const next = state.theme === 'light' ? 'dark' : 'light';
+    const x = e.clientX || window.innerWidth - 40, y = e.clientY || 32;
+    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    if (document.startViewTransition) {
+      const tr = document.startViewTransition(() => { state.theme = next; save(); applyTheme(); });
+      tr.ready.then(() => document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+      )).catch(() => {});
+    } else { state.theme = next; save(); applyTheme(); }
+  });
+
+  // Popovers
+  function closePops() {
+    document.getElementById('popBackdrop').classList.remove('open');
+    document.getElementById('popAdd').classList.remove('open');
+    document.getElementById('popMore').classList.remove('open');
+  }
+  function openPop(id) {
+    const was = document.getElementById(id).classList.contains('open');
+    closePops();
+    if (!was) {
+      document.getElementById('popBackdrop').classList.add('open');
+      document.getElementById(id).classList.add('open');
+    }
+  }
+  document.getElementById('popBackdrop').onclick = closePops;
+  document.getElementById('btnAddPop').onclick = () => openPop('popAdd');
+  document.getElementById('btnMorePop').onclick = () => openPop('popMore');
+
+  // Tabs
+  function goTab(tab) {
+    closePops();
+    document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.view-pane').forEach(p => p.classList.toggle('active', p.id === 'view-' + tab));
+    if (tab === 'wallet') renderWallet();
+    if (tab === 'vault') renderVault();
+    if (tab === 'graph') renderGraph();
+  }
+  document.querySelectorAll('.dock-btn').forEach(b => b.onclick = () => goTab(b.dataset.tab));
+  document.getElementById('btnSearchJump').onclick = () => {
+    goTab('vault');
+    setTimeout(() => document.getElementById('vaultSearch').focus(), 120);
+  };
+
+  // Close Modals
+  document.querySelectorAll('[data-close]').forEach(b => {
+    b.onclick = () => document.getElementById(b.dataset.close).classList.remove('open');
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(m => {
+    m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+  });
+
+  // ===== Render Wallet View =====
+  function renderWallet() {
+    const emails = state.identities.filter(i => i.type === 'email');
+    const phones = state.identities.filter(i => i.type === 'phone');
+    const socials = state.identities.filter(i => i.type === 'social');
+    document.getElementById('walletSubtitle').textContent = `${emails.length} 个邮箱、${phones.length} 个手机号，关联着 ${state.accounts.length} 个网站与 App`;
+    document.getElementById('cntEmail').textContent = emails.length;
+    document.getElementById('cntPhone').textContent = phones.length;
+    document.getElementById('cntSocial').textContent = socials.length;
+
+    document.querySelectorAll('#walletSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.type === walletTab));
+
+    const cards = state.identities.filter(i => i.type === walletTab);
+    if (!activeCardId || !cards.some(c => c.id === activeCardId)) activeCardId = cards[0]?.id || null;
+
+    const car = document.getElementById('walletCarousel');
+    const typeLbl = walletTab === 'phone' ? '手机号' : walletTab === 'social' ? '社交账号' : '邮箱';
+    const typeSvg = walletTab === 'phone' ? SVG.phone : walletTab === 'social' ? SVG.user : SVG.mail;
+
+    car.innerHTML = cards.map(c => {
+      const cnt = state.accounts.filter(a => a.identityId === c.id).length;
+      const bgStyle = c.bg ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.55)),url('${c.bg}');"` : '';
+      return `
+        <div class="wallet-card skin-${esc(c.skin)} ${c.type === 'phone' ? 'type-phone' : ''} ${c.id === activeCardId ? 'selected' : ''}" data-cid="${esc(c.id)}" ${bgStyle}>
+          <div class="wc-top">
+            <div>
+              <div class="wc-label">${typeSvg}<span>${esc(c.label)}</span>${c.appleId ? '<span class="wc-apple">Apple ID</span>' : ''}</div>
+              ${c.type === 'phone' ? '<div class="sim-chip"></div>' : ''}
+            </div>
+            <div class="wc-count-box">
+              <div class="wc-count-num">${cnt}</div>
+              <div class="wc-count-lbl">个网站与 App</div>
+            </div>
+          </div>
+          <div class="wc-bottom">
+            <div class="wc-addr-wrap">
+              <div class="wc-addr">${esc(maskAddr(c.addr))}</div>
+              <div class="wc-meta">${esc(typeLbl)}${c.note ? ' · ' + esc(c.note.slice(0, 12)) : ''}</div>
+            </div>
+            <div class="wc-actions">
+              <button class="wc-eye" data-wact="copy" data-val="${esc(c.addr)}" title="复制地址">${SVG.copy}</button>
+              <button class="wc-eye" data-wact="privacy" title="隐私打码">${state.privacy ? SVG.eyeOff : SVG.eye}</button>
+              <button class="wc-eye" data-wact="del" data-cid="${esc(c.id)}" title="删除卡片">${SVG.trash}</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('') + `
+      <button class="ghost-card" id="btnGhostAddCard">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>添加${typeLbl}</span>
+      </button>`;
+
+    document.getElementById('carouselDots').innerHTML = [...cards, null].map((c, idx) =>
+      `<span class="dot ${(c && c.id === activeCardId) || (!cards.length && idx === 0) ? 'active' : ''}"></span>`
+    ).join('');
+
+    const active = cards.find(c => c.id === activeCardId);
+    const bound = active ? state.accounts.filter(a => a.identityId === active.id) : [];
+    document.getElementById('activeCardTitle').textContent = active ? active.label : `暂无${typeLbl}`;
+    document.getElementById('activeCardSub').textContent = active ? `用它注册或绑定的 ${bound.length} 个网站与 App` : `点击上方虚线卡片添加你的第一个${typeLbl}`;
+
+    document.getElementById('boundTray').innerHTML = bound.map(a => {
+      const m = appMeta(a.name, a.color);
+      return `<div class="tray-item" data-edit="${esc(a.id)}"><div class="squircle" style="background:${esc(m.color)};">${esc(m.short)}</div><span class="tray-name">${esc(a.name)}</span></div>`;
+    }).join('') + `<div class="tray-item add" id="trayAddBtn"><div class="squircle">+</div><span class="tray-name">添加</span></div>`;
+
+    const recent = showAllRecent ? state.accounts : state.accounts.slice(0, 5);
+    document.getElementById('btnToggleAllRecent').textContent = showAllRecent ? '收起' : `查看全部 (${state.accounts.length})`;
+    renderRows('recentContainer', recent, '添加的网站与密码会按时间出现在这里。');
+  }
+
+  document.getElementById('walletSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('.seg-btn');
+    if (!b) return;
+    walletTab = b.dataset.type;
+    activeCardId = null;
+    renderWallet();
+  });
+  document.getElementById('btnToggleAllRecent').onclick = () => { showAllRecent = !showAllRecent; renderWallet(); };
+  document.getElementById('btnQuickAddFromCard').onclick = () => openAppPicker();
+
+  document.getElementById('walletCarousel').addEventListener('click', (e) => {
+    if (e.target.closest('#btnGhostAddCard')) { openNewIdModal(walletTab); return; }
+    const act = e.target.closest('[data-wact]');
+    if (act) {
+      e.stopPropagation();
+      const k = act.dataset.wact;
+      if (k === 'copy') copy(act.dataset.val, '身份地址', false);
+      if (k === 'privacy') { state.privacy = !state.privacy; save(); applyTheme(); renderWallet(); }
+      if (k === 'del') delIdentity(act.dataset.cid);
+      return;
+    }
+    const card = e.target.closest('.wallet-card');
+    if (card) { activeCardId = card.dataset.cid; renderWallet(); }
+  });
+  document.getElementById('boundTray').addEventListener('click', (e) => {
+    if (e.target.closest('#trayAddBtn')) return openAppPicker();
+    const t = e.target.closest('[data-edit]');
+    if (t) {
+      const acc = state.accounts.find(a => a.id === t.dataset.edit);
+      if (acc) openEditAccount(acc);
+    }
+  });
+
+  function delIdentity(id) {
+    const obj = state.identities.find(i => i.id === id);
+    if (!obj) return;
+    const bound = state.accounts.filter(a => a.identityId === id);
+    confirmBox(`删除「${obj.label}」？`, bound.length ? `同时移除它关联的 ${bound.length} 个账号记录（可撤销）。` : '删除后可通过底部提示撤销。', () => {
+      undoBuf = { type: 'id', id: obj, accs: bound };
+      state.identities = state.identities.filter(i => i.id !== id);
+      state.accounts = state.accounts.filter(a => a.identityId !== id);
+      save(); renderWallet(); renderVault(); renderGraph();
+      toast(`已删除「${obj.label}」`, '撤销', () => {
+        if (undoBuf?.type === 'id') {
+          state.identities.push(undoBuf.id); state.accounts.push(...undoBuf.accs);
+          save(); renderWallet(); renderVault(); renderGraph(); undoBuf = null;
+        }
+      });
+    });
+  }
+
+  // ===== Shared Account Rows =====
+  function renderRows(containerId, list, emptyMsg) {
+    const el = document.getElementById(containerId);
+    if (!list.length) {
+      el.innerHTML = `<div class="group-card" style="padding:26px 18px; text-align:center; color:var(--text-muted); font-size:13.5px;">${esc(emptyMsg)}</div>`;
+      return;
+    }
+    el.innerHTML = `<div class="group-card">${list.map(a => {
+      const m = appMeta(a.name, a.color);
+      const idObj = state.identities.find(i => i.id === a.identityId);
+      const rev = revealedPws.has(a.id);
+      const st = pwScore(a.pw);
+      return `
+        <div class="acc-row">
+          <div class="squircle" style="background:${esc(m.color)};">${esc(m.short)}</div>
+          <div class="acc-info">
+            <div class="acc-name">${esc(a.name)}<span class="acc-tag">${esc(a.cat)}</span></div>
+            <div class="acc-sub maskable">${esc(a.user || idObj?.addr || '未指定账号')}${idObj ? ' · ' + esc(idObj.label) : ''}</div>
+            ${a.pw ? `<div class="acc-pw-line">
+              <span class="st-dot" style="background:${st.color};" title="${esc(st.label)}"></span>
+              <span class="pw-chip maskable">${rev ? esc(a.pw) : '••••••••••'}</span>
+              <button class="mini-icon-btn" style="width:24px;height:24px;" data-ract="rev" data-id="${esc(a.id)}">${rev ? SVG.eyeOff : SVG.eye}</button>
+            </div>` : ''}
+          </div>
+          <div class="row-acts">
+            ${a.pw ? `<button class="mini-icon-btn" data-ract="copy" data-id="${esc(a.id)}" title="复制密码">${SVG.copy}</button>` : ''}
+            <button class="mini-icon-btn" data-ract="edit" data-id="${esc(a.id)}" title="编辑">${SVG.edit}</button>
+            <button class="mini-icon-btn" data-ract="del" data-id="${esc(a.id)}" title="删除">${SVG.trash}</button>
+          </div>
+        </div>`;
+    }).join('')}</div>`;
+  }
+  function onRowAct(e) {
+    const b = e.target.closest('[data-ract]');
+    if (!b) return;
+    const act = b.dataset.ract, id = b.dataset.id;
+    const acc = state.accounts.find(a => a.id === id);
+    if (!acc) return;
+    if (act === 'rev') { revealedPws.has(id) ? revealedPws.delete(id) : revealedPws.add(id); renderWallet(); renderVault(); }
+    if (act === 'copy') copy(acc.pw, `${acc.name} 密码`, true);
+    if (act === 'edit') openEditAccount(acc);
+    if (act === 'del') {
+      undoBuf = { type: 'acc', acc };
+      state.accounts = state.accounts.filter(a => a.id !== id);
+      save(); renderWallet(); renderVault(); renderGraph();
+      toast(`已删除「${acc.name}」`, '撤销', () => {
+        if (undoBuf?.type === 'acc') { state.accounts.unshift(undoBuf.acc); save(); renderWallet(); renderVault(); renderGraph(); undoBuf = null; }
+      });
+    }
+  }
+  document.getElementById('recentContainer').addEventListener('click', onRowAct);
+  document.getElementById('vaultListContainer').addEventListener('click', onRowAct);
+
+  // ===== Vault View =====
+  function renderVault() {
+    const allCats = ['全部', '开发', 'AI', '社交', '购物', '支付金融', '娱乐', '游戏', '工具'];
+    document.getElementById('vaultChips').innerHTML = allCats.map(c =>
+      `<button class="f-chip ${vaultCat === c ? 'selected' : ''}" data-vc="${esc(c)}">${esc(c)}</button>`
+    ).join('');
+    const q = document.getElementById('vaultSearch').value.trim().toLowerCase();
+    const list = state.accounts.filter(a => {
+      if (vaultCat !== '全部' && a.cat !== vaultCat) return false;
+      if (!q) return true;
+      const idObj = state.identities.find(i => i.id === a.identityId);
+      return [a.name, a.user, a.cat, a.note, idObj?.label, idObj?.addr].join(' ').toLowerCase().includes(q);
+    });
+    document.getElementById('vaultSubtitle').textContent = `共 ${list.length} 条记录，点击图标复制密码`;
+    if (!state.accounts.length) {
+      document.getElementById('vaultListContainer').innerHTML = `<div class="empty-block"><h3>还没有网站</h3><p>记下一个网站或 App，选上它用的是哪个邮箱、哪个手机号和密码。</p><button class="pill-btn-dark" id="btnEmptyAddApp">添加网站或 App</button></div>`;
+      document.getElementById('btnEmptyAddApp').onclick = () => openAppPicker();
+    } else {
+      renderRows('vaultListContainer', list, '没有匹配的账号记录。');
+    }
+  }
+  document.getElementById('vaultChips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-vc]');
+    if (b) { vaultCat = b.dataset.vc; renderVault(); }
+  });
+  document.getElementById('vaultSearch').addEventListener('input', renderVault);
+
+  // ===== Relationship Graph =====
+  function renderGraph() {
+    const box = document.getElementById('graphBox');
+    const ids = state.identities, accs = state.accounts;
+    if (!ids.length || !accs.length) {
+      box.innerHTML = `<div class="empty-block" style="padding:38px 16px;"><h3>还没有可以连线的</h3><p>添加一个邮箱或手机号，再给它记几个网站，这里就会连起来。</p><button class="pill-btn-dark" id="btnEmptyGraph">添加网站或 App</button></div>`;
+      document.getElementById('btnEmptyGraph').onclick = () => openAppPicker();
+      return;
+    }
+    if (!document.getElementById('graphSvg')) {
+      box.innerHTML = '<svg class="graph-svg" id="graphSvg" viewBox="0 0 480 340"></svg>';
+      document.getElementById('graphSvg').addEventListener('click', onGraphClick);
+    }
+    const svg = document.getElementById('graphSvg');
+    const leftNodes = graphFocus && graphSel?.k === 'id' ? ids.filter(i => i.id === graphSel.id)
+      : graphFocus && graphSel?.k === 'acc' ? ids.filter(i => accs.find(a => a.id === graphSel.id)?.identityId === i.id) : ids;
+    const rightNodes = graphFocus && graphSel?.k === 'id' ? accs.filter(a => a.identityId === graphSel.id)
+      : graphFocus && graphSel?.k === 'acc' ? accs.filter(a => a.id === graphSel.id) : accs;
+    const H = Math.max(260, Math.max(leftNodes.length, rightNodes.length) * 52 + 40);
+    svg.setAttribute('viewBox', `0 0 480 ${H}`);
+    const LP = {}, RP = {};
+    leftNodes.forEach((n, i) => LP[n.id] = { x: 156, y: (H / (leftNodes.length + 1)) * (i + 1) });
+    rightNodes.forEach((n, i) => RP[n.id] = { x: 312, y: (H / (rightNodes.length + 1)) * (i + 1) });
+    const skinHex = { ocean: '#0077FF', lime: '#1DB954', sunset: '#FF7A18', berry: '#F42C5E', aurora: '#6C5CE7', glacier: '#38A3F1', coral: '#F24E3E', indigo: '#4E54C8', bay: '#0EA5A4', obsidian: '#232730' };
+
+    const edges = rightNodes.map(a => {
+      const p1 = LP[a.identityId], p2 = RP[a.id]; if (!p1 || !p2) return '';
+      const idObj = ids.find(i => i.id === a.identityId);
+      const act = !graphSel || (graphSel.k === 'id' && a.identityId === graphSel.id) || (graphSel.k === 'acc' && a.id === graphSel.id);
+      return `<path class="graph-edge" d="M ${p1.x} ${p1.y} C ${p1.x + 68} ${p1.y}, ${p2.x - 68} ${p2.y}, ${p2.x} ${p2.y}" stroke="${skinHex[idObj?.skin] || '#0077FF'}" stroke-width="${act && graphSel ? 3 : 1.8}" opacity="${act ? (graphSel ? 0.92 : 0.45) : 0.08}"/>`;
+    }).join('');
+
+    const left = leftNodes.map(n => {
+      const p = LP[n.id];
+      const act = !graphSel || (graphSel.k === 'id' && graphSel.id === n.id) || (graphSel.k === 'acc' && accs.find(a => a.id === graphSel.id)?.identityId === n.id);
+      return `<g class="graph-node" data-k="id" data-id="${esc(n.id)}" opacity="${act ? 1 : 0.22}">
+        <rect x="14" y="${p.y - 20}" width="142" height="40" rx="14" fill="${skinHex[n.skin] || '#0077FF'}"/>
+        <text x="26" y="${p.y - 2}" fill="#fff" font-size="12" font-weight="700">${esc(n.label.slice(0, 9))}</text>
+        <text x="26" y="${p.y + 12}" fill="rgba(255,255,255,0.85)" font-size="9.5">${esc(maskAddr(n.addr).slice(0, 17))}</text>
+      </g>`;
+    }).join('');
+
+    const right = rightNodes.map(n => {
+      const p = RP[n.id], m = appMeta(n.name, n.color);
+      const act = !graphSel || (graphSel.k === 'acc' && graphSel.id === n.id) || (graphSel.k === 'id' && n.identityId === graphSel.id);
+      return `<g class="graph-node" data-k="acc" data-id="${esc(n.id)}" opacity="${act ? 1 : 0.2}">
+        <rect x="312" y="${p.y - 18}" width="154" height="36" rx="12" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1"/>
+        <circle cx="332" cy="${p.y}" r="11" fill="${esc(m.color)}"/>
+        <text x="332" y="${p.y + 3.5}" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">${esc(m.short.slice(0, 2))}</text>
+        <text x="350" y="${p.y + 4}" fill="var(--text)" font-size="12" font-weight="600">${esc(n.name.slice(0, 9))}</text>
+      </g>`;
+    }).join('');
+    svg.innerHTML = edges + left + right;
+  }
+  function onGraphClick(e) {
+    const n = e.target.closest('.graph-node');
+    if (!n) { graphSel = null; graphFocus = false; renderGraph(); return; }
+    const k = n.dataset.k, id = n.dataset.id;
+    if (graphSel && graphSel.k === k && graphSel.id === id) graphFocus = !graphFocus;
+    else { graphSel = { k, id }; graphFocus = false; }
+    renderGraph();
+  }
+  document.getElementById('graphSvg').addEventListener('click', onGraphClick);
+  document.getElementById('btnGraphReset').onclick = () => { graphSel = null; graphFocus = false; renderGraph(); };
+  document.getElementById('btnGraphFocus').onclick = () => { if (!graphSel) return toast('请先点选一个节点'); graphFocus = !graphFocus; renderGraph(); };
+
+  // ===== New Identity Modal =====
+  function renderSkinGrid() {
+    document.getElementById('skinGrid').innerHTML = SKINS.map(s =>
+      `<button type="button" class="skin-swatch skin-${s.id} ${formSkin === s.id ? 'active' : ''}" data-skin="${s.id}">${s.name}</button>`
+    ).join('');
+  }
+  function syncIdPreview() {
+    const card = document.getElementById('idPreviewCard');
+    card.className = `preview-card skin-${formSkin}`;
+    card.style.backgroundImage = formBg ? `linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.55)),url('${formBg}')` : '';
+    document.getElementById('prevLabel').textContent = document.getElementById('inpIdLabel').value.trim() || '主力';
+    document.getElementById('prevAddr').textContent = document.getElementById('inpIdAddr').value.trim() || (formType === 'phone' ? '138 0013 8866' : 'name@example.com');
+    document.getElementById('prevType').textContent = formType === 'phone' ? '手机号' : formType === 'social' ? '社交账号' : '邮箱';
+    document.getElementById('lblIdAddr').textContent = formType === 'phone' ? '号码' : formType === 'social' ? '账号' : '地址';
+    document.getElementById('inpIdAddr').placeholder = formType === 'phone' ? '138 0013 8866' : formType === 'social' ? '微信号 / QQ号' : 'name@example.com';
+  }
+  function openNewIdModal(defaultType = 'email') {
+    closePops();
+    formType = defaultType; formSkin = defaultType === 'phone' ? 'bay' : defaultType === 'social' ? 'lime' : 'ocean';
+    formAppleId = false; formBg = '';
+    document.getElementById('inpIdAddr').value = '';
+    document.getElementById('inpIdLabel').value = '';
+    document.getElementById('inpIdNote').value = '';
+    document.getElementById('swAppleId').classList.remove('on');
+    document.querySelectorAll('#idTypeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.t === formType));
+    renderSkinGrid(); syncIdPreview();
+    document.getElementById('modalId').classList.add('open');
+  }
+  document.getElementById('menuNewId').onclick = () => openNewIdModal(walletTab);
+  document.getElementById('idTypeSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('.seg-btn'); if (!b) return;
+    formType = b.dataset.t;
+    document.querySelectorAll('#idTypeSeg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    syncIdPreview();
+  });
+  document.getElementById('skinGrid').addEventListener('click', (e) => {
+    const s = e.target.closest('[data-skin]'); if (!s) return;
+    formSkin = s.dataset.skin; renderSkinGrid(); syncIdPreview();
+  });
+  document.getElementById('inpIdAddr').oninput = syncIdPreview;
+  document.getElementById('inpIdLabel').oninput = syncIdPreview;
+  document.getElementById('swAppleId').onclick = () => {
+    formAppleId = !formAppleId;
+    document.getElementById('swAppleId').classList.toggle('on', formAppleId);
+  };
+  document.getElementById('btnBgNone').onclick = () => { formBg = ''; syncIdPreview(); };
+  document.getElementById('btnBgUpload').onclick = () => document.getElementById('inpBgFile').click();
+  document.getElementById('inpBgFile').onchange = (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { formBg = String(rd.result); syncIdPreview(); };
+    rd.readAsDataURL(f); e.target.value = '';
+  };
+  document.getElementById('btnSaveId').onclick = () => {
+    const addr = document.getElementById('inpIdAddr').value.trim();
+    const label = document.getElementById('inpIdLabel').value.trim() || (formType === 'phone' ? '手机卡' : '新邮箱');
+    if (!addr) return toast('请填写邮箱地址、手机号或账号');
+    const obj = { id: uid('id'), type: formType, label, addr, appleId: formAppleId, skin: formSkin, bg: formBg, note: document.getElementById('inpIdNote').value.trim() };
+    state.identities.push(obj);
+    walletTab = formType; activeCardId = obj.id;
+    save(); document.getElementById('modalId').classList.remove('open');
+    renderWallet(); renderGraph();
+    toast(`已添加「${label}」`);
+  };
+
+  // ===== App Picker / Add & Edit Account Modal =====
+  function renderPicker() {
+    document.getElementById('pickerCats').innerHTML = CATS.map(c =>
+      `<button type="button" class="f-chip ${pickerCat === c ? 'selected' : ''}" data-pc="${esc(c)}">${esc(c)}</button>`
+    ).join('');
+    const q = document.getElementById('pickerSearch').value.trim().toLowerCase();
+    const items = CATALOG.filter(c => {
+      if (q) return c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q);
+      if (pickerCat === '常用') return !!c.hot;
+      return c.cat === pickerCat;
+    });
+    document.getElementById('pickerGrid').innerHTML = items.map(c =>
+      `<button type="button" class="pick-tile ${pickerSelected.has(c.name) ? 'selected' : ''}" data-pname="${esc(c.name)}">
+        <div class="squircle" style="background:${c.color};">${esc(c.short)}</div>
+        <span class="pick-name">${esc(c.name)}</span>
+      </button>`
+    ).join('') + `
+      <button type="button" class="pick-tile" id="btnManualAdd">
+        <div class="squircle" style="background:var(--surface-track); color:var(--text-secondary);">✎</div>
+        <span class="pick-name" style="color:var(--brand); font-weight:600;">自定义</span>
+      </button>`;
+  }
+  function setAppStep(step) {
+    appStep = step;
+    document.getElementById('appStep1').classList.toggle('hidden', step !== 1);
+    document.getElementById('appStep2').classList.toggle('hidden', step !== 2);
+    document.getElementById('appModalTitle').textContent = editingAccId ? '编辑账号与密码' : (step === 1 ? '选择网站或 App' : '完善账号信息');
+    document.getElementById('btnAppModalAction').textContent = step === 1 ? (pickerSelected.size > 1 ? `添加 (${pickerSelected.size})` : '下一步') : '保存';
+  }
+  function fillAccSelects() {
+    document.getElementById('accCat').innerHTML = CATS.filter(c => c !== '常用').map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    document.getElementById('accIdSel').innerHTML = state.identities.map(i => `<option value="${esc(i.id)}">${esc(i.label)} · ${esc(i.addr)}</option>`).join('') || '<option value="">请先添加身份卡</option>';
+    if (activeCardId) document.getElementById('accIdSel').value = activeCardId;
+  }
+  function updateFormSt() {
+    const st = pwScore(document.getElementById('accPw').value);
+    document.getElementById('formStFill').style.width = st.s + '%';
+    document.getElementById('formStFill').style.background = st.color;
+    document.getElementById('formStText').textContent = st.label;
+  }
+  function openAppPicker() {
+    closePops();
+    editingAccId = null; pickerSelected.clear();
+    document.getElementById('pickerSearch').value = '';
+    document.getElementById('accName').value = '';
+    document.getElementById('accUser').value = '';
+    document.getElementById('accPw').value = '';
+    document.getElementById('accNote').value = '';
+    fillAccSelects(); updateFormSt(); renderPicker(); setAppStep(1);
+    document.getElementById('modalApp').classList.add('open');
+  }
+  function openEditAccount(acc) {
+    closePops();
+    editingAccId = acc.id;
+    fillAccSelects();
+    document.getElementById('accName').value = acc.name;
+    document.getElementById('accCat').value = acc.cat;
+    document.getElementById('accIdSel').value = acc.identityId;
+    document.getElementById('accUser').value = acc.user || '';
+    document.getElementById('accPw').value = acc.pw || '';
+    document.getElementById('accNote').value = acc.note || '';
+    updateFormSt(); setAppStep(2);
+    document.getElementById('modalApp').classList.add('open');
+  }
+  document.getElementById('menuNewApp').onclick = () => openAppPicker();
+  document.getElementById('pickerSearch').oninput = renderPicker;
+  document.getElementById('pickerCats').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-pc]'); if (!c) return;
+    pickerCat = c.dataset.pc; renderPicker();
+  });
+  document.getElementById('pickerGrid').addEventListener('click', (e) => {
+    if (e.target.closest('#btnManualAdd')) { setAppStep(2); return; }
+    const t = e.target.closest('[data-pname]'); if (!t) return;
+    const n = t.dataset.pname;
+    pickerSelected.has(n) ? pickerSelected.delete(n) : pickerSelected.add(n);
+    renderPicker();
+    document.getElementById('btnAppModalAction').textContent = pickerSelected.size > 1 ? `添加 (${pickerSelected.size})` : '下一步';
+  });
+  document.getElementById('accPw').oninput = updateFormSt;
+  document.getElementById('btnGenInForm').onclick = () => {
+    const inp = document.getElementById('accPw'); inp.type = 'text';
+    inp.value = genPassword(16, { upper: true, lower: true, num: true, sym: true }); updateFormSt();
+  };
+  document.getElementById('btnAppModalAction').onclick = () => {
+    if (appStep === 1) {
+      if (!pickerSelected.size) { setAppStep(2); return; }
+      if (pickerSelected.size === 1) {
+        const only = [...pickerSelected][0];
+        const m = CATALOG.find(c => c.name === only);
+        document.getElementById('accName').value = only;
+        if (m) document.getElementById('accCat').value = m.cat;
+        setAppStep(2);
+        return;
+      }
+      if (!state.identities.length) return toast('请先添加一个身份卡');
+      const targetId = activeCardId || state.identities[0].id;
+      const idObj = state.identities.find(i => i.id === targetId);
+      pickerSelected.forEach(name => {
+        const m = CATALOG.find(c => c.name === name);
+        state.accounts.unshift({ id: uid('a'), name, cat: m?.cat || '工具', identityId: targetId, user: idObj?.addr || '', pw: '', note: '', color: m?.color || '#0B6BFF' });
+      });
+      save(); document.getElementById('modalApp').classList.remove('open');
+      renderWallet(); renderVault(); renderGraph();
+      toast(`已批量添加 ${pickerSelected.size} 个应用`);
+      return;
+    }
+    const name = document.getElementById('accName').value.trim();
+    const identityId = document.getElementById('accIdSel').value;
+    if (!name) return toast('请输入网站或 App 名称');
+    if (!identityId) return toast('请先创建一个身份卡');
+    const payload = {
+      name, cat: document.getElementById('accCat').value, identityId,
+      user: document.getElementById('accUser').value.trim(),
+      pw: document.getElementById('accPw').value,
+      note: document.getElementById('accNote').value.trim(),
+      color: appMeta(name).color,
+    };
+    if (editingAccId) {
+      const idx = state.accounts.findIndex(a => a.id === editingAccId);
+      if (idx >= 0) state.accounts[idx] = { ...state.accounts[idx], ...payload };
+    } else state.accounts.unshift({ id: uid('a'), ...payload });
+    save(); document.getElementById('modalApp').classList.remove('open');
+    renderWallet(); renderVault(); renderGraph();
+    toast(editingAccId ? '已更新记录' : '已保存账号');
+  };
+
+  // ===== Password Generator =====
+  function genPassword(len, opts) {
+    let pool = '';
+    if (opts.upper) pool += 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    if (opts.lower) pool += 'abcdefghjkmnpqrstuvwxyz';
+    if (opts.num) pool += '23456789';
+    if (opts.sym) pool += '!@#$%^&*-_=+?';
+    if (!pool) pool = 'abcdefghjkmnpqrstuvwxyz23456789';
+    const arr = new Uint32Array(len); crypto.getRandomValues(arr);
+    return Array.from(arr, n => pool[n % pool.length]).join('');
+  }
+  function refreshGen() {
+    const l = Number(document.getElementById('genLen').value);
+    document.getElementById('genLenTxt').textContent = l + ' 位';
+    document.getElementById('genResult').textContent = genPassword(l, genOpts);
+  }
+  document.getElementById('menuGen').onclick = () => { closePops(); refreshGen(); document.getElementById('modalGen').classList.add('open'); };
+  document.getElementById('genLen').oninput = refreshGen;
+  document.getElementById('btnRegen').onclick = refreshGen;
+  document.getElementById('btnCopyGen').onclick = () => copy(document.getElementById('genResult').textContent, '生成的密码', true);
+  document.querySelectorAll('[data-gopt]').forEach(b => b.onclick = () => {
+    const k = b.dataset.gopt; genOpts[k] = !genOpts[k]; b.classList.toggle('selected', genOpts[k]); refreshGen();
+  });
+
+  // ===== More Menu Actions & AES-GCM Backup =====
+  document.getElementById('menuPrivacy').onclick = () => {
+    state.privacy = !state.privacy; save(); applyTheme(); renderWallet(); renderGraph(); closePops();
+    toast(state.privacy ? '已开启隐私打码' : '已关闭隐私打码');
+  };
+  document.getElementById('menuBackup').onclick = () => { closePops(); document.getElementById('modalBackup').classList.add('open'); };
+  document.getElementById('menuRestoreDemo').onclick = () => {
+    closePops(); const d = seedDemo(); state.identities = d.identities; state.accounts = d.accounts; activeCardId = d.identities[0].id;
+    save(); renderWallet(); renderVault(); renderGraph(); toast('已恢复示例数据');
+  };
+  document.getElementById('menuClear').onclick = () => {
+    closePops();
+    confirmBox('清空全部数据？', '当前设备的身份卡、账号和密码记录将被清空。', () => {
+      state.identities = []; state.accounts = []; activeCardId = null;
+      save(); renderWallet(); renderVault(); renderGraph(); toast('已清空全部数据');
+    });
+  };
+
+  const te = new TextEncoder(), td = new TextDecoder();
+  const toB64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+  const frB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function dKey(pw, salt) {
+    const km = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  function dlJson(obj, name) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
+  }
+  document.getElementById('menuExportPlain').onclick = () => {
+    closePops();
+    dlJson({ format: 'keyatlas-plain-v2', identities: state.identities, accounts: state.accounts.map(({ pw, ...r }) => r) }, 'keyatlas-structure.json');
+    toast('已导出不含密码的结构备份');
+  };
+  document.getElementById('btnEncExport').onclick = async () => {
+    const pw = document.getElementById('inpPassphrase').value.trim();
+    if (pw.length < 4) return toast('请先输入至少 4 位的主密码');
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await dKey(pw, salt);
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(JSON.stringify({ identities: state.identities, accounts: state.accounts })));
+    dlJson({ format: 'keyatlas-enc-v2', alg: 'AES-GCM-256', salt: toB64(salt), iv: toB64(iv), data: toB64(ct) }, 'keyatlas-backup.enc.json');
+    toast('已导出 AES-GCM-256 加密备份');
+  };
+  document.getElementById('btnEncImport').onclick = () => document.getElementById('inpImportJson').click();
+  document.getElementById('inpImportJson').onchange = async (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    try {
+      let data = JSON.parse(await f.text());
+      if (data.format === 'keyatlas-enc-v2') {
+        const pw = document.getElementById('inpPassphrase').value.trim();
+        if (!pw) return toast('请先输入解密主密码再导入');
+        const key = await dKey(pw, frB64(data.salt));
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: frB64(data.iv) }, key, frB64(data.data));
+        data = JSON.parse(td.decode(pt));
+      }
+      if (!Array.isArray(data.identities) || !Array.isArray(data.accounts)) return toast('文件格式不匹配');
+      state.identities = data.identities; state.accounts = data.accounts;
+      save(); renderWallet(); renderVault(); renderGraph();
+      document.getElementById('modalBackup').classList.remove('open');
+      toast(`导入成功：${data.identities.length} 张身份卡，${data.accounts.length} 个账号`);
+    } catch (err) { toast('解密或导入失败，请核对主密码'); }
+    finally { e.target.value = ''; }
+  };
+
+  // Boot
+  applyTheme();
+  renderWallet();
+  renderVault();
+  renderGraph();
+})();
+</script>
+</body>
+</html>

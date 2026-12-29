@@ -1,0 +1,19 @@
+{
+  "name": "钥图 KeyAtlas",
+  "short_name": "KeyAtlas",
+  "description": "轻量高颜值的本地加密账号与密码管家",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F3F7",
+  "theme_color": "#F2F3F7",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

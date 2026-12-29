@@ -1,0 +1,31 @@
+name: Deploy Web App (GitHub Pages)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'manifest.webmanifest', 'sw.js', 'icon.svg', '.github/workflows/web.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push static PWA files to gh-pages
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          cp index.html manifest.webmanifest sw.js icon.svg site/
+          touch site/.nojekyll
+          cd site
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Deploy KeyAtlas PWA ($(git -C .. rev-parse --short HEAD))"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
