@@ -1,69 +1,250 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="light" data-seed="sapphire">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#F2F3F7" />
-<title>钥图 KeyAtlas · 账号与密码管家</title>
+<meta name="theme-color" content="#F7F9FC" />
+<title>钥图 KeyAtlas · Material Design 3</title>
 <style>
-/* ===== Design Tokens: Airy MD3 Expressive + Wallet Minimalism ===== */
+/* ===== Authentic Google Material Design 3 (Expressive) Tokens ===== */
 :root {
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Google Sans", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur: 220ms;
+  /* M3 Expressive Motion */
+  --ease-emp: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-s: 160ms;
+  --dur-m: 260ms;
 
-  /* Light Palette */
-  --bg: #F2F3F7;
-  --surface: #FFFFFF;
-  --surface-subtle: #F7F8FA;
-  --surface-track: #E7E8EE;
-  --surface-glass: rgba(255, 255, 255, 0.84);
-  --surface-btn: rgba(255, 255, 255, 0.92);
-  --text: #11131A;
-  --text-secondary: #686E7E;
-  --text-muted: #9AA0B0;
-  --border: rgba(15, 23, 42, 0.06);
-  --border-strong: rgba(15, 23, 42, 0.11);
-  --accent: #181A22;
-  --accent-fg: #FFFFFF;
-  --brand: #0B6BFF;
-  --brand-soft: rgba(11, 107, 255, 0.1);
-  --danger: #E53935;
-  --danger-soft: rgba(229, 57, 53, 0.1);
-  --shadow-pill: 0 2px 10px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
-  --shadow-dock: 0 12px 34px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.85) inset;
-  --shadow-pop: 0 18px 46px rgba(15, 23, 42, 0.16), 0 2px 10px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.04);
-  --inverse-bg: #181A22;
-  --inverse-fg: #FFFFFF;
+  /* M3 Shape Scale */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 28px;
+  --r-full: 9999px;
+
+  /* Refined Ambient Shadows (Google Pixel / Wallet feel) */
+  --elev-1: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --elev-2: 0 2px 6px rgba(16, 24, 40, 0.05), 0 6px 18px rgba(16, 24, 40, 0.06);
+  --elev-3: 0 4px 10px rgba(16, 24, 40, 0.07), 0 14px 32px rgba(16, 24, 40, 0.11);
 }
 
-[data-theme="dark"] {
-  --bg: #0B0C10;
-  --surface: #16181F;
-  --surface-subtle: #1D202A;
-  --surface-track: #1F222C;
-  --surface-glass: rgba(22, 24, 31, 0.82);
-  --surface-btn: rgba(28, 31, 40, 0.92);
-  --text: #F2F4F8;
-  --text-secondary: #98A0B3;
-  --text-muted: #646B7E;
-  --border: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.13);
-  --accent: #F2F4F8;
-  --accent-fg: #11131A;
-  --brand: #4D96FF;
-  --brand-soft: rgba(77, 150, 255, 0.16);
-  --danger: #FF6B6B;
-  --danger-soft: rgba(255, 107, 107, 0.14);
-  --shadow-pill: 0 2px 12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.07);
-  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  --shadow-dock: 0 14px 38px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.09);
-  --shadow-pop: 0 20px 52px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.09);
-  --inverse-bg: #F2F4F8;
-  --inverse-fg: #11131A;
+/* Seed 1: Google Sapphire (Default Flagship Pixel Blue) */
+[data-seed="sapphire"][data-theme="light"] {
+  --md-primary: #1B6EF3;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #D3E3FD;
+  --md-on-primary-container: #041E49;
+  --md-secondary-container: #DCE6F7;
+  --md-on-secondary-container: #0E2344;
+  --md-tertiary: #146C2E;
+  --md-tertiary-container: #C4EED0;
+  --md-on-tertiary-container: #072711;
+  --md-error: #B3261E;
+  --md-error-container: #F9DEDC;
+  --md-on-error-container: #410E0B;
+
+  --md-surface: #F7F9FC;
+  --md-surface-lowest: #FFFFFF;
+  --md-surface-low: #F1F4FA;
+  --md-surface-container: #EAEFF7;
+  --md-surface-high: #E3E9F3;
+  --md-surface-highest: #DCE3EF;
+  --md-on-surface: #181C24;
+  --md-on-surface-variant: #4E5666;
+  --md-outline: #747B8C;
+  --md-outline-variant: #D0D7E3;
+  --md-state-hover: rgba(24, 28, 36, 0.06);
+  --md-inverse-surface: #282D38;
+  --md-inverse-on-surface: #EFF3FA;
+  --md-inverse-primary: #A8C7FA;
+}
+[data-seed="sapphire"][data-theme="dark"] {
+  --md-primary: #A8C7FA;
+  --md-on-primary: #062E6F;
+  --md-primary-container: #0842A0;
+  --md-on-primary-container: #D3E3FD;
+  --md-secondary-container: #28354A;
+  --md-on-secondary-container: #D6E3F8;
+  --md-tertiary: #6DD58C;
+  --md-tertiary-container: #0F5223;
+  --md-on-tertiary-container: #C4EED0;
+  --md-error: #F2B8B5;
+  --md-error-container: #8C1D18;
+  --md-on-error-container: #F9DEDC;
+
+  --md-surface: #0F1218;
+  --md-surface-lowest: #0A0D12;
+  --md-surface-low: #161A22;
+  --md-surface-container: #1C212B;
+  --md-surface-high: #242A36;
+  --md-surface-highest: #2E3544;
+  --md-on-surface: #E6EBF3;
+  --md-on-surface-variant: #B3BCCB;
+  --md-outline: #828C9F;
+  --md-outline-variant: #343C4B;
+  --md-state-hover: rgba(230, 235, 243, 0.08);
+  --md-inverse-surface: #E6EBF3;
+  --md-inverse-on-surface: #212630;
+  --md-inverse-primary: #1B6EF3;
+}
+
+/* Seed 2: Pixel Sage */
+[data-seed="sage"][data-theme="light"] {
+  --md-primary: #186C3B;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #C2EFD0;
+  --md-on-primary-container: #02210E;
+  --md-secondary-container: #D6E8DC;
+  --md-on-secondary-container: #0E2316;
+  --md-surface: #F6FAF7;
+  --md-surface-lowest: #FFFFFF;
+  --md-surface-low: #EFF5F1;
+  --md-surface-container: #E7EFEA;
+  --md-surface-high: #DFE8E2;
+  --md-surface-highest: #D6E1DA;
+  --md-on-surface: #161D18;
+  --md-on-surface-variant: #46544B;
+  --md-outline: #6E7D73;
+  --md-outline-variant: #C9D6CE;
+  --md-error: #B3261E;
+  --md-error-container: #F9DEDC;
+  --md-on-error-container: #410E0B;
+  --md-inverse-surface: #242E27;
+  --md-inverse-on-surface: #EDF5EF;
+  --md-inverse-primary: #89D6A5;
+  --md-state-hover: rgba(22, 29, 24, 0.06);
+}
+[data-seed="sage"][data-theme="dark"] {
+  --md-primary: #89D6A5;
+  --md-on-primary: #00391A;
+  --md-primary-container: #095229;
+  --md-on-primary-container: #C2EFD0;
+  --md-secondary-container: #273A2E;
+  --md-on-secondary-container: #D1E7D8;
+  --md-surface: #0E1310;
+  --md-surface-lowest: #090D0B;
+  --md-surface-low: #151C18;
+  --md-surface-container: #1B231E;
+  --md-surface-high: #232D27;
+  --md-surface-highest: #2D3831;
+  --md-on-surface: #E2EAE4;
+  --md-on-surface-variant: #AEC0B4;
+  --md-outline: #7D8F83;
+  --md-outline-variant: #313E36;
+  --md-error: #F2B8B5;
+  --md-error-container: #8C1D18;
+  --md-on-error-container: #F9DEDC;
+  --md-inverse-surface: #E2EAE4;
+  --md-inverse-on-surface: #212A24;
+  --md-inverse-primary: #186C3B;
+  --md-state-hover: rgba(226, 234, 228, 0.08);
+}
+
+/* Seed 3: Iris Plum */
+[data-seed="iris"][data-theme="light"] {
+  --md-primary: #6344C6;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #E7DFFF;
+  --md-on-primary-container: #1E0764;
+  --md-secondary-container: #E6E1F6;
+  --md-on-secondary-container: #1F1838;
+  --md-surface: #F8F7FC;
+  --md-surface-lowest: #FFFFFF;
+  --md-surface-low: #F2F0F9;
+  --md-surface-container: #EBE8F5;
+  --md-surface-high: #E4E0F0;
+  --md-surface-highest: #DDD8EA;
+  --md-on-surface: #1B1924;
+  --md-on-surface-variant: #4F4B5E;
+  --md-outline: #78738A;
+  --md-outline-variant: #D2CDE0;
+  --md-error: #B3261E;
+  --md-error-container: #F9DEDC;
+  --md-on-error-container: #410E0B;
+  --md-inverse-surface: #2B2836;
+  --md-inverse-on-surface: #F3F0FA;
+  --md-inverse-primary: #CCBDFF;
+  --md-state-hover: rgba(27, 25, 36, 0.06);
+}
+[data-seed="iris"][data-theme="dark"] {
+  --md-primary: #CCBDFF;
+  --md-on-primary: #33138E;
+  --md-primary-container: #4B2EA6;
+  --md-on-primary-container: #E7DFFF;
+  --md-secondary-container: #312B45;
+  --md-on-secondary-container: #E4DEF5;
+  --md-surface: #110F18;
+  --md-surface-lowest: #0B0A11;
+  --md-surface-low: #181622;
+  --md-surface-container: #1F1D2B;
+  --md-surface-high: #282536;
+  --md-surface-highest: #322F42;
+  --md-on-surface: #E9E6F3;
+  --md-on-surface-variant: #BBB6CE;
+  --md-outline: #89849C;
+  --md-outline-variant: #373348;
+  --md-error: #F2B8B5;
+  --md-error-container: #8C1D18;
+  --md-on-error-container: #F9DEDC;
+  --md-inverse-surface: #E9E6F3;
+  --md-inverse-on-surface: #252230;
+  --md-inverse-primary: #6344C6;
+  --md-state-hover: rgba(233, 230, 243, 0.08);
+}
+
+/* Seed 4: Warm Amber */
+[data-seed="amber"][data-theme="light"] {
+  --md-primary: #995300;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #FFDDBA;
+  --md-on-primary-container: #321800;
+  --md-secondary-container: #F2E2D0;
+  --md-on-secondary-container: #2B1C0B;
+  --md-surface: #FCF9F5;
+  --md-surface-lowest: #FFFFFF;
+  --md-surface-low: #F6F1EB;
+  --md-surface-container: #EFE9E1;
+  --md-surface-high: #E8E1D7;
+  --md-surface-highest: #E1D9CD;
+  --md-on-surface: #201A14;
+  --md-on-surface-variant: #574B3E;
+  --md-outline: #827567;
+  --md-outline-variant: #DAD0C4;
+  --md-error: #B3261E;
+  --md-error-container: #F9DEDC;
+  --md-on-error-container: #410E0B;
+  --md-inverse-surface: #312921;
+  --md-inverse-on-surface: #F7F1EA;
+  --md-inverse-primary: #FFB870;
+  --md-state-hover: rgba(32, 26, 20, 0.06);
+}
+[data-seed="amber"][data-theme="dark"] {
+  --md-primary: #FFB870;
+  --md-on-primary: #522900;
+  --md-primary-container: #743E00;
+  --md-on-primary-container: #FFDDBA;
+  --md-secondary-container: #3A2F24;
+  --md-on-secondary-container: #F2E0CE;
+  --md-surface: #14100C;
+  --md-surface-lowest: #0E0B08;
+  --md-surface-low: #1C1712;
+  --md-surface-container: #231D17;
+  --md-surface-high: #2D261F;
+  --md-surface-highest: #372F27;
+  --md-on-surface: #EFE7DE;
+  --md-on-surface-variant: #C6B9AB;
+  --md-outline: #938577;
+  --md-outline-variant: #40362C;
+  --md-error: #F2B8B5;
+  --md-error-container: #8C1D18;
+  --md-on-error-container: #F9DEDC;
+  --md-inverse-surface: #EFE7DE;
+  --md-inverse-on-surface: #2B241D;
+  --md-inverse-primary: #995300;
+  --md-state-hover: rgba(239, 231, 222, 0.08);
 }
 
 /* Circular Theme Reveal */
@@ -71,13 +252,13 @@
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
 
-/* Base */
+/* Base Reset */
 *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
   margin: 0; padding: 0;
   font-family: var(--font-sans);
-  background: var(--bg);
-  color: var(--text);
+  background: var(--md-surface);
+  color: var(--md-on-surface);
   min-height: 100%;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -85,960 +266,1069 @@ html, body {
 button, input, select, textarea { font-family: inherit; color: inherit; }
 button { cursor: pointer; border: none; background: none; padding: 0; }
 
-/* Layout Shell */
-.app-wrap {
+/* Responsive Shell */
+.app-shell {
   width: 100%;
-  max-width: 560px;
+  max-width: 540px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 0 20px 124px;
+  padding: 0 18px 104px;
   position: relative;
 }
 
-/* ===== Floating Top Utility Bar ===== */
-.top-utility {
+/* ===== MD3 Top App Bar (Clean Editorial) ===== */
+.top-app-bar {
   position: sticky; top: 0; z-index: 30;
-  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
-  padding: max(14px, env(safe-area-inset-top)) 0 10px;
-  pointer-events: none;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: max(12px, env(safe-area-inset-top)) 0 10px;
+  background: var(--md-surface);
+  transition: box-shadow var(--dur-s);
 }
-.top-utility > * { pointer-events: auto; }
-.circle-btn {
-  width: 38px; height: 38px; border-radius: 50%;
-  background: var(--surface-btn);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-pill);
-  color: var(--text);
+.top-brand {
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.brand-gem {
+  width: 34px; height: 34px; border-radius: 12px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
   display: grid; place-items: center;
-  transition: transform 140ms var(--ease), background var(--dur);
 }
-.circle-btn:hover { transform: translateY(-1px); }
-.circle-btn:active { transform: scale(0.92); }
-.circle-btn.active { background: var(--brand); color: #fff; }
+.brand-txt { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--md-on-surface); }
+.top-actions { display: flex; align-items: center; gap: 4px; }
+.m3-icon-btn {
+  width: 40px; height: 40px; border-radius: var(--r-full);
+  color: var(--md-on-surface-variant);
+  display: grid; place-items: center;
+  transition: background var(--dur-s), color var(--dur-s), transform 120ms;
+}
+.m3-icon-btn:hover { background: var(--md-state-hover); color: var(--md-on-surface); }
+.m3-icon-btn:active { transform: scale(0.92); }
+.m3-icon-btn.tonal {
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+}
+.m3-icon-btn.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
 
-/* ===== Editorial Page Header ===== */
-.page-head { margin: 4px 0 16px; }
-.page-title {
-  font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+/* Large Headline Area */
+.headline-block { margin: 6px 0 16px; }
+.m3-display {
+  font-size: 32px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.18;
   margin: 0;
 }
-.page-sub {
-  font-size: 13.5px; color: var(--text-secondary); margin-top: 6px;
+.m3-supporting {
+  font-size: 13.5px; color: var(--md-on-surface-variant); margin-top: 4px;
 }
 
-/* View Switching */
-.view-pane { display: none; animation: paneIn 260ms var(--ease); }
+/* View Pane Animation */
+.view-pane { display: none; animation: m3In 260ms var(--ease-emp); }
 .view-pane.active { display: block; }
-@keyframes paneIn {
-  from { opacity: 0; transform: translateY(8px); }
+@keyframes m3In {
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ===== Segmented Capsule Control ===== */
-.seg-capsule {
+/* ===== MD3 Connected Segmented Button Group ===== */
+.m3-seg-group {
   display: inline-flex;
-  background: var(--surface-track);
-  border-radius: 14px;
+  background: var(--md-surface-container);
+  border-radius: var(--r-full);
   padding: 4px;
-  gap: 2px;
-  margin-bottom: 22px;
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
+  gap: 3px;
+  margin-bottom: 18px;
 }
-.seg-capsule::-webkit-scrollbar { display: none; }
-.seg-btn {
-  height: 34px; padding: 0 14px;
-  border-radius: 10px;
+.m3-seg-btn {
+  height: 36px; padding: 0 16px;
+  border-radius: var(--r-full);
   font-size: 13px; font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--md-on-surface-variant);
   display: inline-flex; align-items: center; gap: 6px;
   white-space: nowrap;
-  transition: all 200ms var(--ease);
+  transition: all 200ms var(--ease-emp);
 }
-.seg-btn .cnt { font-weight: 500; opacity: 0.72; font-size: 12px; }
-.seg-btn.active {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+.m3-seg-btn:hover { color: var(--md-on-surface); }
+.m3-seg-btn.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  box-shadow: var(--elev-1);
+}
+.seg-badge {
+  font-size: 11px; font-weight: 700; opacity: 0.78;
 }
 
-/* ===== Radiant Luminous Wallet Card Carousel ===== */
-.carousel-viewport {
-  display: flex; gap: 14px; overflow-x: auto;
+/* ===== Google Wallet × MD3 Radiant Identity Cards ===== */
+.carousel-track {
+  display: flex; gap: 12px; overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 4px 4px 20px;
-  margin: 0 -4px;
+  padding: 4px 2px 18px;
+  margin: 0 -2px;
   scrollbar-width: none;
-  align-items: stretch;
 }
-.carousel-viewport::-webkit-scrollbar { display: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
 
-/* 10 Luminous Card Skins */
-.skin-ocean { background: radial-gradient(circle at 22% 18%, #63B3FF 0%, #0077FF 38%, #0F2B9C 100%); --glow: rgba(0, 119, 255, 0.34); }
-.skin-lime { background: radial-gradient(circle at 18% 18%, #B4F556 0%, #1ED760 46%, #0B6E4F 100%); --glow: rgba(30, 215, 96, 0.3); }
-.skin-sunset { background: radial-gradient(circle at 20% 20%, #FFD166 0%, #FF7A18 48%, #C43B3B 100%); --glow: rgba(255, 122, 24, 0.32); }
-.skin-berry { background: radial-gradient(circle at 20% 18%, #FF7AA2 0%, #F42C5E 48%, #7E1D5D 100%); --glow: rgba(244, 44, 94, 0.32); }
-.skin-aurora { background: radial-gradient(circle at 18% 18%, #B388FF 0%, #6C5CE7 48%, #341F97 100%); --glow: rgba(108, 92, 231, 0.34); }
-.skin-glacier { background: radial-gradient(circle at 22% 15%, #9AE6FF 0%, #38A3F1 45%, #1D4E89 100%); --glow: rgba(56, 163, 241, 0.3); }
-.skin-coral { background: radial-gradient(circle at 18% 18%, #FF9F7A 0%, #F24E3E 48%, #8F1D2C 100%); --glow: rgba(242, 78, 62, 0.32); }
-.skin-indigo { background: radial-gradient(circle at 20% 18%, #8E9EFF 0%, #4E54C8 50%, #242466 100%); --glow: rgba(78, 84, 200, 0.34); }
-.skin-bay { background: radial-gradient(circle at 20% 18%, #5EFCE8 0%, #0EA5A4 48%, #0E4D64 100%); --glow: rgba(14, 165, 164, 0.32); }
-.skin-obsidian { background: radial-gradient(circle at 22% 18%, #525866 0%, #232730 52%, #0D0F13 100%); --glow: rgba(15, 23, 42, 0.38); }
+/* 10 Flagship Radiant Mesh Skins */
+.skin-ocean { background: radial-gradient(circle at 18% 18%, #63B3FF 0%, #1B6EF3 44%, #0B2D8A 100%); --glow: rgba(27, 110, 243, 0.30); }
+.skin-lime { background: radial-gradient(circle at 18% 18%, #A8F568 0%, #16A34A 48%, #0A522C 100%); --glow: rgba(22, 163, 74, 0.28); }
+.skin-sunset { background: radial-gradient(circle at 20% 20%, #FFD166 0%, #F97316 48%, #B91C1C 100%); --glow: rgba(249, 115, 22, 0.28); }
+.skin-berry { background: radial-gradient(circle at 20% 18%, #FF82AB 0%, #E11D48 48%, #701A55 100%); --glow: rgba(225, 29, 72, 0.28); }
+.skin-aurora { background: radial-gradient(circle at 18% 18%, #C4B5FD 0%, #6D28D9 48%, #2E1065 100%); --glow: rgba(109, 40, 217, 0.30); }
+.skin-glacier { background: radial-gradient(circle at 22% 15%, #A5F3FC 0%, #0284C7 46%, #1E3A8A 100%); --glow: rgba(2, 132, 199, 0.28); }
+.skin-coral { background: radial-gradient(circle at 18% 18%, #FDBA74 0%, #EA580C 48%, #9A3412 100%); --glow: rgba(234, 88, 12, 0.28); }
+.skin-indigo { background: radial-gradient(circle at 20% 18%, #A5B4FC 0%, #4338CA 50%, #1E1B4B 100%); --glow: rgba(67, 56, 202, 0.30); }
+.skin-bay { background: radial-gradient(circle at 20% 18%, #5EEAD4 0%, #0D9488 48%, #115E59 100%); --glow: rgba(13, 148, 136, 0.28); }
+.skin-obsidian { background: radial-gradient(circle at 22% 18%, #525B6C 0%, #1F242D 52%, #0B0D12 100%); --glow: rgba(15, 23, 42, 0.34); }
 
-.wallet-card {
+.id-card {
   position: relative;
-  flex: 0 0 82%;
-  min-height: 184px;
+  flex: 0 0 84%;
+  min-height: 182px;
   scroll-snap-align: center;
-  border-radius: 24px;
-  padding: 18px 20px;
+  border-radius: var(--r-xl);
+  padding: 20px;
   color: #FFFFFF;
   display: flex; flex-direction: column; justify-content: space-between;
   overflow: hidden;
   background-size: cover; background-position: center;
-  box-shadow: 0 14px 30px -6px var(--glow, rgba(0, 119, 255, 0.28)), 0 2px 6px rgba(0,0,0,0.08);
-  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+  box-shadow: 0 12px 26px -6px var(--glow, rgba(27, 110, 243, 0.28)), 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 200ms var(--ease-emp);
   cursor: pointer;
 }
-.wallet-card.selected { transform: translateY(-2px); }
-.wallet-card::after {
+.id-card::before {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,0.14) 100%);
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   pointer-events: none;
 }
-.wallet-card.type-phone {
+.id-card.selected { transform: translateY(-2px); }
+.id-card.type-phone {
   clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
 }
-.wc-top, .wc-bottom {
+.ic-top, .ic-bottom {
   position: relative; z-index: 2;
   display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
 }
-.wc-label {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 14px; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.12);
+.ic-label {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 14px; font-weight: 700;
 }
-.wc-apple {
+.ic-tag {
   font-size: 10.5px; font-weight: 700;
-  background: rgba(255,255,255,0.22); backdrop-filter: blur(8px);
-  padding: 2px 7px; border-radius: 99px;
+  padding: 2px 8px; border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.22); backdrop-filter: blur(8px);
 }
-.wc-count-box { text-align: right; line-height: 1; }
-.wc-count-num { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
-.wc-count-lbl { font-size: 11px; opacity: 0.88; margin-top: 3px; }
 .sim-chip {
-  width: 34px; height: 24px; border-radius: 6px; margin-top: 6px;
+  width: 34px; height: 24px; border-radius: 6px; margin-top: 8px;
   background: linear-gradient(135deg, #FBE29D 0%, #CFA243 100%);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
   position: relative;
 }
-.sim-chip::before {
-  content: ""; position: absolute; inset: 4px; border: 1px solid rgba(0,0,0,0.22); border-radius: 3px;
-}
-.wc-bottom { align-items: flex-end; margin-top: 24px; }
-.wc-addr-wrap { min-width: 0; }
-.wc-addr {
-  font-size: 19px; font-weight: 700; letter-spacing: -0.01em;
-  word-break: break-all; line-height: 1.25;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.16);
-}
-.wc-meta { font-size: 12px; opacity: 0.86; margin-top: 4px; }
-.wc-actions { display: flex; gap: 6px; flex-shrink: 0; }
-.wc-eye {
-  width: 32px; height: 32px; border-radius: 50%;
-  background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+.sim-chip::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 3px; }
+.ic-count { text-align: right; line-height: 1; }
+.ic-count-num { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; }
+.ic-count-lbl { font-size: 11px; opacity: 0.88; margin-top: 3px; }
+.ic-bottom { align-items: flex-end; margin-top: 22px; }
+.ic-addr { font-size: 18.5px; font-weight: 700; letter-spacing: -0.01em; word-break: break-all; line-height: 1.25; }
+.ic-meta { font-size: 12px; opacity: 0.86; margin-top: 3px; }
+.ic-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.ic-pill-btn {
+  width: 34px; height: 34px; border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px);
   color: #fff; display: grid; place-items: center;
-  transition: background 150ms;
+  transition: background 150ms, transform 120ms;
 }
-.wc-eye:hover { background: rgba(255,255,255,0.34); }
+.ic-pill-btn:hover { background: rgba(255, 255, 255, 0.34); }
+.ic-pill-btn:active { transform: scale(0.92); }
 
-/* Ghost Add Card */
+/* Dashed Ghost Add Card */
 .ghost-card {
-  flex: 0 0 58%;
-  min-height: 184px;
+  flex: 0 0 54%; min-height: 182px;
   scroll-snap-align: center;
-  border-radius: 24px;
-  border: 1.5px dashed var(--border-strong);
-  background: transparent;
-  color: var(--text-muted);
+  border-radius: var(--r-xl);
+  border: 1.5px dashed var(--md-outline-variant);
+  background: var(--md-surface-low);
+  color: var(--md-on-surface-variant);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   font-size: 13.5px; font-weight: 600;
-  transition: background 180ms, color 180ms, border-color 180ms;
+  transition: all 180ms var(--ease-emp);
 }
-.ghost-card:hover { background: var(--surface); color: var(--text-secondary); border-color: var(--brand); }
+.ghost-card:hover { border-color: var(--md-primary); color: var(--md-primary); background: var(--md-primary-container); }
 
-/* Dots Indicator */
-.carousel-dots {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  margin-top: -6px; margin-bottom: 24px;
-}
-.dot {
-  width: 6px; height: 6px; border-radius: 99px;
-  background: var(--border-strong);
-  transition: width 220ms var(--ease), background 220ms;
-}
-.dot.active { width: 18px; background: var(--text); }
+/* Dots */
+.carousel-dots { display: flex; justify-content: center; gap: 6px; margin: -4px 0 22px; }
+.dot { width: 6px; height: 6px; border-radius: var(--r-full); background: var(--md-outline-variant); transition: all 220ms var(--ease-emp); }
+.dot.active { width: 20px; background: var(--md-primary); }
 
 /* ===== Section Header ===== */
-.sec-head {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
-  margin: 22px 0 12px;
-}
-.sec-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-.sec-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
-.pill-btn {
-  height: 30px; padding: 0 12px; border-radius: 99px;
-  background: var(--surface);
-  box-shadow: var(--shadow-pill);
-  font-size: 12.5px; font-weight: 600; color: var(--text);
-  display: inline-flex; align-items: center; gap: 5px;
-  white-space: nowrap;
-  transition: transform 130ms, background 150ms;
-}
-.pill-btn:active { transform: scale(0.95); }
-.pill-btn-dark {
-  height: 40px; padding: 0 22px; border-radius: 99px;
-  background: var(--accent); color: var(--accent-fg);
-  font-size: 14px; font-weight: 700;
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  transition: transform 130ms, opacity 150ms;
-}
-.pill-btn-dark:active { transform: scale(0.96); }
-.pill-btn-soft {
-  height: 38px; padding: 0 18px; border-radius: 99px;
-  background: var(--surface-track); color: var(--text);
-  font-size: 13.5px; font-weight: 600;
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-}
-.pill-btn-danger {
-  height: 38px; padding: 0 18px; border-radius: 99px;
-  background: var(--danger-soft); color: var(--danger);
-  font-size: 13.5px; font-weight: 600;
-}
+.sec-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 20px 0 10px; }
+.sec-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--md-on-surface); }
+.sec-sub { font-size: 12.5px; color: var(--md-on-surface-variant); margin-top: 2px; }
 
-/* ===== Bound Apps Tray ===== */
-.bound-tray {
-  background: var(--surface);
-  border-radius: 24px;
+/* ===== M3 Buttons ===== */
+.m3-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 40px; padding: 0 20px; border-radius: var(--r-full);
+  font-size: 13.5px; font-weight: 600; white-space: nowrap;
+  transition: all var(--dur-s) var(--ease-emp), transform 120ms;
+}
+.m3-btn:active { transform: scale(0.96); }
+.m3-btn-filled { background: var(--md-primary); color: var(--md-on-primary); }
+.m3-btn-filled:hover { filter: brightness(1.06); box-shadow: var(--elev-1); }
+.m3-btn-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.m3-btn-tonal:hover { filter: brightness(0.97); }
+.m3-btn-outlined { border: 1px solid var(--md-outline-variant); color: var(--md-primary); background: var(--md-surface-lowest); }
+.m3-btn-outlined:hover { background: var(--md-state-hover); }
+.m3-btn-danger { background: var(--md-error-container); color: var(--md-on-error-container); }
+.m3-btn-sm { height: 32px; padding: 0 14px; font-size: 12.5px; }
+
+/* ===== Elevated Tonal Card Tray (Bound Apps) ===== */
+.elev-card {
+  background: var(--md-surface-lowest);
+  border-radius: var(--r-xl);
+  box-shadow: var(--elev-1);
   padding: 16px;
-  box-shadow: var(--shadow-card);
-  display: flex; gap: 14px; overflow-x: auto;
-  scrollbar-width: none;
 }
+.bound-tray { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
 .bound-tray::-webkit-scrollbar { display: none; }
-.tray-item {
-  flex: 0 0 60px;
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  cursor: pointer;
-}
+.tray-item { flex: 0 0 60px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
 .squircle {
-  width: 48px; height: 48px; border-radius: 14px;
+  width: 48px; height: 48px; border-radius: 16px;
   display: grid; place-items: center;
-  color: #fff; font-weight: 800; font-size: 16px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  transition: transform 140ms var(--ease);
+  color: #fff; font-weight: 700; font-size: 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 140ms var(--ease-emp);
 }
 .tray-item:active .squircle { transform: scale(0.92); }
 .tray-item.add .squircle {
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
-  box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  box-shadow: none;
 }
-.tray-name {
-  font-size: 11.5px; font-weight: 500; color: var(--text-secondary);
-  max-width: 60px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+.tray-lbl { font-size: 11.5px; font-weight: 500; color: var(--md-on-surface-variant); max-width: 60px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* ===== Account Rows Card ===== */
-.group-card {
-  background: var(--surface);
-  border-radius: 24px;
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-.acc-row {
+/* ===== M3 Segmented Expressive List Cards ===== */
+.list-stack { display: flex; flex-direction: column; gap: 4px; }
+.list-item {
+  background: var(--md-surface-lowest);
+  box-shadow: var(--elev-1);
+  border-radius: 8px;
+  padding: 13px 14px;
   display: flex; align-items: center; gap: 12px;
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--border);
-  transition: background 150ms;
+  transition: background var(--dur-s), transform 120ms;
 }
-.acc-row:last-child { border-bottom: none; }
-.acc-row:hover { background: var(--surface-subtle); }
-.acc-row .squircle { width: 42px; height: 42px; border-radius: 12px; font-size: 15px; flex-shrink: 0; }
-.acc-info { flex: 1; min-width: 0; }
-.acc-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-.acc-tag {
+.list-item:first-child { border-top-left-radius: var(--r-lg); border-top-right-radius: var(--r-lg); }
+.list-item:last-child { border-bottom-left-radius: var(--r-lg); border-bottom-right-radius: var(--r-lg); }
+.list-item:hover { background: var(--md-surface-low); }
+.list-item .squircle { width: 42px; height: 42px; border-radius: 14px; font-size: 15px; flex-shrink: 0; }
+.li-body { flex: 1; min-width: 0; }
+.li-title { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.li-chip {
   font-size: 10.5px; font-weight: 600;
-  color: var(--text-secondary); background: var(--surface-track);
-  padding: 1px 6px; border-radius: 6px;
+  padding: 1px 7px; border-radius: var(--r-xs);
+  background: var(--md-surface-container); color: var(--md-on-surface-variant);
 }
-.acc-sub {
-  font-size: 12.5px; color: var(--text-secondary); margin-top: 2px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.acc-pw-line { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-.pw-chip {
+.li-sub { font-size: 12.5px; color: var(--md-on-surface-variant); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.li-pw { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.pw-pill {
   font-family: var(--font-mono); font-size: 12px;
-  background: var(--surface-subtle); padding: 2px 8px; border-radius: 6px;
+  background: var(--md-surface-container); padding: 2px 8px; border-radius: var(--r-xs);
   max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .st-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-.row-acts { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
-.mini-icon-btn {
-  width: 32px; height: 32px; border-radius: 50%;
-  color: var(--text-secondary); display: grid; place-items: center;
-  transition: background 140ms, color 140ms;
-}
-.mini-icon-btn:hover { background: var(--surface-track); color: var(--text); }
+.li-acts { display: flex; gap: 2px; flex-shrink: 0; }
+.li-acts .m3-icon-btn { width: 34px; height: 34px; }
 
-/* Privacy Mask */
+/* ===== M3 Search Bar (Pill) ===== */
+.m3-search {
+  display: flex; align-items: center; gap: 10px;
+  height: 50px; padding: 0 18px;
+  border-radius: var(--r-full);
+  background: var(--md-surface-container);
+  margin-bottom: 14px;
+  transition: box-shadow var(--dur-s), background var(--dur-s);
+}
+.m3-search:focus-within {
+  background: var(--md-surface-lowest);
+  box-shadow: 0 0 0 2px var(--md-primary), var(--elev-1);
+}
+.m3-search input { flex: 1; border: none; background: transparent; outline: none; font-size: 14.5px; }
+.m3-search input::placeholder { color: var(--md-on-surface-variant); }
+
+/* ===== M3 Filter Chips ===== */
+.chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+.m3-chip {
+  flex-shrink: 0;
+  height: 32px; padding: 0 14px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-lowest);
+  color: var(--md-on-surface-variant);
+  font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: all var(--dur-s) var(--ease-emp);
+}
+.m3-chip.selected {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-color: transparent;
+}
+
+/* ===== OnePlus 15T (6.32" 2640x1216, 1.1mm narrow bezels, 165Hz) Adaptation ===== */
+@media (max-width: 440px) {
+  .app-shell {
+    padding: 0 14px 98px;
+  }
+  .top-app-bar {
+    padding-top: max(14px, env(safe-area-inset-top));
+    padding-bottom: 6px;
+  }
+  .headline-block { margin: 2px 0 12px; }
+  .m3-display { font-size: 28px; }
+  .id-card {
+    flex: 0 0 88%;
+    min-height: 168px;
+    padding: 17px 18px;
+  }
+  .ic-addr { font-size: 17px; }
+  .m3-fab {
+    right: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    height: 52px;
+    padding: 0 18px;
+  }
+  .m3-navbar {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    padding: 5px;
+    gap: 2px;
+  }
+  .m3-nav-item { height: 40px; padding: 0 9px; font-size: 12px; gap: 4px; }
+  .m3-nav-item.active { padding: 0 12px; }
+}
+.id-card, .list-item, .m3-nav-item, .m3-fab, .g-node {
+  will-change: transform, opacity;
+}
+
+/* ===== Redesigned MD3 Expressive Constellation Graph ===== */
+.graph-canvas {
+  position: relative;
+  background-color: var(--md-surface-lowest);
+  background-image: radial-gradient(color-mix(in srgb, var(--md-outline-variant) 55%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-radius: var(--r-xl);
+  box-shadow: var(--elev-1);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+  padding: 18px 12px;
+  overflow: hidden;
+  min-height: 290px;
+}
+.graph-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.g-edge {
+  fill: none;
+  stroke-linecap: round;
+  transition: opacity 220ms var(--ease-emp), stroke-width 220ms var(--ease-emp);
+}
+.graph-cols {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 34px;
+  align-items: center;
+}
+.graph-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.graph-col-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--md-on-surface-variant);
+  text-transform: uppercase;
+  padding: 0 4px 2px;
+  opacity: 0.8;
+}
+.g-node {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 16px;
+  background: var(--md-surface-low);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 48%, transparent);
+  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.04);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  transition: opacity 220ms var(--ease-emp), transform 180ms var(--ease-emp), border-color 180ms, box-shadow 180ms, background 180ms;
+}
+.g-node:active { transform: scale(0.96); }
+.g-node.dim { opacity: 0.24; }
+.g-node.focused {
+  background: var(--md-surface-lowest);
+  border-color: var(--node-color, var(--md-primary));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--node-color, var(--md-primary)) 22%, transparent), 0 6px 16px rgba(16, 24, 40, 0.09);
+  transform: translateY(-1px);
+}
+.g-id-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--node-color, #1B6EF3) 20%, transparent);
+}
+.g-app-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.g-text { min-width: 0; flex: 1; }
+.g-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+.g-sub {
+  font-size: 10.5px;
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.g-count {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: var(--md-surface-container);
+  color: var(--md-on-surface-variant);
+  flex-shrink: 0;
+}
+.g-pw-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #146C2E;
+  flex-shrink: 0;
+}
+.graph-detail {
+  margin-top: 12px;
+  background: var(--md-surface-lowest);
+  border-radius: var(--r-lg);
+  box-shadow: var(--elev-1);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  animation: m3In 200ms var(--ease-emp);
+}
+.graph-detail-info { min-width: 0; flex: 1; }
+.graph-detail-t { font-size: 14.5px; font-weight: 700; color: var(--md-on-surface); }
+.graph-detail-s { font-size: 12px; color: var(--md-on-surface-variant); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Privacy Blur */
 body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
 .maskable { transition: filter 180ms ease; }
-.footnote {
-  font-size: 12px; color: var(--text-muted); line-height: 1.55;
-  margin-top: 20px; padding: 0 4px;
-}
+.footnote { font-size: 12px; color: var(--md-on-surface-variant); opacity: 0.78; line-height: 1.55; margin-top: 20px; padding: 0 4px; }
 
-/* ===== Search Bar ===== */
-.search-pill {
-  display: flex; align-items: center; gap: 8px;
-  background: var(--surface);
-  border-radius: 14px;
-  padding: 0 14px; height: 44px;
-  box-shadow: var(--shadow-card);
-  margin-bottom: 14px;
-}
-.search-pill input {
-  flex: 1; border: none; background: transparent; outline: none; font-size: 14px;
-}
-.search-pill input::placeholder { color: var(--text-muted); }
+/* Empty State */
+.empty-box { text-align: center; padding: 48px 20px 28px; }
+.empty-box h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
+.empty-box p { font-size: 13.5px; color: var(--md-on-surface-variant); margin: 0 0 18px; line-height: 1.5; }
 
-/* Filter Chips (Dark Solid Active like screenshot) */
-.chip-strip {
-  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
-  scrollbar-width: none;
+/* ===== Authentic MD3 Extended FAB ===== */
+.m3-fab {
+  position: fixed;
+  right: max(18px, calc(50% - 252px));
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 38;
+  height: 56px; padding: 0 20px;
+  border-radius: 16px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  box-shadow: var(--elev-3);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14.5px; font-weight: 700;
+  transition: transform 180ms var(--ease-spring), box-shadow 180ms;
 }
-.chip-strip::-webkit-scrollbar { display: none; }
-.f-chip {
-  flex-shrink: 0;
-  height: 31px; padding: 0 13px; border-radius: 99px;
-  background: var(--surface);
-  box-shadow: var(--shadow-pill);
-  font-size: 12.5px; font-weight: 600; color: var(--text-secondary);
-  transition: all 160ms var(--ease);
-}
-.f-chip.selected {
-  background: var(--accent); color: var(--accent-fg);
-  box-shadow: none;
-}
+.m3-fab:hover { transform: translateY(-2px); }
+.m3-fab:active { transform: scale(0.94); }
 
-/* ===== Relationship Graph ===== */
-.graph-box {
-  background: var(--surface);
-  border-radius: 24px;
-  padding: 14px;
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-.graph-svg { width: 100%; display: block; }
-.graph-node { cursor: pointer; transition: opacity 200ms; }
-.graph-edge { fill: none; transition: opacity 200ms, stroke-width 200ms; }
-
-/* ===== Empty State ===== */
-.empty-block {
-  text-align: center; padding: 56px 24px 30px;
-}
-.empty-block h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; }
-.empty-block p { font-size: 13.5px; color: var(--text-secondary); margin: 0 0 20px; line-height: 1.5; }
-
-/* ===== Floating Capsule Bottom Dock ===== */
-.dock-wrap {
+/* ===== MD3 Expressive Floating Dock ===== */
+.m3-navbar {
   position: fixed;
   bottom: max(18px, env(safe-area-inset-bottom));
   left: 50%; transform: translateX(-50%);
   z-index: 35;
-}
-.dock {
-  display: flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 4px;
   padding: 6px;
-  border-radius: 999px;
-  background: var(--surface-glass);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  box-shadow: var(--shadow-dock);
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--md-surface-lowest) 88%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--md-outline-variant);
+  box-shadow: var(--elev-3);
 }
-.dock-btn {
-  width: 58px; height: 44px; border-radius: 999px;
+.m3-nav-item {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 44px; padding: 0 14px;
+  border-radius: var(--r-full);
+  color: var(--md-on-surface-variant);
+  font-size: 13px; font-weight: 600;
+  white-space: nowrap;
+  transition: background 220ms var(--ease-emp), color 220ms, padding 220ms var(--ease-emp);
+}
+.m3-nav-pill {
   display: grid; place-items: center;
-  color: var(--text-secondary);
-  transition: all 220ms var(--ease);
+  width: 22px; height: 22px;
 }
-.dock-btn.active {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
-}
-[data-theme="dark"] .dock-btn.active {
-  background: rgba(255,255,255,0.12);
+.m3-nav-item:hover { background: var(--md-state-hover); color: var(--md-on-surface); }
+.m3-nav-item.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-weight: 700;
+  padding: 0 18px;
 }
 
-/* ===== Popover Menus (+ and ...) ===== */
-.pop-backdrop {
-  position: fixed; inset: 0; z-index: 50; display: none;
-}
-.pop-backdrop.open { display: block; }
-.popover {
+/* ===== MD3 Menu Surface (Overflow ...) ===== */
+.menu-backdrop { position: fixed; inset: 0; z-index: 50; display: none; }
+.menu-backdrop.open { display: block; }
+.m3-menu {
   position: fixed;
-  top: calc(max(14px, env(safe-area-inset-top)) + 48px);
-  right: max(20px, calc(50% - 260px));
-  width: 248px;
-  background: var(--surface);
-  border-radius: 20px;
+  top: calc(max(12px, env(safe-area-inset-top)) + 48px);
+  right: max(18px, calc(50% - 252px));
+  width: 264px;
+  background: var(--md-surface-lowest);
+  border-radius: var(--r-lg);
   padding: 8px;
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--elev-3);
   z-index: 55;
   display: none;
-  animation: popIn 180ms var(--ease);
   transform-origin: top right;
+  animation: menuPop 180ms var(--ease-emp);
 }
-.popover.open { display: block; }
-@keyframes popIn {
-  from { opacity: 0; transform: scale(0.92) translateY(-6px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-.pop-item {
+.m3-menu.open { display: block; }
+@keyframes menuPop { from { opacity: 0; transform: scale(0.92) translateY(-6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.menu-item {
   width: 100%; text-align: left;
-  padding: 11px 12px; border-radius: 12px;
+  padding: 11px 12px; border-radius: var(--r-sm);
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   transition: background 140ms;
 }
-.pop-item:hover { background: var(--surface-subtle); }
-.pop-item-title { font-size: 14px; font-weight: 600; }
-.pop-item-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
-.pop-item.danger .pop-item-title, .pop-item.danger svg { color: var(--danger); }
-.pop-sep { height: 1px; background: var(--border); margin: 6px 10px; }
+.menu-item:hover { background: var(--md-state-hover); }
+.menu-item-t { font-size: 14px; font-weight: 600; }
+.menu-item-s { font-size: 11.5px; color: var(--md-on-surface-variant); margin-top: 1px; }
+.menu-item.danger .menu-item-t, .menu-item.danger svg { color: var(--md-error); }
+.menu-div { height: 1px; background: var(--md-outline-variant); margin: 6px 10px; opacity: 0.6; }
+.seed-row { display: flex; gap: 10px; padding: 8px 12px 6px; align-items: center; }
+.seed-dot {
+  width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+  transition: transform 140ms;
+}
+.seed-dot.active { box-shadow: 0 0 0 2px var(--md-surface-lowest), 0 0 0 4px var(--md-primary); }
 
-/* ===== Centered Modal Sheets (New Identity / App Picker / etc.) ===== */
-.modal-backdrop {
+/* ===== Authentic MD3 Modal Bottom Sheets ===== */
+.sheet-backdrop {
   position: fixed; inset: 0; z-index: 70;
-  background: rgba(15, 23, 42, 0.36);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: none; align-items: center; justify-content: center;
-  padding: 16px;
+  background: rgba(10, 14, 22, 0.42);
+  display: none; align-items: flex-end; justify-content: center;
+  backdrop-filter: blur(4px);
 }
-.modal-backdrop.open { display: flex; animation: fadeIn 180ms ease; }
+.sheet-backdrop.open { display: flex; animation: fadeIn 180ms ease; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.modal-card {
-  width: 100%; max-width: 440px; max-height: 88vh;
-  background: var(--surface-subtle);
-  border-radius: 28px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
-  display: flex; flex-direction: column; overflow: hidden;
-  animation: modalUp 240ms var(--ease);
+.m3-sheet {
+  width: 100%; max-width: 540px; max-height: 90vh;
+  background: var(--md-surface-low);
+  border-radius: 28px 28px 0 0;
+  padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  box-shadow: var(--elev-3);
+  animation: sheetUp 260ms var(--ease-emp);
 }
-@keyframes modalUp {
-  from { opacity: 0; transform: translateY(18px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.modal-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 20px 12px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-.modal-title { font-size: 16.5px; font-weight: 700; }
-.modal-action { font-size: 15px; font-weight: 600; color: var(--brand); }
-.modal-action.cancel { color: var(--text-secondary); font-weight: 500; }
-.modal-body {
-  padding: 16px 18px 22px; overflow-y: auto; flex: 1;
-}
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.sheet-handle { width: 34px; height: 4px; border-radius: 2px; background: var(--md-outline-variant); margin: 0 auto 14px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.sheet-title { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
 
-/* Form group cards inside modal (iOS/MD3 hybrid grouped feel) */
-.form-group {
-  background: var(--surface);
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 14px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
-}
-.form-row {
-  display: flex; align-items: center; gap: 12px;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-}
-.form-row:last-child { border-bottom: none; }
-.form-lbl { width: 72px; font-size: 13.5px; font-weight: 600; flex-shrink: 0; }
-.form-inp, .form-sel, .form-ta {
-  flex: 1; border: none; background: transparent; outline: none;
-  font-size: 14px; min-width: 0;
-}
-.form-ta { width: 100%; min-height: 64px; resize: vertical; padding: 10px 14px; }
-.form-caption { font-size: 11.5px; color: var(--text-muted); margin: -8px 6px 14px; line-height: 1.45; }
-
-/* Live Card Preview inside New Identity Modal */
+/* Live Preview Card in New Identity Sheet */
 .preview-card {
-  width: 100%; height: 112px; border-radius: 20px; padding: 14px 16px;
+  width: 100%; height: 112px; border-radius: var(--r-xl); padding: 14px 18px;
   color: #fff; display: flex; flex-direction: column; justify-content: space-between;
-  margin-bottom: 14px; background-size: cover; background-position: center;
-  box-shadow: 0 10px 22px -6px var(--glow, rgba(0,119,255,0.28));
+  margin-bottom: 16px; background-size: cover; background-position: center;
+  box-shadow: 0 10px 22px -6px var(--glow, rgba(27,110,243,0.28));
 }
 
-/* 10 Card Skin Swatch Grid */
+/* M3 Outlined Input Fields */
+.m3-field { margin-bottom: 12px; }
+.m3-field label { display: block; font-size: 12px; font-weight: 600; color: var(--md-on-surface-variant); margin: 0 0 5px 4px; }
+.m3-input, .m3-select, .m3-textarea {
+  width: 100%; height: 48px; padding: 0 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-lowest);
+  font-size: 14.5px; outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.m3-textarea { height: 74px; padding: 12px 16px; resize: vertical; }
+.m3-input:focus, .m3-select:focus, .m3-textarea:focus { border-color: var(--md-primary); box-shadow: 0 0 0 1px var(--md-primary); }
+.inp-row { display: flex; gap: 8px; align-items: center; }
+.inp-row .m3-input { flex: 1; }
+
+/* M3 Skin Swatch Grid */
 .skin-grid {
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
-  background: var(--surface); border-radius: 16px; padding: 12px; margin-bottom: 14px;
+  margin-bottom: 14px;
 }
-.skin-swatch {
-  height: 46px; border-radius: 11px; padding: 6px;
+.skin-sw {
+  height: 44px; border-radius: var(--r-sm); padding: 5px 6px;
   color: #fff; font-size: 11px; font-weight: 700;
   display: flex; align-items: flex-end;
-  position: relative;
   transition: transform 130ms;
 }
-.skin-swatch:active { transform: scale(0.94); }
-.skin-swatch.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand); }
+.skin-sw.active { box-shadow: 0 0 0 2px var(--md-surface-low), 0 0 0 4px var(--md-primary); }
 
-/* App Picker Grid */
-.picker-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px;
-  padding: 6px 2px 12px;
-}
+/* M3 App Picker Grid */
+.picker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px; padding: 4px 0 12px; }
 .pick-tile {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 6px 2px; border-radius: 14px;
+  padding: 8px 4px; border-radius: var(--r-md);
   transition: background 140ms;
 }
-.pick-tile.selected { background: var(--brand-soft); }
-.pick-tile .squircle { width: 50px; height: 50px; border-radius: 14px; position: relative; }
-.pick-tile.selected .squircle { box-shadow: 0 0 0 2.5px var(--brand), 0 4px 12px rgba(11,107,255,0.24); }
-.pick-name { font-size: 11.5px; font-weight: 500; color: var(--text); text-align: center; }
+.pick-tile.selected { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.pick-tile .squircle { width: 48px; height: 48px; border-radius: 15px; }
+.pick-name { font-size: 11.5px; font-weight: 600; }
 
-/* Toggle Switch */
-.sw {
-  position: relative; width: 46px; height: 28px; flex-shrink: 0;
-  border-radius: 99px; background: var(--surface-track);
-  transition: background 200ms var(--ease);
+/* Authentic M3 Switch */
+.m3-switch {
+  position: relative; width: 52px; height: 32px; flex-shrink: 0;
+  border-radius: var(--r-full);
+  background: var(--md-surface-highest);
+  border: 2px solid var(--md-outline);
+  transition: all 200ms var(--ease-emp);
 }
-.sw::after {
-  content: ""; position: absolute; left: 3px; top: 3px;
-  width: 22px; height: 22px; border-radius: 50%;
-  background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.18);
-  transition: transform 200ms var(--ease);
+.m3-switch::after {
+  content: ""; position: absolute; left: 6px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--md-outline);
+  transition: all 200ms var(--ease-spring);
 }
-.sw.on { background: var(--brand); }
-.sw.on::after { transform: translateX(18px); }
+.m3-switch.on { background: var(--md-primary); border-color: var(--md-primary); }
+.m3-switch.on::after { left: 22px; width: 22px; height: 22px; background: var(--md-on-primary); }
 
-/* Strength Bar */
-.st-bar { height: 4px; border-radius: 2px; background: var(--surface-track); overflow: hidden; margin-top: 6px; }
+.st-bar { height: 4px; border-radius: 2px; background: var(--md-surface-highest); overflow: hidden; margin-top: 6px; }
 .st-fill { height: 100%; width: 0%; transition: width 200ms, background 200ms; }
 
-/* Snackbar / Toast */
-.toast {
-  position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(16px);
+/* ===== Authentic M3 Snackbar ===== */
+.m3-snackbar {
+  position: fixed; bottom: calc(84px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(16px);
   z-index: 90;
-  background: var(--inverse-bg); color: var(--inverse-fg);
-  border-radius: 14px; padding: 11px 16px;
-  font-size: 13.5px; font-weight: 500;
-  display: flex; align-items: center; gap: 14px;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+  min-width: 260px; max-width: calc(100% - 32px);
+  background: var(--md-inverse-surface); color: var(--md-inverse-on-surface);
+  border-radius: var(--r-sm); padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  font-size: 13.5px; box-shadow: var(--elev-3);
   opacity: 0; pointer-events: none;
-  transition: opacity 180ms, transform 220ms var(--ease);
-  max-width: calc(100% - 32px);
+  transition: opacity 180ms, transform 220ms var(--ease-emp);
 }
-.toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-.toast-act { color: #5DA2FF; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.m3-snackbar.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.snack-act { color: var(--md-inverse-primary); font-weight: 700; font-size: 13px; white-space: nowrap; }
 
 .mono { font-family: var(--font-mono); }
 .hidden { display: none !important; }
 </style>
 </head>
 <body>
-<div class="app-wrap">
-  <!-- Floating Top-Right Utility Pills -->
-  <div class="top-utility">
-    <button class="circle-btn" id="btnTheme" title="切换浅色 / 深色" aria-label="切换主题">
-      <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-      </svg>
-    </button>
-    <button class="circle-btn" id="btnSearchJump" title="搜索账号与密码" aria-label="搜索">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
-    </button>
-    <button class="circle-btn" id="btnAddPop" title="添加" aria-label="添加">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    </button>
-    <button class="circle-btn" id="btnMorePop" title="更多菜单" aria-label="更多">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg>
-    </button>
-  </div>
+<div class="app-shell">
+  <!-- MD3 Top App Bar -->
+  <header class="top-app-bar">
+    <div class="top-brand">
+      <div class="brand-gem" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>
+      </div>
+      <span class="brand-txt">钥图 KeyAtlas</span>
+    </div>
+    <div class="top-actions">
+      <button class="m3-icon-btn tonal" id="btnTopAdd" title="添加" aria-label="添加">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </header>
 
   <!-- VIEW 1: 账号 (Wallet) -->
   <section class="view-pane active" id="view-wallet">
-    <div class="page-head">
-      <h1 class="page-title">账号</h1>
-      <div class="page-sub" id="walletSubtitle">0 个邮箱、0 个手机号，关联着 0 个网站与 App</div>
+    <div class="headline-block">
+      <h1 class="m3-display">账号</h1>
     </div>
 
-    <div class="seg-capsule" id="walletSeg">
-      <button class="seg-btn active" data-type="email">邮箱 <span class="cnt" id="cntEmail">0</span></button>
-      <button class="seg-btn" data-type="phone">手机号 <span class="cnt" id="cntPhone">0</span></button>
-      <button class="seg-btn" data-type="social">社交账号 <span class="cnt" id="cntSocial">0</span></button>
+    <div class="m3-seg-group" id="walletSeg">
+      <button class="m3-seg-btn active" data-t="email">邮箱 <span class="seg-badge" id="cntEmail">0</span></button>
+      <button class="m3-seg-btn" data-t="phone">手机号 <span class="seg-badge" id="cntPhone">0</span></button>
+      <button class="m3-seg-btn" data-t="social">社交 <span class="seg-badge" id="cntSocial">0</span></button>
     </div>
 
-    <div class="carousel-viewport" id="walletCarousel"></div>
+    <div class="carousel-track" id="walletCarousel"></div>
     <div class="carousel-dots" id="carouselDots"></div>
 
-    <div class="sec-head">
-      <div>
-        <div class="sec-title" id="activeCardTitle">主力</div>
-        <div class="sec-sub" id="activeCardSub">用它注册或绑定的 0 个网站与 App</div>
-      </div>
-      <button class="pill-btn" id="btnQuickAddFromCard">+ 添加</button>
+    <div class="sec-row">
+      <div class="sec-title" id="activeCardTitle">主力</div>
     </div>
-    <div class="bound-tray" id="boundTray"></div>
+    <div class="elev-card">
+      <div class="bound-tray" id="boundTray"></div>
+    </div>
 
-    <div class="sec-head" style="margin-top:26px;">
-      <div>
-        <div class="sec-title">最近添加</div>
-        <div class="sec-sub">按时间排列，点击小眼睛查看或一键复制密码</div>
-      </div>
-      <button class="pill-btn" id="btnToggleAllRecent">查看全部</button>
+    <div class="sec-row" style="margin-top:22px;">
+      <div class="sec-title">最近添加</div>
+      <button class="m3-btn m3-btn-outlined m3-btn-sm" id="btnToggleAll">查看全部</button>
     </div>
-    <div id="recentContainer"></div>
-
-    <div class="footnote">
-      数据默认仅保存在当前设备的浏览器本地，可随时通过右上角「⋯」导出 AES-GCM-256 加密备份，或按项目同样方式托管到 GitHub Pages / 自动打包 APK。
-    </div>
+    <div id="recentList"></div>
   </section>
 
-  <!-- VIEW 2: 网站与 App (Vault) -->
+  <!-- VIEW 2: 密码库 (Vault) -->
   <section class="view-pane" id="view-vault">
-    <div class="page-head">
-      <h1 class="page-title">网站与 App</h1>
-      <div class="page-sub" id="vaultSubtitle">管理所有关联账号与登录密码</div>
+    <div class="headline-block">
+      <h1 class="m3-display">密码库</h1>
+      <div class="m3-supporting" id="vaultSub">管理所有关联账号与登录密码</div>
     </div>
 
-    <div class="search-pill">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted); flex-shrink:0;"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
-      <input type="search" id="vaultSearch" placeholder="搜索网站、账号名、邮箱或备注..." />
+    <div class="m3-search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--md-on-surface-variant); flex-shrink:0;"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+      <input type="search" id="vaultSearch" placeholder="搜索网站、账号名、邮箱或备注…" />
+      <button class="m3-icon-btn" id="btnOpenGenBar" title="强密码生成器" style="width:34px;height:34px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+      </button>
     </div>
-    <div class="chip-strip" id="vaultChips"></div>
-    <div id="vaultListContainer"></div>
+
+    <div class="chip-row" id="vaultChips"></div>
+    <div id="vaultList"></div>
   </section>
 
-  <!-- VIEW 3: 关系图 (Graph) -->
+  <!-- VIEW 3: 关系图 (Graph - pure graph only) -->
   <section class="view-pane" id="view-graph">
-    <div class="page-head">
-      <h1 class="page-title">关系图</h1>
-      <div class="page-sub">点击卡片高亮关联应用，双击只看它和它连着的 App</div>
+    <div class="graph-canvas" id="graphBox" style="margin-top:8px;">
+      <svg class="graph-lines" id="graphLines"></svg>
+      <div class="graph-cols" id="graphCols"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: 设置 (Settings) -->
+  <section class="view-pane" id="view-settings">
+    <div class="headline-block">
+      <h1 class="m3-display">设置</h1>
     </div>
 
-    <div style="display:flex; gap:8px; margin-bottom:14px;">
-      <button class="pill-btn" id="btnGraphReset">重置视图</button>
-      <button class="pill-btn" id="btnGraphFocus">聚焦选中</button>
+    <div class="list-stack" style="margin-bottom:16px;">
+      <div class="list-item" style="justify-content:space-between;">
+        <div>
+          <div class="li-title">隐私打码</div>
+          <div class="li-sub">隐藏邮箱、号码与密码</div>
+        </div>
+        <button type="button" class="m3-switch" id="swPrivacy" role="switch" aria-checked="false"></button>
+      </div>
+      <div class="list-item" style="justify-content:space-between;">
+        <div>
+          <div class="li-title">深色模式</div>
+          <div class="li-sub" id="themeModeSub">当前：浅色</div>
+        </div>
+        <button type="button" class="m3-switch" id="swTheme" role="switch" aria-checked="false"></button>
+      </div>
+      <div class="list-item" style="flex-direction:column; align-items:flex-start; gap:10px;">
+        <div class="li-title">主题色</div>
+        <div class="seed-row" id="seedRow" style="padding:0;">
+          <button class="seed-dot active" data-seed="sapphire" style="background:#1B6EF3;" title="Google 宝石蓝"></button>
+          <button class="seed-dot" data-seed="sage" style="background:#186C3B;" title="Pixel 鼠尾草绿"></button>
+          <button class="seed-dot" data-seed="iris" style="background:#6344C6;" title="鸢尾紫"></button>
+          <button class="seed-dot" data-seed="amber" style="background:#995300;" title="暖琥珀"></button>
+        </div>
+      </div>
     </div>
-    <div class="graph-box" id="graphBox">
-      <svg class="graph-svg" id="graphSvg" viewBox="0 0 480 340"></svg>
+
+    <div class="list-stack" style="margin-bottom:16px;">
+      <button type="button" class="list-item" id="setGen" style="width:100%; text-align:left; justify-content:space-between;">
+        <div>
+          <div class="li-title">强密码生成器</div>
+          <div class="li-sub">随机生成高强度密码</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <button type="button" class="list-item" id="setBackup" style="width:100%; text-align:left; justify-content:space-between;">
+        <div>
+          <div class="li-title">加密备份</div>
+          <div class="li-sub">AES-GCM-256 导入导出</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
     </div>
-    <div class="footnote">点左侧身份或右侧应用即可查看连接关系；再点一次可单独聚焦。</div>
+
+    <div class="list-stack">
+      <button type="button" class="list-item" id="setClear" style="width:100%; text-align:left; justify-content:space-between; color:var(--md-error);">
+        <div class="li-title" style="color:var(--md-error);">清空全部数据</div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      </button>
+    </div>
   </section>
 </div>
 
-<!-- Floating Capsule Bottom Dock -->
-<div class="dock-wrap">
-  <nav class="dock" aria-label="主导航">
-    <button class="dock-btn active" data-tab="wallet" title="账号">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M5 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/><path d="M7 13h10"/></svg>
-    </button>
-    <button class="dock-btn" data-tab="vault" title="网站与 App">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>
-    </button>
-    <button class="dock-btn" data-tab="graph" title="关系图">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/><path d="M10.8 7.7 7.2 15.3M13.2 7.7l3.6 7.6M8.5 17.5h7"/></svg>
-    </button>
-  </nav>
-</div>
-
-<!-- Popover Backdrop -->
-<div class="pop-backdrop" id="popBackdrop"></div>
-
-<!-- + Popover Menu -->
-<div class="popover" id="popAdd">
-  <button class="pop-item" id="menuNewId">
-    <div>
-      <div class="pop-item-title">添加身份</div>
-      <div class="pop-item-sub">邮箱、手机号、Apple ID…</div>
+<!-- MD3 Expressive Floating Dock (4 balanced tabs) -->
+<nav class="m3-navbar" aria-label="主导航">
+  <button class="m3-nav-item active" data-tab="wallet">
+    <div class="m3-nav-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/></svg>
     </div>
+    <span>账号</span>
+  </button>
+  <button class="m3-nav-item" data-tab="vault">
+    <div class="m3-nav-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2"/></svg>
+    </div>
+    <span>密码库</span>
+  </button>
+  <button class="m3-nav-item" data-tab="graph">
+    <div class="m3-nav-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><circle cx="18" cy="17.5" r="2.5"/><path d="M10.8 7.7 7.2 15.3M13.2 7.7l3.6 7.6M8.5 17.5h7"/></svg>
+    </div>
+    <span>关系图</span>
+  </button>
+  <button class="m3-nav-item" data-tab="settings">
+    <div class="m3-nav-pill">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </div>
+    <span>设置</span>
+  </button>
+</nav>
+
+<!-- Clean Add Menu (from top-right +) -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<div class="m3-menu" id="m3Menu" style="width:220px;">
+  <button class="menu-item" id="menuNewId">
+    <div><div class="menu-item-t">新增身份卡</div><div class="menu-item-s">邮箱、手机号、社交</div></div>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3"/></svg>
   </button>
-  <div class="pop-sep"></div>
-  <button class="pop-item" id="menuNewApp">
-    <div>
-      <div class="pop-item-title">添加网站或 App</div>
-      <div class="pop-item-sub">批量点选或记录密码</div>
-    </div>
+  <div class="menu-div"></div>
+  <button class="menu-item" id="menuNewApp">
+    <div><div class="menu-item-t">添加网站或 App</div><div class="menu-item-s">绑定身份并记密码</div></div>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>
   </button>
 </div>
 
-<!-- ... More Popover Menu -->
-<div class="popover" id="popMore">
-  <button class="pop-item" id="menuBackup">
-    <div>
-      <div class="pop-item-title">加密备份与同步</div>
-      <div class="pop-item-sub">AES-GCM-256 本地加密</div>
+<!-- Sheet: 新身份 -->
+<div class="sheet-backdrop" id="sheetId">
+  <div class="m3-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">新身份卡</div>
+      <button class="m3-icon-btn" data-close="sheetId" aria-label="关闭">✕</button>
     </div>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-  </button>
-  <button class="pop-item" id="menuPrivacy">
-    <div>
-      <div class="pop-item-title">默认隐藏账号</div>
-      <div class="pop-item-sub" id="privacyStatusSub">关 · 点击一键打码</div>
+
+    <div class="preview-card skin-ocean" id="idPrev">
+      <div class="ic-top">
+        <div class="ic-label" id="prevLbl">主力</div>
+        <div class="ic-count-num" style="font-size:22px;">0</div>
+      </div>
+      <div class="ic-bottom" style="margin-top:0;">
+        <div class="ic-addr" id="prevAddr" style="font-size:16px;">name@example.com</div>
+        <div class="ic-meta" id="prevType">邮箱</div>
+      </div>
     </div>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-  </button>
-  <button class="pop-item" id="menuGen">
-    <div>
-      <div class="pop-item-title">强密码生成器</div>
-      <div class="pop-item-sub">本地随机生成</div>
+
+    <div class="m3-seg-group" style="display:grid; grid-template-columns:repeat(3,1fr); width:100%;" id="idTypeSeg">
+      <button class="m3-seg-btn active" data-t="email" style="justify-content:center;">邮箱</button>
+      <button class="m3-seg-btn" data-t="phone" style="justify-content:center;">手机号</button>
+      <button class="m3-seg-btn" data-t="social" style="justify-content:center;">社交</button>
     </div>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
-  </button>
-  <div class="pop-sep"></div>
-  <button class="pop-item" id="menuExportPlain">
-    <div><div class="pop-item-title">导出结构备份</div><div class="pop-item-sub">不含密码 JSON</div></div>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
-  </button>
-  <button class="pop-item" id="menuRestoreDemo">
-    <div><div class="pop-item-title">恢复示例数据</div></div>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>
-  </button>
-  <div class="pop-sep"></div>
-  <button class="pop-item danger" id="menuClear">
-    <div><div class="pop-item-title">清空全部数据</div></div>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-  </button>
+
+    <div class="m3-field">
+      <label for="inpIdAddr" id="lblAddr">邮箱地址</label>
+      <input class="m3-input" id="inpIdAddr" placeholder="name@example.com" />
+    </div>
+    <div class="m3-field">
+      <label for="inpIdLabel">卡片标签</label>
+      <input class="m3-input" id="inpIdLabel" placeholder="主力、工作、小号…" />
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; background:var(--md-surface-lowest); padding:12px 16px; border-radius:var(--r-md); margin-bottom:14px;">
+      <div>
+        <div style="font-size:14px; font-weight:600;">也是 Apple ID</div>
+        <div style="font-size:11.5px; color:var(--md-on-surface-variant);">不用单独再建一张卡</div>
+      </div>
+      <button type="button" class="m3-switch" id="swApple" role="switch" aria-checked="false"></button>
+    </div>
+
+    <div style="font-size:12px; font-weight:600; color:var(--md-on-surface-variant); margin:0 0 8px 4px;">卡面渐变</div>
+    <div class="skin-grid" id="skinGrid"></div>
+
+    <div style="display:flex; gap:8px; margin-bottom:14px;">
+      <button type="button" class="m3-btn m3-btn-outlined m3-btn-sm" id="btnBgClear">无背景图</button>
+      <button type="button" class="m3-btn m3-btn-tonal m3-btn-sm" id="btnBgPick">+ 自己的图片</button>
+      <input type="file" id="inpBgFile" accept="image/*" class="hidden" />
+    </div>
+
+    <div class="m3-field">
+      <label for="inpIdNote">备注（可选）</label>
+      <textarea class="m3-textarea" id="inpIdNote" placeholder="运营商、是否实名、找回方式…"></textarea>
+    </div>
+    <button class="m3-btn m3-btn-filled" style="width:100%; height:46px;" id="btnSaveId">创建身份卡</button>
+  </div>
 </div>
 
-<!-- Modal: 新身份 -->
-<div class="modal-backdrop" id="modalId">
-  <div class="modal-card" role="dialog" aria-modal="true">
-    <div class="modal-head">
-      <button class="modal-action cancel" data-close="modalId">取消</button>
-      <div class="modal-title">新身份</div>
-      <button class="modal-action" id="btnSaveId">添加</button>
+<!-- Sheet: 选择网站 / 添加与编辑账号 -->
+<div class="sheet-backdrop" id="sheetApp">
+  <div class="m3-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title" id="appSheetTitle">选择网站或 App</div>
+      <button class="m3-icon-btn" data-close="sheetApp" aria-label="关闭">✕</button>
     </div>
-    <div class="modal-body">
-      <div class="preview-card skin-ocean" id="idPreviewCard">
-        <div class="wc-top">
-          <div class="wc-label" id="prevLabel">主力邮箱</div>
-          <div class="wc-count-num" style="font-size:22px;">0</div>
-        </div>
-        <div class="wc-bottom" style="margin-top:0;">
-          <div class="wc-addr" id="prevAddr" style="font-size:16px;">name@example.com</div>
-          <div class="wc-meta" id="prevType">邮箱</div>
-        </div>
-      </div>
 
-      <div class="seg-capsule" style="display:grid; grid-template-columns:repeat(3,1fr); width:100%; margin-bottom:14px;" id="idTypeSeg">
-        <button class="seg-btn active" data-t="email" style="justify-content:center;">邮箱</button>
-        <button class="seg-btn" data-t="phone" style="justify-content:center;">手机号</button>
-        <button class="seg-btn" data-t="social" style="justify-content:center;">社交账号</button>
+    <div id="stepPick">
+      <div class="m3-search" style="height:44px; margin-bottom:10px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--md-on-surface-variant);"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="pickSearch" placeholder="搜索常用 App，或点「自定义」" />
       </div>
-
-      <div class="form-group">
-        <div class="form-row">
-          <label class="form-lbl" for="inpIdAddr" id="lblIdAddr">地址</label>
-          <input class="form-inp" id="inpIdAddr" placeholder="name@example.com" />
-        </div>
-        <div class="form-row">
-          <label class="form-lbl" for="inpIdLabel">标签</label>
-          <input class="form-inp" id="inpIdLabel" placeholder="主力、小号、工作…" />
-        </div>
+      <div class="chip-row" id="pickCats"></div>
+      <div class="picker-grid" id="pickGrid"></div>
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button class="m3-btn m3-btn-outlined" style="flex:1;" id="btnSwitchNewId">新建身份卡</button>
+        <button class="m3-btn m3-btn-filled" style="flex:1.4;" id="btnPickNext">下一步</button>
       </div>
+    </div>
 
-      <div class="form-group">
-        <div class="form-row" style="justify-content:space-between;">
-          <span style="font-size:13.5px; font-weight:600;">也是 Apple ID</span>
-          <button type="button" class="sw" id="swAppleId" role="switch" aria-checked="false"></button>
+    <div id="stepForm" class="hidden">
+      <div class="m3-field">
+        <label for="fName">网站 / App 名称</label>
+        <input class="m3-input" id="fName" placeholder="例如：GitHub、招商银行" />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="m3-field">
+          <label for="fCat">分类</label>
+          <select class="m3-select" id="fCat"></select>
+        </div>
+        <div class="m3-field">
+          <label for="fId">关联身份</label>
+          <select class="m3-select" id="fId"></select>
         </div>
       </div>
-      <div class="form-caption">Apple ID 也是某个邮箱或手机号，打开开关就行，不用单独建卡。</div>
-
-      <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin:0 4px 6px;">卡面</div>
-      <div class="skin-grid" id="skinGrid"></div>
-
-      <div style="font-size:12px; font-weight:600; color:var(--text-secondary); margin:0 4px 6px;">卡片背景（可选本地图片）</div>
-      <div style="display:flex; gap:8px; margin-bottom:14px;">
-        <button type="button" class="pill-btn" id="btnBgNone">无背景图</button>
-        <button type="button" class="pill-btn" id="btnBgUpload">+ 自己的图片</button>
-        <input type="file" id="inpBgFile" accept="image/*" class="hidden" />
+      <div class="m3-field">
+        <label for="fUser">登录账号 / 用户名</label>
+        <input class="m3-input" id="fUser" placeholder="留空默认使用身份地址" />
       </div>
-
-      <div class="form-group">
-        <textarea class="form-ta" id="inpIdNote" placeholder="备注：运营商、是否实名、找回方式…"></textarea>
+      <div class="m3-field">
+        <label for="fPw">登录密码</label>
+        <div class="inp-row">
+          <input type="password" class="m3-input mono" id="fPw" placeholder="可选，本地安全记录" />
+          <button type="button" class="m3-btn m3-btn-tonal m3-btn-sm" id="btnGenInline" style="height:48px;">随机</button>
+        </div>
+        <div class="st-bar"><div class="st-fill" id="fStFill"></div></div>
+        <div style="font-size:11.5px; color:var(--md-on-surface-variant); margin:4px 0 0 4px;" id="fStTxt">未设置密码</div>
       </div>
+      <div class="m3-field">
+        <label for="fNote">备注（可选）</label>
+        <textarea class="m3-textarea" id="fNote" placeholder="2FA 状态、会员续费日等…"></textarea>
+      </div>
+      <button class="m3-btn m3-btn-filled" style="width:100%; height:46px;" id="btnSaveAcc">保存账号记录</button>
     </div>
   </div>
 </div>
 
-<!-- Modal: 选择网站或 App / 记录密码 -->
-<div class="modal-backdrop" id="modalApp">
-  <div class="modal-card" role="dialog" aria-modal="true">
-    <div class="modal-head">
-      <button class="modal-action cancel" data-close="modalApp">取消</button>
-      <div class="modal-title" id="appModalTitle">选择网站或 App</div>
-      <button class="modal-action" id="btnAppModalAction">下一步</button>
+<!-- Sheet: 加密备份 -->
+<div class="sheet-backdrop" id="sheetBackup">
+  <div class="m3-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">加密备份</div>
+      <button class="m3-icon-btn" data-close="sheetBackup" aria-label="关闭">✕</button>
     </div>
-    <div class="modal-body">
-      <div id="appStep1">
-        <div class="search-pill" style="background:var(--surface); box-shadow:none; margin-bottom:10px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
-          <input type="search" id="pickerSearch" placeholder="搜索，或直接点「自定义」添加" />
-        </div>
-        <div class="chip-strip" id="pickerCats"></div>
-        <div class="picker-grid" id="pickerGrid"></div>
-      </div>
+    <div class="m3-field">
+      <label for="inpMaster">备份主密码</label>
+      <input type="password" class="m3-input" id="inpMaster" placeholder="用于本地 AES-GCM-256 加密与解密" />
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+      <button class="m3-btn m3-btn-filled" style="flex:1;" id="btnEncExport">加密导出</button>
+      <button class="m3-btn m3-btn-tonal" style="flex:1;" id="btnPlainExport">明文(无密码)</button>
+      <button class="m3-btn m3-btn-outlined" style="flex:1;" id="btnImportBtn">导入 JSON</button>
+      <input type="file" id="inpImport" accept=".json,application/json" class="hidden" />
+    </div>
 
-      <div id="appStep2" class="hidden">
-        <div class="form-group">
-          <div class="form-row">
-            <label class="form-lbl" for="accName">名称</label>
-            <input class="form-inp" id="accName" placeholder="例如：GitHub、招商银行" />
-          </div>
-          <div class="form-row">
-            <label class="form-lbl" for="accCat">分类</label>
-            <select class="form-sel" id="accCat"></select>
-          </div>
-          <div class="form-row">
-            <label class="form-lbl" for="accIdSel">关联身份</label>
-            <select class="form-sel" id="accIdSel"></select>
-          </div>
-        </div>
-        <div class="form-group">
-          <div class="form-row">
-            <label class="form-lbl" for="accUser">账号名</label>
-            <input class="form-inp" id="accUser" placeholder="留空默认使用身份地址" />
-          </div>
-          <div class="form-row">
-            <label class="form-lbl" for="accPw">密码</label>
-            <input type="password" class="form-inp mono" id="accPw" placeholder="可选，本地安全记录" />
-            <button type="button" class="pill-btn" id="btnGenInForm" style="height:28px; font-size:11.5px;">生成</button>
-          </div>
-        </div>
-        <div class="st-bar"><div class="st-fill" id="formStFill"></div></div>
-        <div class="form-caption" id="formStText" style="margin:5px 4px 12px;">未设置密码</div>
-        <div class="form-group">
-          <textarea class="form-ta" id="accNote" placeholder="备注：是否开启 2FA、会员续费日等…"></textarea>
-        </div>
-      </div>
+  </div>
+</div>
+
+<!-- Sheet: 强密码生成器 -->
+<div class="sheet-backdrop" id="sheetGen">
+  <div class="m3-sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">强密码生成器</div>
+      <button class="m3-icon-btn" data-close="sheetGen" aria-label="关闭">✕</button>
+    </div>
+    <div style="background:var(--md-surface-lowest); border-radius:var(--r-lg); padding:18px; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; box-shadow:var(--elev-1);">
+      <div class="mono" id="genOut" style="font-size:17px; font-weight:700; word-break:break-all;"></div>
+      <button class="m3-btn m3-btn-filled m3-btn-sm" id="btnCopyGen">复制</button>
+    </div>
+    <div class="m3-field">
+      <label for="genLen">密码长度：<strong id="genLenTxt">16</strong> 位</label>
+      <input type="range" id="genLen" min="8" max="32" value="16" style="width:100%; accent-color:var(--md-primary);" />
+    </div>
+    <div class="chip-row" style="flex-wrap:wrap; margin-bottom:16px;">
+      <button class="m3-chip selected" data-g="upper">大写 A-Z</button>
+      <button class="m3-chip selected" data-g="lower">小写 a-z</button>
+      <button class="m3-chip selected" data-g="num">数字 0-9</button>
+      <button class="m3-chip selected" data-g="sym">符号 !@#$</button>
+    </div>
+    <button class="m3-btn m3-btn-tonal" style="width:100%; height:44px;" id="btnRegen">重新生成</button>
+  </div>
+</div>
+
+<!-- Sheet: Confirm -->
+<div class="sheet-backdrop" id="sheetConfirm" style="align-items:center; padding:18px;">
+  <div class="m3-sheet" style="border-radius:28px; max-width:360px; padding:24px 22px 20px;">
+    <div class="sheet-title" id="confTitle" style="margin-bottom:8px;">确认操作</div>
+    <p style="font-size:13.5px; color:var(--md-on-surface-variant); margin:0 0 20px; line-height:1.5;" id="confMsg"></p>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="m3-btn m3-btn-outlined m3-btn-sm" id="btnConfCancel">取消</button>
+      <button class="m3-btn m3-btn-danger m3-btn-sm" id="btnConfOk">确定</button>
     </div>
   </div>
 </div>
 
-<!-- Modal: 加密备份与同步 -->
-<div class="modal-backdrop" id="modalBackup">
-  <div class="modal-card" role="dialog" aria-modal="true">
-    <div class="modal-head">
-      <button class="modal-action cancel" data-close="modalBackup">关闭</button>
-      <div class="modal-title">加密备份与同步</div>
-      <span style="width:36px;"></span>
-    </div>
-    <div class="modal-body">
-      <div class="form-group">
-        <div class="form-row">
-          <label class="form-lbl" for="inpPassphrase">主密码</label>
-          <input type="password" class="form-inp" id="inpPassphrase" placeholder="用于 AES-GCM-256 加密/解密" />
-        </div>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-        <button class="pill-btn-dark" id="btnEncExport" style="flex:1; height:40px; font-size:13.5px;">加密导出 JSON</button>
-        <button class="pill-btn-soft" id="btnEncImport" style="flex:1; height:40px;">导入 JSON</button>
-        <input type="file" id="inpImportJson" accept=".json,application/json" class="hidden" />
-      </div>
-      <div class="form-group">
-        <div class="form-row">
-          <label class="form-lbl" for="syncProv">同步端</label>
-          <select class="form-sel" id="syncProv">
-            <option value="gitee">Gitee 私密代码片段（国内直连）</option>
-            <option value="github">GitHub Secret Gist</option>
-            <option value="webdav">WebDAV（坚果云 / NAS）</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label class="form-lbl" for="syncId">Gist ID</label>
-          <input class="form-inp" id="syncId" placeholder="正式版部署后填写" />
-        </div>
-      </div>
-      <div class="form-caption">此预览版仅在本地运行，不连接私人服务器；正式通过 GitHub Actions 打包安卓 APK 或部署 GitHub Pages 后即可开启云端密文同步。</div>
-    </div>
-  </div>
+<!-- M3 Snackbar -->
+<div class="m3-snackbar" id="snackbar" role="status">
+  <span id="snackMsg"></span>
+  <button class="snack-act hidden" id="snackAct"></button>
 </div>
-
-<!-- Modal: 强密码生成器 -->
-<div class="modal-backdrop" id="modalGen">
-  <div class="modal-card" role="dialog" aria-modal="true">
-    <div class="modal-head">
-      <button class="modal-action cancel" data-close="modalGen">关闭</button>
-      <div class="modal-title">强密码生成器</div>
-      <button class="modal-action" id="btnCopyGen">复制</button>
-    </div>
-    <div class="modal-body">
-      <div style="background:var(--surface); border-radius:16px; padding:18px; text-align:center; margin-bottom:16px;">
-        <div class="mono" id="genResult" style="font-size:18px; font-weight:700; word-break:break-all;"></div>
-      </div>
-      <div class="form-group" style="padding:12px 16px;">
-        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:6px;">
-          <span>密码长度</span><span id="genLenTxt">16 位</span>
-        </div>
-        <input type="range" id="genLen" min="8" max="32" value="16" style="width:100%; accent-color:var(--brand);" />
-      </div>
-      <div class="chip-strip" style="flex-wrap:wrap; margin-bottom:14px;">
-        <button class="f-chip selected" data-gopt="upper">大写 A-Z</button>
-        <button class="f-chip selected" data-gopt="lower">小写 a-z</button>
-        <button class="f-chip selected" data-gopt="num">数字 0-9</button>
-        <button class="f-chip selected" data-gopt="sym">符号 !@#$</button>
-      </div>
-      <button class="pill-btn-dark" id="btnRegen" style="width:100%;">重新生成</button>
-    </div>
-  </div>
-</div>
-
-<!-- Modal: 确认对话框 -->
-<div class="modal-backdrop" id="modalConfirm">
-  <div class="modal-card" style="max-width:340px;">
-    <div class="modal-body" style="text-align:center; padding:24px 20px 18px;">
-      <div style="font-size:17px; font-weight:700; margin-bottom:8px;" id="confirmTitle">确认操作</div>
-      <div style="font-size:13.5px; color:var(--text-secondary); margin-bottom:20px;" id="confirmMsg"></div>
-      <div style="display:flex; gap:10px;">
-        <button class="pill-btn-soft" id="btnConfCancel" style="flex:1;">取消</button>
-        <button class="pill-btn-danger" id="btnConfOk" style="flex:1;">确定</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Toast / Snackbar -->
-<div class="toast" id="toast"><span id="toastMsg"></span><button class="toast-act hidden" id="toastAct"></button></div>
 
 <script>
 (() => {
   'use strict';
 
-  const KEY = 'keyatlas_v2_state';
+  const KEY = 'keyatlas_m3_expressive_v3';
   const SKINS = [
-    { id: 'ocean', name: '深海' },
-    { id: 'lime', name: '青柠' },
-    { id: 'sunset', name: '落日' },
-    { id: 'berry', name: '莓果' },
-    { id: 'aurora', name: '极光' },
-    { id: 'glacier', name: '冰川' },
-    { id: 'coral', name: '珊瑚' },
-    { id: 'indigo', name: '靛蓝' },
-    { id: 'bay', name: '海湾' },
-    { id: 'obsidian', name: '曜石' },
+    { id: 'ocean', name: '深海' }, { id: 'lime', name: '青柠' },
+    { id: 'sunset', name: '落日' }, { id: 'berry', name: '莓果' },
+    { id: 'aurora', name: '极光' }, { id: 'glacier', name: '冰川' },
+    { id: 'coral', name: '珊瑚' }, { id: 'indigo', name: '靛蓝' },
+    { id: 'bay', name: '海湾' }, { id: 'obsidian', name: '曜石' },
   ];
   const CATS = ['常用', '社交', '购物', '支付金融', '开发', 'AI', '娱乐', '游戏', '工具'];
   const CATALOG = [
@@ -1048,16 +1338,16 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
     { name: '淘宝', cat: '购物', hot: 1, color: '#FF5000', short: '淘' },
     { name: '京东', cat: '购物', hot: 1, color: '#E1251B', short: '京' },
     { name: '拼多多', cat: '购物', hot: 1, color: '#E02E24', short: '拼' },
-    { name: '抖音', cat: '娱乐', hot: 1, color: '#181818', short: '抖' },
+    { name: '抖音', cat: '娱乐', hot: 1, color: '#1C1E26', short: '抖' },
     { name: '小红书', cat: '社交', hot: 1, color: '#FF2442', short: '红' },
     { name: '哔哩哔哩', cat: '娱乐', hot: 1, color: '#FB7299', short: 'B' },
     { name: '微博', cat: '社交', hot: 1, color: '#FF8200', short: '微' },
-    { name: '美团', cat: '购物', hot: 1, color: '#FFC300', short: '美' },
+    { name: '美团', cat: '购物', hot: 1, color: '#F59E0B', short: '美' },
     { name: '知乎', cat: '社交', hot: 1, color: '#0066FF', short: '知' },
     { name: 'GitHub', cat: '开发', hot: 0, color: '#24292F', short: 'GH' },
     { name: 'Gitee', cat: '开发', hot: 0, color: '#C71D23', short: 'GE' },
     { name: 'Cloudflare', cat: '开发', hot: 0, color: '#F38020', short: 'CF' },
-    { name: 'Gemini', cat: 'AI', hot: 0, color: '#3B7BFF', short: 'Gm' },
+    { name: 'Gemini', cat: 'AI', hot: 0, color: '#1B6EF3', short: 'Gm' },
     { name: 'ChatGPT', cat: 'AI', hot: 0, color: '#10A37F', short: 'GP' },
     { name: 'Claude', cat: 'AI', hot: 0, color: '#D97757', short: 'Cl' },
     { name: 'DeepSeek', cat: 'AI', hot: 0, color: '#4D6BFE', short: 'DS' },
@@ -1082,257 +1372,198 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
     copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     edit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
     trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
-    mail: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>',
-    phone: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>',
-    user: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+    mail: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>',
+    phone: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>',
+    user: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
   };
 
-  function seedDemo() {
+  function defaultState() {
     return {
-      theme: 'light',
-      privacy: false,
-      identities: [
-        { id: 'id_1', type: 'email', label: '主力', addr: 'ji.chen@gmail.com', appleId: true, skin: 'ocean', bg: '', note: '主力工作与开发邮箱' },
-        { id: 'id_2', type: 'email', label: '国内邮箱', addr: 'chen_life@qq.com', appleId: false, skin: 'indigo', bg: '', note: '日常购物与国内服务' },
-        { id: 'id_3', type: 'phone', label: '主卡 5G', addr: '138 0013 8866', appleId: false, skin: 'bay', bg: '', note: '中国移动实名主号' },
-        { id: 'id_4', type: 'social', label: '主力微信', addr: 'wxid_chen01', appleId: false, skin: 'lime', bg: '', note: '日常社交与登录授权' },
-      ],
-      accounts: [
-        { id: 'a1', name: 'GitHub', cat: '开发', identityId: 'id_1', user: 'jichen-dev', pw: 'Gh#2026!k9Vx@mQ', note: '已开启 2FA', color: '#24292F' },
-        { id: 'a2', name: 'Gemini', cat: 'AI', identityId: 'id_1', user: 'ji.chen@gmail.com', pw: 'Gm9$zR2!qW8&nT', note: 'Google 账号直连', color: '#3B7BFF' },
-        { id: 'a3', name: 'Notion', cat: '工具', identityId: 'id_1', user: 'ji.chen@gmail.com', pw: 'Nt#safe2026_key', note: '笔记同步', color: '#2B2F36' },
-        { id: 'a4', name: '招商银行', cat: '支付金融', identityId: 'id_3', user: '13800138866', pw: 'Cmb@8829#Pass!', note: '指纹登录', color: '#C8161D' },
-        { id: 'a5', name: '哔哩哔哩', cat: '娱乐', identityId: 'id_3', user: '星海漫游', pw: 'Bili!56789#xQ', note: '大会员', color: '#FB7299' },
-        { id: 'a6', name: '淘宝', cat: '购物', identityId: 'id_2', user: 'chen_shop', pw: 'Tb2026$BuySafe', note: '常用收货', color: '#FF5000' },
-        { id: 'a7', name: 'Steam', cat: '游戏', identityId: 'id_2', user: 'chen_play99', pw: 'Stm#99K!vR2mZ', note: '令牌已绑', color: '#1B2838' },
-      ],
-      sync: { prov: 'gitee', id: '' },
+      theme: 'light', seed: 'sapphire', privacy: false,
+      identities: [],
+      accounts: [],
     };
   }
 
   let state = load();
   let walletTab = 'email';
   let activeCardId = null;
-  let showAllRecent = false;
+  let showAll = false;
   let vaultCat = '全部';
-  let pickerCat = '常用';
-  let pickerSelected = new Set();
-  let appStep = 1;
-  let editingAccId = null;
-  let revealedPws = new Set();
-  let formSkin = 'ocean';
-  let formType = 'email';
-  let formAppleId = false;
-  let formBg = '';
-  let graphSel = null;
-  let graphFocus = false;
-  let undoBuf = null;
-  let toastTmr = null;
-  let clipTmr = null;
-  let confCb = null;
+  let pickCat = '常用';
+  let picked = new Set();
+  let editingId = null;
+  let revealed = new Set();
+  let formSkin = 'ocean', formType = 'email', formApple = false, formBg = '';
+  let graphSel = null, graphFocus = false;
+  let undoBuf = null, snackTmr = null, clipTmr = null, confCb = null;
   const genOpts = { upper: true, lower: true, num: true, sym: true };
 
   function load() {
     try {
       const r = localStorage.getItem(KEY);
-      if (r) {
-        const p = JSON.parse(r);
-        if (Array.isArray(p.identities) && Array.isArray(p.accounts)) return { ...seedDemo(), ...p };
-      }
+      if (r) { const p = JSON.parse(r); if (Array.isArray(p.identities) && Array.isArray(p.accounts)) return { ...defaultState(), ...p }; }
     } catch (e) {}
-    return seedDemo();
+    return defaultState();
   }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function uid(p) { return p + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
   function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-  function appMeta(name, fallback) {
+  function meta(name, fb) {
     const f = CATALOG.find(c => c.name.toLowerCase() === String(name || '').toLowerCase());
     if (f) return { color: f.color, short: f.short };
-    const pals = ['#0B6BFF', '#1ED760', '#FF7A18', '#F42C5E', '#6C5CE7', '#0EA5A4'];
-    const i = Math.abs([...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0)) % pals.length;
-    return { color: fallback || pals[i], short: String(name || '?').slice(0, 2).toUpperCase() };
+    const pals = ['#1B6EF3', '#16A34A', '#F97316', '#E11D48', '#6D28D9', '#0D9488'];
+    return { color: fb || pals[Math.abs([...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0)) % pals.length], short: String(name || '?').slice(0, 2).toUpperCase() };
   }
   function maskAddr(str) {
-    if (!str) return '';
-    if (!state.privacy) return str;
-    if (str.includes('@')) {
-      const [u, d] = str.split('@');
-      return (u.slice(0, 2) || '••') + '•••@' + d;
-    }
+    if (!str || !state.privacy) return str || '';
+    if (str.includes('@')) { const [u, d] = str.split('@'); return (u.slice(0, 2) || '••') + '•••@' + d; }
     return str.slice(0, 3) + ' •••• ' + str.slice(-2);
   }
-  function pwScore(pw) {
-    if (!pw) return { s: 0, label: '未设置密码', color: 'var(--text-muted)' };
+  function score(pw) {
+    if (!pw) return { s: 0, label: '未设置密码', color: 'var(--md-outline-variant)' };
     let s = 0;
-    if (pw.length >= 8) s += 25;
-    if (pw.length >= 12) s += 20;
+    if (pw.length >= 8) s += 25; if (pw.length >= 12) s += 20;
     if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s += 20;
-    if (/\d/.test(pw)) s += 15;
-    if (/[^a-zA-Z0-9]/.test(pw)) s += 20;
-    if (s < 40) return { s, label: '弱 · 建议加长并含符号', color: '#E53935' };
-    if (s < 75) return { s, label: '中 · 尚可', color: '#F59E0B' };
-    return { s: Math.min(100, s), label: '强 · 安全度高', color: '#10B981' };
+    if (/\d/.test(pw)) s += 15; if (/[^a-zA-Z0-9]/.test(pw)) s += 20;
+    if (s < 40) return { s, label: '弱 · 建议加长并含符号', color: '#B3261E' };
+    if (s < 75) return { s, label: '中 · 尚可', color: '#D97706' };
+    return { s: Math.min(100, s), label: '强 · 安全度高', color: '#146C2E' };
   }
 
-  // Toast
-  function toast(msg, actLabel = null, onAct = null) {
-    const el = document.getElementById('toast');
-    document.getElementById('toastMsg').textContent = msg;
-    const btn = document.getElementById('toastAct');
-    if (actLabel && onAct) {
-      btn.textContent = actLabel; btn.classList.remove('hidden');
-      btn.onclick = () => { onAct(); el.classList.remove('show'); };
-    } else {
-      btn.classList.add('hidden'); btn.onclick = null;
-    }
+  function snack(msg, actLbl = null, onAct = null) {
+    const el = document.getElementById('snackbar');
+    document.getElementById('snackMsg').textContent = msg;
+    const btn = document.getElementById('snackAct');
+    if (actLbl && onAct) { btn.textContent = actLbl; btn.classList.remove('hidden'); btn.onclick = () => { onAct(); el.classList.remove('show'); }; }
+    else { btn.classList.add('hidden'); btn.onclick = null; }
     el.classList.add('show');
-    clearTimeout(toastTmr);
-    toastTmr = setTimeout(() => el.classList.remove('show'), actLabel ? 4800 : 2400);
+    clearTimeout(snackTmr); snackTmr = setTimeout(() => el.classList.remove('show'), actLbl ? 4800 : 2500);
   }
-
   function copy(text, label, secret = false) {
-    const done = () => {
+    const ok = () => {
       if (secret) {
-        clearTimeout(clipTmr);
-        toast(`已复制${label}，30 秒后自动尝试清空剪贴板`);
+        clearTimeout(clipTmr); snack(`已复制${label}，30 秒后尝试清理剪贴板`);
         clipTmr = setTimeout(() => { try { navigator.clipboard?.writeText(''); } catch (e) {} }, 30000);
-      } else toast(`已复制 ${label}`);
+      } else snack(`已复制 ${label}`);
     };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-    } else fallbackCopy(text, done);
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(ok).catch(() => fbCopy(text, ok));
+    else fbCopy(text, ok);
   }
-  function fallbackCopy(t, cb) {
+  function fbCopy(t, cb) {
     const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(ta); cb();
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); cb();
   }
-
   function confirmBox(title, msg, cb) {
-    document.getElementById('confirmTitle').textContent = title;
-    document.getElementById('confirmMsg').textContent = msg;
-    confCb = cb;
-    document.getElementById('modalConfirm').classList.add('open');
+    document.getElementById('confTitle').textContent = title;
+    document.getElementById('confMsg').textContent = msg;
+    confCb = cb; document.getElementById('sheetConfirm').classList.add('open');
   }
-  document.getElementById('btnConfCancel').onclick = () => { document.getElementById('modalConfirm').classList.remove('open'); confCb = null; };
-  document.getElementById('btnConfOk').onclick = () => { document.getElementById('modalConfirm').classList.remove('open'); if (confCb) { confCb(); confCb = null; } };
+  document.getElementById('btnConfCancel').onclick = () => { document.getElementById('sheetConfirm').classList.remove('open'); confCb = null; };
+  document.getElementById('btnConfOk').onclick = () => { document.getElementById('sheetConfirm').classList.remove('open'); if (confCb) { confCb(); confCb = null; } };
 
-  // Theme with Circular Reveal
+  // Theme & Seed (in Settings tab)
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.setAttribute('data-seed', state.seed);
     document.body.classList.toggle('privacy-mode', !!state.privacy);
-    document.getElementById('privacyStatusSub').textContent = state.privacy ? '开 · 正在隐藏敏感信息' : '关 · 点击一键打码';
-    document.getElementById('themeIcon').innerHTML = state.theme === 'dark'
-      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/>'
-      : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    const swP = document.getElementById('swPrivacy');
+    if (swP) { swP.classList.toggle('on', !!state.privacy); swP.setAttribute('aria-checked', String(!!state.privacy)); }
+    const swT = document.getElementById('swTheme');
+    if (swT) { swT.classList.toggle('on', state.theme === 'dark'); swT.setAttribute('aria-checked', String(state.theme === 'dark')); }
+    const subT = document.getElementById('themeModeSub');
+    if (subT) subT.textContent = state.theme === 'dark' ? '当前：深色' : '当前：浅色';
+    document.querySelectorAll('.seed-dot').forEach(d => d.classList.toggle('active', d.dataset.seed === state.seed));
   }
-  document.getElementById('btnTheme').addEventListener('click', (e) => {
+  document.getElementById('swTheme').addEventListener('click', (e) => {
     const next = state.theme === 'light' ? 'dark' : 'light';
-    const x = e.clientX || window.innerWidth - 40, y = e.clientY || 32;
+    const x = e.clientX || window.innerWidth / 2, y = e.clientY || window.innerHeight / 2;
     const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
     if (document.startViewTransition) {
       const tr = document.startViewTransition(() => { state.theme = next; save(); applyTheme(); });
       tr.ready.then(() => document.documentElement.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+        { duration: 420, easing: 'cubic-bezier(0.2, 0, 0, 1)', pseudoElement: '::view-transition-new(root)' }
       )).catch(() => {});
     } else { state.theme = next; save(); applyTheme(); }
   });
+  document.getElementById('swPrivacy').onclick = () => {
+    state.privacy = !state.privacy; save(); applyTheme(); renderWallet(); renderGraph();
+    snack(state.privacy ? '已开启隐私打码' : '已关闭隐私打码');
+  };
 
-  // Popovers
-  function closePops() {
-    document.getElementById('popBackdrop').classList.remove('open');
-    document.getElementById('popAdd').classList.remove('open');
-    document.getElementById('popMore').classList.remove('open');
-  }
-  function openPop(id) {
-    const was = document.getElementById(id).classList.contains('open');
-    closePops();
-    if (!was) {
-      document.getElementById('popBackdrop').classList.add('open');
-      document.getElementById(id).classList.add('open');
-    }
-  }
-  document.getElementById('popBackdrop').onclick = closePops;
-  document.getElementById('btnAddPop').onclick = () => openPop('popAdd');
-  document.getElementById('btnMorePop').onclick = () => openPop('popMore');
+  // Top-right Add Menu
+  function closeMenu() { document.getElementById('menuBackdrop').classList.remove('open'); document.getElementById('m3Menu').classList.remove('open'); }
+  document.getElementById('btnTopAdd').onclick = () => {
+    const open = document.getElementById('m3Menu').classList.contains('open');
+    closeMenu();
+    if (!open) { document.getElementById('menuBackdrop').classList.add('open'); document.getElementById('m3Menu').classList.add('open'); }
+  };
+  document.getElementById('menuBackdrop').onclick = closeMenu;
+  document.getElementById('seedRow').addEventListener('click', (e) => {
+    const d = e.target.closest('.seed-dot'); if (!d) return;
+    state.seed = d.dataset.seed; save(); applyTheme(); snack('已切换 Material You 主题色');
+  });
 
-  // Tabs
+  // Close Sheets
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => document.getElementById(b.dataset.close).classList.remove('open'));
+  document.querySelectorAll('.sheet-backdrop').forEach(s => s.addEventListener('click', e => { if (e.target === s) s.classList.remove('open'); }));
+
+  // Navigation
   function goTab(tab) {
-    closePops();
-    document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    closeMenu();
+    document.querySelectorAll('.m3-nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     document.querySelectorAll('.view-pane').forEach(p => p.classList.toggle('active', p.id === 'view-' + tab));
     if (tab === 'wallet') renderWallet();
     if (tab === 'vault') renderVault();
+    document.getElementById('btnTopAdd').classList.toggle('hidden', tab === 'settings' || tab === 'graph');
     if (tab === 'graph') renderGraph();
   }
-  document.querySelectorAll('.dock-btn').forEach(b => b.onclick = () => goTab(b.dataset.tab));
-  document.getElementById('btnSearchJump').onclick = () => {
-    goTab('vault');
-    setTimeout(() => document.getElementById('vaultSearch').focus(), 120);
-  };
+  document.querySelectorAll('.m3-nav-item').forEach(b => b.onclick = () => goTab(b.dataset.tab));
 
-  // Close Modals
-  document.querySelectorAll('[data-close]').forEach(b => {
-    b.onclick = () => document.getElementById(b.dataset.close).classList.remove('open');
-  });
-  document.querySelectorAll('.modal-backdrop').forEach(m => {
-    m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
-  });
-
-  // ===== Render Wallet View =====
+  // ===== Render Wallet =====
   function renderWallet() {
-    const emails = state.identities.filter(i => i.type === 'email');
-    const phones = state.identities.filter(i => i.type === 'phone');
-    const socials = state.identities.filter(i => i.type === 'social');
-    document.getElementById('walletSubtitle').textContent = `${emails.length} 个邮箱、${phones.length} 个手机号，关联着 ${state.accounts.length} 个网站与 App`;
-    document.getElementById('cntEmail').textContent = emails.length;
-    document.getElementById('cntPhone').textContent = phones.length;
-    document.getElementById('cntSocial').textContent = socials.length;
-
-    document.querySelectorAll('#walletSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.type === walletTab));
+    const em = state.identities.filter(i => i.type === 'email');
+    const ph = state.identities.filter(i => i.type === 'phone');
+    const so = state.identities.filter(i => i.type === 'social');
+    
+    document.getElementById('cntEmail').textContent = em.length;
+    document.getElementById('cntPhone').textContent = ph.length;
+    document.getElementById('cntSocial').textContent = so.length;
+    document.querySelectorAll('#walletSeg .m3-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.t === walletTab));
 
     const cards = state.identities.filter(i => i.type === walletTab);
     if (!activeCardId || !cards.some(c => c.id === activeCardId)) activeCardId = cards[0]?.id || null;
+    const lbl = walletTab === 'phone' ? '手机号' : walletTab === 'social' ? '社交账号' : '邮箱';
+    const ic = walletTab === 'phone' ? SVG.phone : walletTab === 'social' ? SVG.user : SVG.mail;
 
-    const car = document.getElementById('walletCarousel');
-    const typeLbl = walletTab === 'phone' ? '手机号' : walletTab === 'social' ? '社交账号' : '邮箱';
-    const typeSvg = walletTab === 'phone' ? SVG.phone : walletTab === 'social' ? SVG.user : SVG.mail;
-
-    car.innerHTML = cards.map(c => {
+    document.getElementById('walletCarousel').innerHTML = cards.map(c => {
       const cnt = state.accounts.filter(a => a.identityId === c.id).length;
-      const bgStyle = c.bg ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.55)),url('${c.bg}');"` : '';
+      const bgStyle = c.bg ? `style="background-image:linear-gradient(180deg,rgba(0,0,0,0.16),rgba(0,0,0,0.55)),url('${c.bg}');"` : '';
       return `
-        <div class="wallet-card skin-${esc(c.skin)} ${c.type === 'phone' ? 'type-phone' : ''} ${c.id === activeCardId ? 'selected' : ''}" data-cid="${esc(c.id)}" ${bgStyle}>
-          <div class="wc-top">
+        <div class="id-card skin-${esc(c.skin)} ${c.type === 'phone' ? 'type-phone' : ''} ${c.id === activeCardId ? 'selected' : ''}" data-cid="${esc(c.id)}" ${bgStyle}>
+          <div class="ic-top">
             <div>
-              <div class="wc-label">${typeSvg}<span>${esc(c.label)}</span>${c.appleId ? '<span class="wc-apple">Apple ID</span>' : ''}</div>
+              <div class="ic-label">${ic}<span>${esc(c.label)}</span>${c.appleId ? '<span class="ic-tag">Apple ID</span>' : ''}</div>
               ${c.type === 'phone' ? '<div class="sim-chip"></div>' : ''}
             </div>
-            <div class="wc-count-box">
-              <div class="wc-count-num">${cnt}</div>
-              <div class="wc-count-lbl">个网站与 App</div>
-            </div>
+            <div class="ic-count"><div class="ic-count-num">${cnt}</div><div class="ic-count-lbl">个网站与 App</div></div>
           </div>
-          <div class="wc-bottom">
-            <div class="wc-addr-wrap">
-              <div class="wc-addr">${esc(maskAddr(c.addr))}</div>
-              <div class="wc-meta">${esc(typeLbl)}${c.note ? ' · ' + esc(c.note.slice(0, 12)) : ''}</div>
+          <div class="ic-bottom">
+            <div style="min-width:0;">
+              <div class="ic-addr">${esc(maskAddr(c.addr))}</div>
+              <div class="ic-meta">${esc(lbl)}${c.note ? ' · ' + esc(c.note.slice(0, 12)) : ''}</div>
             </div>
-            <div class="wc-actions">
-              <button class="wc-eye" data-wact="copy" data-val="${esc(c.addr)}" title="复制地址">${SVG.copy}</button>
-              <button class="wc-eye" data-wact="privacy" title="隐私打码">${state.privacy ? SVG.eyeOff : SVG.eye}</button>
-              <button class="wc-eye" data-wact="del" data-cid="${esc(c.id)}" title="删除卡片">${SVG.trash}</button>
+            <div class="ic-btns">
+              <button class="ic-pill-btn" data-cact="copy" data-val="${esc(c.addr)}" title="复制">${SVG.copy}</button>
+              <button class="ic-pill-btn" data-cact="del" data-cid="${esc(c.id)}" title="删除">${SVG.trash}</button>
             </div>
           </div>
         </div>`;
     }).join('') + `
-      <button class="ghost-card" id="btnGhostAddCard">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        <span>添加${typeLbl}</span>
+      <button class="ghost-card" id="btnGhostAdd">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>添加${lbl}</span>
       </button>`;
 
     document.getElementById('carouselDots').innerHTML = [...cards, null].map((c, idx) =>
@@ -1341,500 +1572,468 @@ body.privacy-mode .maskable { filter: blur(5px); user-select: none; }
 
     const active = cards.find(c => c.id === activeCardId);
     const bound = active ? state.accounts.filter(a => a.identityId === active.id) : [];
-    document.getElementById('activeCardTitle').textContent = active ? active.label : `暂无${typeLbl}`;
-    document.getElementById('activeCardSub').textContent = active ? `用它注册或绑定的 ${bound.length} 个网站与 App` : `点击上方虚线卡片添加你的第一个${typeLbl}`;
-
+    document.getElementById('activeCardTitle').textContent = active ? active.label : `暂无${lbl}`;
+    
     document.getElementById('boundTray').innerHTML = bound.map(a => {
-      const m = appMeta(a.name, a.color);
-      return `<div class="tray-item" data-edit="${esc(a.id)}"><div class="squircle" style="background:${esc(m.color)};">${esc(m.short)}</div><span class="tray-name">${esc(a.name)}</span></div>`;
-    }).join('') + `<div class="tray-item add" id="trayAddBtn"><div class="squircle">+</div><span class="tray-name">添加</span></div>`;
+      const m = meta(a.name, a.color);
+      return `<div class="tray-item" data-edit="${esc(a.id)}"><div class="squircle" style="background:${esc(m.color)};">${esc(m.short)}</div><span class="tray-lbl">${esc(a.name)}</span></div>`;
+    }).join('') + `<div class="tray-item add" id="btnTrayAddTile"><div class="squircle">+</div><span class="tray-lbl">添加</span></div>`;
 
-    const recent = showAllRecent ? state.accounts : state.accounts.slice(0, 5);
-    document.getElementById('btnToggleAllRecent').textContent = showAllRecent ? '收起' : `查看全部 (${state.accounts.length})`;
-    renderRows('recentContainer', recent, '添加的网站与密码会按时间出现在这里。');
+    const recent = showAll ? state.accounts : state.accounts.slice(0, 5);
+    document.getElementById('btnToggleAll').textContent = showAll ? '收起' : `查看全部 (${state.accounts.length})`;
+    renderList('recentList', recent, '添加的网站与密码会出现在这里。');
   }
 
   document.getElementById('walletSeg').addEventListener('click', (e) => {
-    const b = e.target.closest('.seg-btn');
-    if (!b) return;
-    walletTab = b.dataset.type;
-    activeCardId = null;
-    renderWallet();
+    const b = e.target.closest('.m3-seg-btn'); if (!b) return;
+    walletTab = b.dataset.t; activeCardId = null; renderWallet();
   });
-  document.getElementById('btnToggleAllRecent').onclick = () => { showAllRecent = !showAllRecent; renderWallet(); };
-  document.getElementById('btnQuickAddFromCard').onclick = () => openAppPicker();
-
+  document.getElementById('btnToggleAll').onclick = () => { showAll = !showAll; renderWallet(); };
+  
   document.getElementById('walletCarousel').addEventListener('click', (e) => {
-    if (e.target.closest('#btnGhostAddCard')) { openNewIdModal(walletTab); return; }
-    const act = e.target.closest('[data-wact]');
-    if (act) {
+    if (e.target.closest('#btnGhostAdd')) return openIdSheet(walletTab);
+    const a = e.target.closest('[data-cact]');
+    if (a) {
       e.stopPropagation();
-      const k = act.dataset.wact;
-      if (k === 'copy') copy(act.dataset.val, '身份地址', false);
-      if (k === 'privacy') { state.privacy = !state.privacy; save(); applyTheme(); renderWallet(); }
-      if (k === 'del') delIdentity(act.dataset.cid);
+      if (a.dataset.cact === 'copy') copy(a.dataset.val, '身份地址', false);
+      if (a.dataset.cact === 'del') delIdentity(a.dataset.cid);
       return;
     }
-    const card = e.target.closest('.wallet-card');
-    if (card) { activeCardId = card.dataset.cid; renderWallet(); }
+    const c = e.target.closest('.id-card');
+    if (c) { activeCardId = c.dataset.cid; renderWallet(); }
   });
   document.getElementById('boundTray').addEventListener('click', (e) => {
-    if (e.target.closest('#trayAddBtn')) return openAppPicker();
+    if (e.target.closest('#btnTrayAddTile')) return openAppSheet();
     const t = e.target.closest('[data-edit]');
-    if (t) {
-      const acc = state.accounts.find(a => a.id === t.dataset.edit);
-      if (acc) openEditAccount(acc);
-    }
+    if (t) { const acc = state.accounts.find(a => a.id === t.dataset.edit); if (acc) openEditAcc(acc); }
   });
 
   function delIdentity(id) {
-    const obj = state.identities.find(i => i.id === id);
-    if (!obj) return;
+    const obj = state.identities.find(i => i.id === id); if (!obj) return;
     const bound = state.accounts.filter(a => a.identityId === id);
-    confirmBox(`删除「${obj.label}」？`, bound.length ? `同时移除它关联的 ${bound.length} 个账号记录（可撤销）。` : '删除后可通过底部提示撤销。', () => {
+    confirmBox(`删除「${obj.label}」？`, bound.length ? `其下关联的 ${bound.length} 个账号将一并移除（可撤销）。` : '删除后可通过底部提示撤销。', () => {
       undoBuf = { type: 'id', id: obj, accs: bound };
       state.identities = state.identities.filter(i => i.id !== id);
       state.accounts = state.accounts.filter(a => a.identityId !== id);
       save(); renderWallet(); renderVault(); renderGraph();
-      toast(`已删除「${obj.label}」`, '撤销', () => {
-        if (undoBuf?.type === 'id') {
-          state.identities.push(undoBuf.id); state.accounts.push(...undoBuf.accs);
-          save(); renderWallet(); renderVault(); renderGraph(); undoBuf = null;
-        }
+      snack(`已删除「${obj.label}」`, '撤销', () => {
+        if (undoBuf?.type === 'id') { state.identities.push(undoBuf.id); state.accounts.push(...undoBuf.accs); save(); renderWallet(); renderVault(); renderGraph(); undoBuf = null; }
       });
     });
   }
 
-  // ===== Shared Account Rows =====
-  function renderRows(containerId, list, emptyMsg) {
-    const el = document.getElementById(containerId);
-    if (!list.length) {
-      el.innerHTML = `<div class="group-card" style="padding:26px 18px; text-align:center; color:var(--text-muted); font-size:13.5px;">${esc(emptyMsg)}</div>`;
-      return;
-    }
-    el.innerHTML = `<div class="group-card">${list.map(a => {
-      const m = appMeta(a.name, a.color);
+  // Shared List Renderer
+  function renderList(cid, list, emptyMsg) {
+    const el = document.getElementById(cid);
+    if (!list.length) { el.innerHTML = `<div class="elev-card" style="text-align:center; color:var(--md-on-surface-variant); font-size:13.5px; padding:26px;">${esc(emptyMsg)}</div>`; return; }
+    el.innerHTML = `<div class="list-stack">${list.map(a => {
+      const m = meta(a.name, a.color);
       const idObj = state.identities.find(i => i.id === a.identityId);
-      const rev = revealedPws.has(a.id);
-      const st = pwScore(a.pw);
+      const rev = revealed.has(a.id);
+      const st = score(a.pw);
       return `
-        <div class="acc-row">
+        <div class="list-item">
           <div class="squircle" style="background:${esc(m.color)};">${esc(m.short)}</div>
-          <div class="acc-info">
-            <div class="acc-name">${esc(a.name)}<span class="acc-tag">${esc(a.cat)}</span></div>
-            <div class="acc-sub maskable">${esc(a.user || idObj?.addr || '未指定账号')}${idObj ? ' · ' + esc(idObj.label) : ''}</div>
-            ${a.pw ? `<div class="acc-pw-line">
+          <div class="li-body">
+            <div class="li-title">${esc(a.name)}<span class="li-chip">${esc(a.cat)}</span></div>
+            <div class="li-sub maskable">${esc(a.user || idObj?.addr || '未指定账号')}${idObj ? ' · ' + esc(idObj.label) : ''}</div>
+            ${a.pw ? `<div class="li-pw">
               <span class="st-dot" style="background:${st.color};" title="${esc(st.label)}"></span>
-              <span class="pw-chip maskable">${rev ? esc(a.pw) : '••••••••••'}</span>
-              <button class="mini-icon-btn" style="width:24px;height:24px;" data-ract="rev" data-id="${esc(a.id)}">${rev ? SVG.eyeOff : SVG.eye}</button>
+              <span class="pw-pill maskable">${rev ? esc(a.pw) : '••••••••••'}</span>
+              <button class="m3-icon-btn" style="width:26px;height:26px;" data-ra="rev" data-id="${esc(a.id)}">${rev ? SVG.eyeOff : SVG.eye}</button>
             </div>` : ''}
           </div>
-          <div class="row-acts">
-            ${a.pw ? `<button class="mini-icon-btn" data-ract="copy" data-id="${esc(a.id)}" title="复制密码">${SVG.copy}</button>` : ''}
-            <button class="mini-icon-btn" data-ract="edit" data-id="${esc(a.id)}" title="编辑">${SVG.edit}</button>
-            <button class="mini-icon-btn" data-ract="del" data-id="${esc(a.id)}" title="删除">${SVG.trash}</button>
+          <div class="li-acts">
+            ${a.pw ? `<button class="m3-icon-btn" data-ra="copy" data-id="${esc(a.id)}" title="复制密码">${SVG.copy}</button>` : ''}
+            <button class="m3-icon-btn" data-ra="edit" data-id="${esc(a.id)}" title="编辑">${SVG.edit}</button>
+            <button class="m3-icon-btn" data-ra="del" data-id="${esc(a.id)}" title="删除">${SVG.trash}</button>
           </div>
         </div>`;
     }).join('')}</div>`;
   }
-  function onRowAct(e) {
-    const b = e.target.closest('[data-ract]');
-    if (!b) return;
-    const act = b.dataset.ract, id = b.dataset.id;
-    const acc = state.accounts.find(a => a.id === id);
+  function onListAct(e) {
+    const b = e.target.closest('[data-ra]'); if (!b) return;
+    const act = b.dataset.ra, id = b.dataset.id, acc = state.accounts.find(a => a.id === id);
     if (!acc) return;
-    if (act === 'rev') { revealedPws.has(id) ? revealedPws.delete(id) : revealedPws.add(id); renderWallet(); renderVault(); }
+    if (act === 'rev') { revealed.has(id) ? revealed.delete(id) : revealed.add(id); renderWallet(); renderVault(); }
     if (act === 'copy') copy(acc.pw, `${acc.name} 密码`, true);
-    if (act === 'edit') openEditAccount(acc);
+    if (act === 'edit') openEditAcc(acc);
     if (act === 'del') {
       undoBuf = { type: 'acc', acc };
       state.accounts = state.accounts.filter(a => a.id !== id);
       save(); renderWallet(); renderVault(); renderGraph();
-      toast(`已删除「${acc.name}」`, '撤销', () => {
+      snack(`已删除「${acc.name}」`, '撤销', () => {
         if (undoBuf?.type === 'acc') { state.accounts.unshift(undoBuf.acc); save(); renderWallet(); renderVault(); renderGraph(); undoBuf = null; }
       });
     }
   }
-  document.getElementById('recentContainer').addEventListener('click', onRowAct);
-  document.getElementById('vaultListContainer').addEventListener('click', onRowAct);
+  document.getElementById('recentList').addEventListener('click', onListAct);
+  document.getElementById('vaultList').addEventListener('click', onListAct);
 
-  // ===== Vault View =====
+  // Vault
   function renderVault() {
-    const allCats = ['全部', '开发', 'AI', '社交', '购物', '支付金融', '娱乐', '游戏', '工具'];
-    document.getElementById('vaultChips').innerHTML = allCats.map(c =>
-      `<button class="f-chip ${vaultCat === c ? 'selected' : ''}" data-vc="${esc(c)}">${esc(c)}</button>`
+    const all = ['全部', '开发', 'AI', '社交', '购物', '支付金融', '娱乐', '游戏', '工具'];
+    document.getElementById('vaultChips').innerHTML = all.map(c =>
+      `<button class="m3-chip ${vaultCat === c ? 'selected' : ''}" data-vc="${esc(c)}">${vaultCat === c ? '✓ ' : ''}${esc(c)}</button>`
     ).join('');
     const q = document.getElementById('vaultSearch').value.trim().toLowerCase();
     const list = state.accounts.filter(a => {
       if (vaultCat !== '全部' && a.cat !== vaultCat) return false;
       if (!q) return true;
-      const idObj = state.identities.find(i => i.id === a.identityId);
-      return [a.name, a.user, a.cat, a.note, idObj?.label, idObj?.addr].join(' ').toLowerCase().includes(q);
+      const i = state.identities.find(x => x.id === a.identityId);
+      return [a.name, a.user, a.cat, a.note, i?.label, i?.addr].join(' ').toLowerCase().includes(q);
     });
-    document.getElementById('vaultSubtitle').textContent = `共 ${list.length} 条记录，点击图标复制密码`;
+    document.getElementById('vaultSub').textContent = `共 ${list.length} 条记录`;
     if (!state.accounts.length) {
-      document.getElementById('vaultListContainer').innerHTML = `<div class="empty-block"><h3>还没有网站</h3><p>记下一个网站或 App，选上它用的是哪个邮箱、哪个手机号和密码。</p><button class="pill-btn-dark" id="btnEmptyAddApp">添加网站或 App</button></div>`;
-      document.getElementById('btnEmptyAddApp').onclick = () => openAppPicker();
-    } else {
-      renderRows('vaultListContainer', list, '没有匹配的账号记录。');
-    }
+      document.getElementById('vaultList').innerHTML = `<div class="empty-box"><h3>还没有账号记录</h3><p>添加常用网站或 App，绑定身份并安全记录密码。</p><button class="m3-btn m3-btn-filled" id="btnEmptyVault">添加网站或 App</button></div>`;
+      document.getElementById('btnEmptyVault').onclick = () => openAppSheet();
+    } else renderList('vaultList', list, '没有匹配的账号记录。');
   }
-  document.getElementById('vaultChips').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-vc]');
-    if (b) { vaultCat = b.dataset.vc; renderVault(); }
-  });
+  document.getElementById('vaultChips').addEventListener('click', e => { const c = e.target.closest('[data-vc]'); if (c) { vaultCat = c.dataset.vc; renderVault(); } });
   document.getElementById('vaultSearch').addEventListener('input', renderVault);
 
-  // ===== Relationship Graph =====
-  function renderGraph() {
+  // Redesigned MD3 Expressive Constellation Graph
+  const SKIN_HEX = {
+    ocean: '#1B6EF3', lime: '#16A34A', sunset: '#F97316', berry: '#E11D48',
+    aurora: '#6D28D9', glacier: '#0284C7', coral: '#EA580C', indigo: '#4338CA',
+    bay: '#0D9488', obsidian: '#2D3442'
+  };
+
+  function drawGraphCurves() {
     const box = document.getElementById('graphBox');
+    const svg = document.getElementById('graphLines');
+    if (!box || !svg) return;
+    const bRect = box.getBoundingClientRect();
+    if (bRect.width < 10 || bRect.height < 10) return;
+    svg.setAttribute('viewBox', `0 0 ${bRect.width} ${bRect.height}`);
+
+    const idEls = {};
+    box.querySelectorAll('[data-gid]').forEach(el => { idEls[el.dataset.gid] = el; });
+    const accEls = {};
+    box.querySelectorAll('[data-gaid]').forEach(el => { accEls[el.dataset.gaid] = el; });
+
+    const paths = [];
+    state.accounts.forEach(a => {
+      const fromEl = idEls[a.identityId];
+      const toEl = accEls[a.id];
+      if (!fromEl || !toEl) return;
+      const r1 = fromEl.getBoundingClientRect();
+      const r2 = toEl.getBoundingClientRect();
+      const x1 = r1.right - bRect.left;
+      const y1 = r1.top + r1.height / 2 - bRect.top;
+      const x2 = r2.left - bRect.left;
+      const y2 = r2.top + r2.height / 2 - bRect.top;
+      const dx = Math.max(22, (x2 - x1) * 0.56);
+      const idObj = state.identities.find(i => i.id === a.identityId);
+      const col = SKIN_HEX[idObj?.skin] || '#1B6EF3';
+      const isActive = !graphSel ||
+        (graphSel.k === 'id' && a.identityId === graphSel.id) ||
+        (graphSel.k === 'acc' && a.id === graphSel.id);
+      const sw = isActive && graphSel ? 2.6 : 1.6;
+      const op = isActive ? (graphSel ? 0.92 : 0.42) : 0.08;
+      paths.push(`<path class="g-edge" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="${sw}" opacity="${op}"/>`);
+    });
+    svg.innerHTML = paths.join('');
+  }
+
+  function renderGraph() {
+    const cols = document.getElementById('graphCols');
+    const svg = document.getElementById('graphLines');
     const ids = state.identities, accs = state.accounts;
+
     if (!ids.length || !accs.length) {
-      box.innerHTML = `<div class="empty-block" style="padding:38px 16px;"><h3>还没有可以连线的</h3><p>添加一个邮箱或手机号，再给它记几个网站，这里就会连起来。</p><button class="pill-btn-dark" id="btnEmptyGraph">添加网站或 App</button></div>`;
-      document.getElementById('btnEmptyGraph').onclick = () => openAppPicker();
+      svg.innerHTML = '';
+      cols.style.display = 'block';
+      cols.innerHTML = `<div class="empty-box" style="padding:36px 12px;"><h3>暂无关系连线</h3><p></p><button class="m3-btn m3-btn-filled" id="btnEmptyG">添加网站或 App</button></div>`;
+      document.getElementById('btnEmptyG').onclick = () => openAppSheet();
       return;
     }
-    if (!document.getElementById('graphSvg')) {
-      box.innerHTML = '<svg class="graph-svg" id="graphSvg" viewBox="0 0 480 340"></svg>';
-      document.getElementById('graphSvg').addEventListener('click', onGraphClick);
+
+    cols.style.display = 'grid';
+
+    // Node lists (filter visually if graphFocus enabled)
+    const showIds = (graphFocus && graphSel?.k === 'id') ? ids.filter(i => i.id === graphSel.id)
+      : (graphFocus && graphSel?.k === 'acc') ? ids.filter(i => accs.find(a => a.id === graphSel.id)?.identityId === i.id)
+      : ids;
+    const showAccs = (graphFocus && graphSel?.k === 'id') ? accs.filter(a => a.identityId === graphSel.id)
+      : (graphFocus && graphSel?.k === 'acc') ? accs.filter(a => a.id === graphSel.id)
+      : accs;
+
+    const leftHtml = `<div class="graph-col"><div class="graph-col-label">身份 (${showIds.length})</div>` +
+      showIds.map(i => {
+        const col = SKIN_HEX[i.skin] || '#1B6EF3';
+        const cnt = accs.filter(a => a.identityId === i.id).length;
+        const isSel = graphSel?.k === 'id' && graphSel.id === i.id;
+        const isRel = !graphSel || isSel || (graphSel.k === 'acc' && accs.find(a => a.id === graphSel.id)?.identityId === i.id);
+        return `<button type="button" class="g-node ${isSel ? 'focused' : ''} ${!isRel ? 'dim' : ''}" style="--node-color:${col};" data-gid="${esc(i.id)}">
+          <span class="g-id-dot" style="background:${col};"></span>
+          <div class="g-text">
+            <div class="g-title">${esc(i.label)}</div>
+            <div class="g-sub maskable">${esc(maskAddr(i.addr))}</div>
+          </div>
+          <span class="g-count">${cnt}</span>
+        </button>`;
+      }).join('') + `</div>`;
+
+    const rightHtml = `<div class="graph-col"><div class="graph-col-label">应用 (${showAccs.length})</div>` +
+      showAccs.map(a => {
+        const m = meta(a.name, a.color);
+        const idObj = ids.find(i => i.id === a.identityId);
+        const col = SKIN_HEX[idObj?.skin] || m.color;
+        const isSel = graphSel?.k === 'acc' && graphSel.id === a.id;
+        const isRel = !graphSel || isSel || (graphSel.k === 'id' && a.identityId === graphSel.id);
+        return `<button type="button" class="g-node ${isSel ? 'focused' : ''} ${!isRel ? 'dim' : ''}" style="--node-color:${col};" data-gaid="${esc(a.id)}">
+          <span class="g-app-badge" style="background:${esc(m.color)};">${esc(m.short.slice(0, 2))}</span>
+          <div class="g-text">
+            <div class="g-title">${esc(a.name)}</div>
+            <div class="g-sub maskable">${esc(a.user || idObj?.label || '')}</div>
+          </div>
+          ${a.pw ? '<span class="g-pw-dot" title="已保存密码"></span>' : ''}
+        </button>`;
+      }).join('') + `</div>`;
+
+    cols.innerHTML = leftHtml + rightHtml;
+
+
+
+    requestAnimationFrame(drawGraphCurves);
+  }
+
+
+  document.getElementById('graphCols').addEventListener('click', (e) => {
+    const nId = e.target.closest('[data-gid]');
+    const nAcc = e.target.closest('[data-gaid]');
+    if (nId) {
+      if (graphSel?.k === 'id' && graphSel.id === nId.dataset.gid) graphFocus = !graphFocus;
+      else { graphSel = { k: 'id', id: nId.dataset.gid }; graphFocus = false; }
+      renderGraph();
+    } else if (nAcc) {
+      if (graphSel?.k === 'acc' && graphSel.id === nAcc.dataset.gaid) { graphSel = null; graphFocus = false; }
+      else { graphSel = { k: 'acc', id: nAcc.dataset.gaid }; graphFocus = false; }
+      renderGraph();
     }
-    const svg = document.getElementById('graphSvg');
-    const leftNodes = graphFocus && graphSel?.k === 'id' ? ids.filter(i => i.id === graphSel.id)
-      : graphFocus && graphSel?.k === 'acc' ? ids.filter(i => accs.find(a => a.id === graphSel.id)?.identityId === i.id) : ids;
-    const rightNodes = graphFocus && graphSel?.k === 'id' ? accs.filter(a => a.identityId === graphSel.id)
-      : graphFocus && graphSel?.k === 'acc' ? accs.filter(a => a.id === graphSel.id) : accs;
-    const H = Math.max(260, Math.max(leftNodes.length, rightNodes.length) * 52 + 40);
-    svg.setAttribute('viewBox', `0 0 480 ${H}`);
-    const LP = {}, RP = {};
-    leftNodes.forEach((n, i) => LP[n.id] = { x: 156, y: (H / (leftNodes.length + 1)) * (i + 1) });
-    rightNodes.forEach((n, i) => RP[n.id] = { x: 312, y: (H / (rightNodes.length + 1)) * (i + 1) });
-    const skinHex = { ocean: '#0077FF', lime: '#1DB954', sunset: '#FF7A18', berry: '#F42C5E', aurora: '#6C5CE7', glacier: '#38A3F1', coral: '#F24E3E', indigo: '#4E54C8', bay: '#0EA5A4', obsidian: '#232730' };
+  });
+  window.addEventListener('resize', () => {
+    if (document.getElementById('view-graph').classList.contains('active')) drawGraphCurves();
+  });
 
-    const edges = rightNodes.map(a => {
-      const p1 = LP[a.identityId], p2 = RP[a.id]; if (!p1 || !p2) return '';
-      const idObj = ids.find(i => i.id === a.identityId);
-      const act = !graphSel || (graphSel.k === 'id' && a.identityId === graphSel.id) || (graphSel.k === 'acc' && a.id === graphSel.id);
-      return `<path class="graph-edge" d="M ${p1.x} ${p1.y} C ${p1.x + 68} ${p1.y}, ${p2.x - 68} ${p2.y}, ${p2.x} ${p2.y}" stroke="${skinHex[idObj?.skin] || '#0077FF'}" stroke-width="${act && graphSel ? 3 : 1.8}" opacity="${act ? (graphSel ? 0.92 : 0.45) : 0.08}"/>`;
-    }).join('');
-
-    const left = leftNodes.map(n => {
-      const p = LP[n.id];
-      const act = !graphSel || (graphSel.k === 'id' && graphSel.id === n.id) || (graphSel.k === 'acc' && accs.find(a => a.id === graphSel.id)?.identityId === n.id);
-      return `<g class="graph-node" data-k="id" data-id="${esc(n.id)}" opacity="${act ? 1 : 0.22}">
-        <rect x="14" y="${p.y - 20}" width="142" height="40" rx="14" fill="${skinHex[n.skin] || '#0077FF'}"/>
-        <text x="26" y="${p.y - 2}" fill="#fff" font-size="12" font-weight="700">${esc(n.label.slice(0, 9))}</text>
-        <text x="26" y="${p.y + 12}" fill="rgba(255,255,255,0.85)" font-size="9.5">${esc(maskAddr(n.addr).slice(0, 17))}</text>
-      </g>`;
-    }).join('');
-
-    const right = rightNodes.map(n => {
-      const p = RP[n.id], m = appMeta(n.name, n.color);
-      const act = !graphSel || (graphSel.k === 'acc' && graphSel.id === n.id) || (graphSel.k === 'id' && n.identityId === graphSel.id);
-      return `<g class="graph-node" data-k="acc" data-id="${esc(n.id)}" opacity="${act ? 1 : 0.2}">
-        <rect x="312" y="${p.y - 18}" width="154" height="36" rx="12" fill="var(--surface-subtle)" stroke="var(--border-strong)" stroke-width="1"/>
-        <circle cx="332" cy="${p.y}" r="11" fill="${esc(m.color)}"/>
-        <text x="332" y="${p.y + 3.5}" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">${esc(m.short.slice(0, 2))}</text>
-        <text x="350" y="${p.y + 4}" fill="var(--text)" font-size="12" font-weight="600">${esc(n.name.slice(0, 9))}</text>
-      </g>`;
-    }).join('');
-    svg.innerHTML = edges + left + right;
-  }
-  function onGraphClick(e) {
-    const n = e.target.closest('.graph-node');
-    if (!n) { graphSel = null; graphFocus = false; renderGraph(); return; }
-    const k = n.dataset.k, id = n.dataset.id;
-    if (graphSel && graphSel.k === k && graphSel.id === id) graphFocus = !graphFocus;
-    else { graphSel = { k, id }; graphFocus = false; }
-    renderGraph();
-  }
-  document.getElementById('graphSvg').addEventListener('click', onGraphClick);
-  document.getElementById('btnGraphReset').onclick = () => { graphSel = null; graphFocus = false; renderGraph(); };
-  document.getElementById('btnGraphFocus').onclick = () => { if (!graphSel) return toast('请先点选一个节点'); graphFocus = !graphFocus; renderGraph(); };
-
-  // ===== New Identity Modal =====
-  function renderSkinGrid() {
+  // Identity Sheet
+  function renderSkins() {
     document.getElementById('skinGrid').innerHTML = SKINS.map(s =>
-      `<button type="button" class="skin-swatch skin-${s.id} ${formSkin === s.id ? 'active' : ''}" data-skin="${s.id}">${s.name}</button>`
+      `<button type="button" class="skin-sw skin-${s.id} ${formSkin === s.id ? 'active' : ''}" data-sk="${s.id}">${s.name}</button>`
     ).join('');
   }
-  function syncIdPreview() {
-    const card = document.getElementById('idPreviewCard');
+  function syncPrev() {
+    const card = document.getElementById('idPrev');
     card.className = `preview-card skin-${formSkin}`;
-    card.style.backgroundImage = formBg ? `linear-gradient(180deg,rgba(0,0,0,0.18),rgba(0,0,0,0.55)),url('${formBg}')` : '';
-    document.getElementById('prevLabel').textContent = document.getElementById('inpIdLabel').value.trim() || '主力';
+    card.style.backgroundImage = formBg ? `linear-gradient(180deg,rgba(0,0,0,0.16),rgba(0,0,0,0.55)),url('${formBg}')` : '';
+    document.getElementById('prevLbl').textContent = document.getElementById('inpIdLabel').value.trim() || '主力';
     document.getElementById('prevAddr').textContent = document.getElementById('inpIdAddr').value.trim() || (formType === 'phone' ? '138 0013 8866' : 'name@example.com');
     document.getElementById('prevType').textContent = formType === 'phone' ? '手机号' : formType === 'social' ? '社交账号' : '邮箱';
-    document.getElementById('lblIdAddr').textContent = formType === 'phone' ? '号码' : formType === 'social' ? '账号' : '地址';
-    document.getElementById('inpIdAddr').placeholder = formType === 'phone' ? '138 0013 8866' : formType === 'social' ? '微信号 / QQ号' : 'name@example.com';
+    document.getElementById('lblAddr').textContent = formType === 'phone' ? '手机号码' : formType === 'social' ? '社交账号' : '邮箱地址';
   }
-  function openNewIdModal(defaultType = 'email') {
-    closePops();
-    formType = defaultType; formSkin = defaultType === 'phone' ? 'bay' : defaultType === 'social' ? 'lime' : 'ocean';
-    formAppleId = false; formBg = '';
+  function openIdSheet(type = 'email') {
+    closeMenu();
+    formType = type; formSkin = type === 'phone' ? 'bay' : type === 'social' ? 'lime' : 'ocean';
+    formApple = false; formBg = '';
     document.getElementById('inpIdAddr').value = '';
     document.getElementById('inpIdLabel').value = '';
     document.getElementById('inpIdNote').value = '';
-    document.getElementById('swAppleId').classList.remove('on');
-    document.querySelectorAll('#idTypeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.t === formType));
-    renderSkinGrid(); syncIdPreview();
-    document.getElementById('modalId').classList.add('open');
+    document.getElementById('swApple').classList.remove('on');
+    document.querySelectorAll('#idTypeSeg .m3-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.t === formType));
+    renderSkins(); syncPrev();
+    document.getElementById('sheetId').classList.add('open');
   }
-  document.getElementById('menuNewId').onclick = () => openNewIdModal(walletTab);
-  document.getElementById('idTypeSeg').addEventListener('click', (e) => {
-    const b = e.target.closest('.seg-btn'); if (!b) return;
+  document.getElementById('menuNewId').onclick = () => openIdSheet(walletTab);
+  document.getElementById('btnSwitchNewId').onclick = () => { document.getElementById('sheetApp').classList.remove('open'); openIdSheet(walletTab); };
+  document.getElementById('idTypeSeg').addEventListener('click', e => {
+    const b = e.target.closest('.m3-seg-btn'); if (!b) return;
     formType = b.dataset.t;
-    document.querySelectorAll('#idTypeSeg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
-    syncIdPreview();
+    document.querySelectorAll('#idTypeSeg .m3-seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    syncPrev();
   });
-  document.getElementById('skinGrid').addEventListener('click', (e) => {
-    const s = e.target.closest('[data-skin]'); if (!s) return;
-    formSkin = s.dataset.skin; renderSkinGrid(); syncIdPreview();
+  document.getElementById('skinGrid').addEventListener('click', e => {
+    const s = e.target.closest('[data-sk]'); if (!s) return;
+    formSkin = s.dataset.sk; renderSkins(); syncPrev();
   });
-  document.getElementById('inpIdAddr').oninput = syncIdPreview;
-  document.getElementById('inpIdLabel').oninput = syncIdPreview;
-  document.getElementById('swAppleId').onclick = () => {
-    formAppleId = !formAppleId;
-    document.getElementById('swAppleId').classList.toggle('on', formAppleId);
-  };
-  document.getElementById('btnBgNone').onclick = () => { formBg = ''; syncIdPreview(); };
-  document.getElementById('btnBgUpload').onclick = () => document.getElementById('inpBgFile').click();
-  document.getElementById('inpBgFile').onchange = (e) => {
+  document.getElementById('inpIdAddr').oninput = syncPrev;
+  document.getElementById('inpIdLabel').oninput = syncPrev;
+  document.getElementById('swApple').onclick = () => { formApple = !formApple; document.getElementById('swApple').classList.toggle('on', formApple); };
+  document.getElementById('btnBgClear').onclick = () => { formBg = ''; syncPrev(); };
+  document.getElementById('btnBgPick').onclick = () => document.getElementById('inpBgFile').click();
+  document.getElementById('inpBgFile').onchange = e => {
     const f = e.target.files?.[0]; if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => { formBg = String(rd.result); syncIdPreview(); };
-    rd.readAsDataURL(f); e.target.value = '';
+    const rd = new FileReader(); rd.onload = () => { formBg = String(rd.result); syncPrev(); }; rd.readAsDataURL(f); e.target.value = '';
   };
   document.getElementById('btnSaveId').onclick = () => {
     const addr = document.getElementById('inpIdAddr').value.trim();
     const label = document.getElementById('inpIdLabel').value.trim() || (formType === 'phone' ? '手机卡' : '新邮箱');
-    if (!addr) return toast('请填写邮箱地址、手机号或账号');
-    const obj = { id: uid('id'), type: formType, label, addr, appleId: formAppleId, skin: formSkin, bg: formBg, note: document.getElementById('inpIdNote').value.trim() };
-    state.identities.push(obj);
-    walletTab = formType; activeCardId = obj.id;
-    save(); document.getElementById('modalId').classList.remove('open');
-    renderWallet(); renderGraph();
-    toast(`已添加「${label}」`);
+    if (!addr) return snack('请填写地址、号码或账号');
+    const obj = { id: uid('id'), type: formType, label, addr, appleId: formApple, skin: formSkin, bg: formBg, note: document.getElementById('inpIdNote').value.trim() };
+    state.identities.push(obj); walletTab = formType; activeCardId = obj.id;
+    save(); document.getElementById('sheetId').classList.remove('open'); renderWallet(); renderGraph();
+    snack(`已创建「${label}」`);
   };
 
-  // ===== App Picker / Add & Edit Account Modal =====
+  // App Picker & Account Form Sheet
   function renderPicker() {
-    document.getElementById('pickerCats').innerHTML = CATS.map(c =>
-      `<button type="button" class="f-chip ${pickerCat === c ? 'selected' : ''}" data-pc="${esc(c)}">${esc(c)}</button>`
+    document.getElementById('pickCats').innerHTML = CATS.map(c =>
+      `<button type="button" class="m3-chip ${pickCat === c ? 'selected' : ''}" data-pc="${esc(c)}">${pickCat === c ? '✓ ' : ''}${esc(c)}</button>`
     ).join('');
-    const q = document.getElementById('pickerSearch').value.trim().toLowerCase();
-    const items = CATALOG.filter(c => {
-      if (q) return c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q);
-      if (pickerCat === '常用') return !!c.hot;
-      return c.cat === pickerCat;
-    });
-    document.getElementById('pickerGrid').innerHTML = items.map(c =>
-      `<button type="button" class="pick-tile ${pickerSelected.has(c.name) ? 'selected' : ''}" data-pname="${esc(c.name)}">
+    const q = document.getElementById('pickSearch').value.trim().toLowerCase();
+    const items = CATALOG.filter(c => q ? (c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q)) : (pickCat === '常用' ? !!c.hot : c.cat === pickCat));
+    document.getElementById('pickGrid').innerHTML = items.map(c =>
+      `<button type="button" class="pick-tile ${picked.has(c.name) ? 'selected' : ''}" data-pn="${esc(c.name)}">
         <div class="squircle" style="background:${c.color};">${esc(c.short)}</div>
         <span class="pick-name">${esc(c.name)}</span>
       </button>`
-    ).join('') + `
-      <button type="button" class="pick-tile" id="btnManualAdd">
-        <div class="squircle" style="background:var(--surface-track); color:var(--text-secondary);">✎</div>
-        <span class="pick-name" style="color:var(--brand); font-weight:600;">自定义</span>
-      </button>`;
+    ).join('') + `<button type="button" class="pick-tile" id="btnManual"><div class="squircle" style="background:var(--md-surface-container); color:var(--md-on-surface-variant);">+</div><span class="pick-name" style="color:var(--md-primary);">自定义</span></button>`;
+    document.getElementById('btnPickNext').textContent = picked.size > 1 ? `批量添加 (${picked.size})` : '下一步';
   }
-  function setAppStep(step) {
-    appStep = step;
-    document.getElementById('appStep1').classList.toggle('hidden', step !== 1);
-    document.getElementById('appStep2').classList.toggle('hidden', step !== 2);
-    document.getElementById('appModalTitle').textContent = editingAccId ? '编辑账号与密码' : (step === 1 ? '选择网站或 App' : '完善账号信息');
-    document.getElementById('btnAppModalAction').textContent = step === 1 ? (pickerSelected.size > 1 ? `添加 (${pickerSelected.size})` : '下一步') : '保存';
+  function fillSelects() {
+    document.getElementById('fCat').innerHTML = CATS.filter(c => c !== '常用').map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    document.getElementById('fId').innerHTML = state.identities.map(i => `<option value="${esc(i.id)}">${esc(i.label)} · ${esc(i.addr)}</option>`).join('') || '<option value="">请先新建身份卡</option>';
+    if (activeCardId) document.getElementById('fId').value = activeCardId;
   }
-  function fillAccSelects() {
-    document.getElementById('accCat').innerHTML = CATS.filter(c => c !== '常用').map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-    document.getElementById('accIdSel').innerHTML = state.identities.map(i => `<option value="${esc(i.id)}">${esc(i.label)} · ${esc(i.addr)}</option>`).join('') || '<option value="">请先添加身份卡</option>';
-    if (activeCardId) document.getElementById('accIdSel').value = activeCardId;
+  function setStep(s) {
+    document.getElementById('stepPick').classList.toggle('hidden', s !== 1);
+    document.getElementById('stepForm').classList.toggle('hidden', s !== 2);
+    document.getElementById('appSheetTitle').textContent = editingId ? '编辑账号与密码' : (s === 1 ? '选择网站或 App' : '完善账号信息');
   }
-  function updateFormSt() {
-    const st = pwScore(document.getElementById('accPw').value);
-    document.getElementById('formStFill').style.width = st.s + '%';
-    document.getElementById('formStFill').style.background = st.color;
-    document.getElementById('formStText').textContent = st.label;
+  function updateSt() {
+    const st = score(document.getElementById('fPw').value);
+    document.getElementById('fStFill').style.width = st.s + '%';
+    document.getElementById('fStFill').style.background = st.color;
+    document.getElementById('fStTxt').textContent = st.label;
   }
-  function openAppPicker() {
-    closePops();
-    editingAccId = null; pickerSelected.clear();
-    document.getElementById('pickerSearch').value = '';
-    document.getElementById('accName').value = '';
-    document.getElementById('accUser').value = '';
-    document.getElementById('accPw').value = '';
-    document.getElementById('accNote').value = '';
-    fillAccSelects(); updateFormSt(); renderPicker(); setAppStep(1);
-    document.getElementById('modalApp').classList.add('open');
+  function openAppSheet() {
+    closeMenu(); editingId = null; picked.clear();
+    document.getElementById('pickSearch').value = '';
+    document.getElementById('fName').value = ''; document.getElementById('fUser').value = '';
+    document.getElementById('fPw').value = ''; document.getElementById('fNote').value = '';
+    fillSelects(); updateSt(); renderPicker(); setStep(1);
+    document.getElementById('sheetApp').classList.add('open');
   }
-  function openEditAccount(acc) {
-    closePops();
-    editingAccId = acc.id;
-    fillAccSelects();
-    document.getElementById('accName').value = acc.name;
-    document.getElementById('accCat').value = acc.cat;
-    document.getElementById('accIdSel').value = acc.identityId;
-    document.getElementById('accUser').value = acc.user || '';
-    document.getElementById('accPw').value = acc.pw || '';
-    document.getElementById('accNote').value = acc.note || '';
-    updateFormSt(); setAppStep(2);
-    document.getElementById('modalApp').classList.add('open');
+  function openEditAcc(acc) {
+    closeMenu(); editingId = acc.id; fillSelects();
+    document.getElementById('fName').value = acc.name; document.getElementById('fCat').value = acc.cat;
+    document.getElementById('fId').value = acc.identityId; document.getElementById('fUser').value = acc.user || '';
+    document.getElementById('fPw').value = acc.pw || ''; document.getElementById('fNote').value = acc.note || '';
+    updateSt(); setStep(2); document.getElementById('sheetApp').classList.add('open');
   }
-  document.getElementById('menuNewApp').onclick = () => openAppPicker();
-  document.getElementById('pickerSearch').oninput = renderPicker;
-  document.getElementById('pickerCats').addEventListener('click', (e) => {
-    const c = e.target.closest('[data-pc]'); if (!c) return;
-    pickerCat = c.dataset.pc; renderPicker();
-  });
-  document.getElementById('pickerGrid').addEventListener('click', (e) => {
-    if (e.target.closest('#btnManualAdd')) { setAppStep(2); return; }
-    const t = e.target.closest('[data-pname]'); if (!t) return;
-    const n = t.dataset.pname;
-    pickerSelected.has(n) ? pickerSelected.delete(n) : pickerSelected.add(n);
+  document.getElementById('menuNewApp').onclick = () => openAppSheet();
+  document.getElementById('pickSearch').oninput = renderPicker;
+  document.getElementById('pickCats').addEventListener('click', e => { const c = e.target.closest('[data-pc]'); if (c) { pickCat = c.dataset.pc; renderPicker(); } });
+  document.getElementById('pickGrid').addEventListener('click', e => {
+    if (e.target.closest('#btnManual')) return setStep(2);
+    const t = e.target.closest('[data-pn]'); if (!t) return;
+    picked.has(t.dataset.pn) ? picked.delete(t.dataset.pn) : picked.add(t.dataset.pn);
     renderPicker();
-    document.getElementById('btnAppModalAction').textContent = pickerSelected.size > 1 ? `添加 (${pickerSelected.size})` : '下一步';
   });
-  document.getElementById('accPw').oninput = updateFormSt;
-  document.getElementById('btnGenInForm').onclick = () => {
-    const inp = document.getElementById('accPw'); inp.type = 'text';
-    inp.value = genPassword(16, { upper: true, lower: true, num: true, sym: true }); updateFormSt();
-  };
-  document.getElementById('btnAppModalAction').onclick = () => {
-    if (appStep === 1) {
-      if (!pickerSelected.size) { setAppStep(2); return; }
-      if (pickerSelected.size === 1) {
-        const only = [...pickerSelected][0];
-        const m = CATALOG.find(c => c.name === only);
-        document.getElementById('accName').value = only;
-        if (m) document.getElementById('accCat').value = m.cat;
-        setAppStep(2);
-        return;
-      }
-      if (!state.identities.length) return toast('请先添加一个身份卡');
-      const targetId = activeCardId || state.identities[0].id;
-      const idObj = state.identities.find(i => i.id === targetId);
-      pickerSelected.forEach(name => {
-        const m = CATALOG.find(c => c.name === name);
-        state.accounts.unshift({ id: uid('a'), name, cat: m?.cat || '工具', identityId: targetId, user: idObj?.addr || '', pw: '', note: '', color: m?.color || '#0B6BFF' });
-      });
-      save(); document.getElementById('modalApp').classList.remove('open');
-      renderWallet(); renderVault(); renderGraph();
-      toast(`已批量添加 ${pickerSelected.size} 个应用`);
-      return;
+  document.getElementById('btnPickNext').onclick = () => {
+    if (!picked.size) return setStep(2);
+    if (picked.size === 1) {
+      const only = [...picked][0], m = CATALOG.find(c => c.name === only);
+      document.getElementById('fName').value = only; if (m) document.getElementById('fCat').value = m.cat;
+      return setStep(2);
     }
-    const name = document.getElementById('accName').value.trim();
-    const identityId = document.getElementById('accIdSel').value;
-    if (!name) return toast('请输入网站或 App 名称');
-    if (!identityId) return toast('请先创建一个身份卡');
-    const payload = {
-      name, cat: document.getElementById('accCat').value, identityId,
-      user: document.getElementById('accUser').value.trim(),
-      pw: document.getElementById('accPw').value,
-      note: document.getElementById('accNote').value.trim(),
-      color: appMeta(name).color,
-    };
-    if (editingAccId) {
-      const idx = state.accounts.findIndex(a => a.id === editingAccId);
-      if (idx >= 0) state.accounts[idx] = { ...state.accounts[idx], ...payload };
-    } else state.accounts.unshift({ id: uid('a'), ...payload });
-    save(); document.getElementById('modalApp').classList.remove('open');
-    renderWallet(); renderVault(); renderGraph();
-    toast(editingAccId ? '已更新记录' : '已保存账号');
+    if (!state.identities.length) return snack('请先新建一张身份卡');
+    const tid = activeCardId || state.identities[0].id;
+    const idObj = state.identities.find(i => i.id === tid);
+    picked.forEach(n => {
+      const m = CATALOG.find(c => c.name === n);
+      state.accounts.unshift({ id: uid('a'), name: n, cat: m?.cat || '工具', identityId: tid, user: idObj?.addr || '', pw: '', note: '', color: m?.color || '#1B6EF3' });
+    });
+    save(); document.getElementById('sheetApp').classList.remove('open');
+    renderWallet(); renderVault(); renderGraph(); snack(`已批量添加 ${picked.size} 个应用`);
+  };
+  document.getElementById('fPw').oninput = updateSt;
+  document.getElementById('btnGenInline').onclick = () => {
+    const inp = document.getElementById('fPw'); inp.type = 'text';
+    inp.value = genPw(16, { upper: true, lower: true, num: true, sym: true }); updateSt();
+  };
+  document.getElementById('btnSaveAcc').onclick = () => {
+    const name = document.getElementById('fName').value.trim();
+    const identityId = document.getElementById('fId').value;
+    if (!name) return snack('请输入网站或 App 名称');
+    if (!identityId) return snack('请先创建身份卡');
+    const pl = { name, cat: document.getElementById('fCat').value, identityId, user: document.getElementById('fUser').value.trim(), pw: document.getElementById('fPw').value, note: document.getElementById('fNote').value.trim(), color: meta(name).color };
+    if (editingId) { const i = state.accounts.findIndex(a => a.id === editingId); if (i >= 0) state.accounts[i] = { ...state.accounts[i], ...pl }; }
+    else state.accounts.unshift({ id: uid('a'), ...pl });
+    save(); document.getElementById('sheetApp').classList.remove('open');
+    renderWallet(); renderVault(); renderGraph(); snack(editingId ? '已更新账号记录' : '已保存新账号');
   };
 
-  // ===== Password Generator =====
-  function genPassword(len, opts) {
-    let pool = '';
-    if (opts.upper) pool += 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-    if (opts.lower) pool += 'abcdefghjkmnpqrstuvwxyz';
-    if (opts.num) pool += '23456789';
-    if (opts.sym) pool += '!@#$%^&*-_=+?';
-    if (!pool) pool = 'abcdefghjkmnpqrstuvwxyz23456789';
-    const arr = new Uint32Array(len); crypto.getRandomValues(arr);
-    return Array.from(arr, n => pool[n % pool.length]).join('');
+  // Password Generator
+  function genPw(len, o) {
+    let p = '';
+    if (o.upper) p += 'ABCDEFGHJKLMNPQRSTUVWXYZ'; if (o.lower) p += 'abcdefghjkmnpqrstuvwxyz';
+    if (o.num) p += '23456789'; if (o.sym) p += '!@#$%^&*-_=+?';
+    if (!p) p = 'abcdefghjkmnpqrstuvwxyz23456789';
+    const a = new Uint32Array(len); crypto.getRandomValues(a);
+    return Array.from(a, n => p[n % p.length]).join('');
   }
   function refreshGen() {
     const l = Number(document.getElementById('genLen').value);
-    document.getElementById('genLenTxt').textContent = l + ' 位';
-    document.getElementById('genResult').textContent = genPassword(l, genOpts);
+    document.getElementById('genLenTxt').textContent = l;
+    document.getElementById('genOut').textContent = genPw(l, genOpts);
   }
-  document.getElementById('menuGen').onclick = () => { closePops(); refreshGen(); document.getElementById('modalGen').classList.add('open'); };
+  document.getElementById('setGen').onclick = () => { closeMenu(); refreshGen(); document.getElementById('sheetGen').classList.add('open'); };
+  document.getElementById('btnOpenGenBar').onclick = () => { refreshGen(); document.getElementById('sheetGen').classList.add('open'); };
   document.getElementById('genLen').oninput = refreshGen;
   document.getElementById('btnRegen').onclick = refreshGen;
-  document.getElementById('btnCopyGen').onclick = () => copy(document.getElementById('genResult').textContent, '生成的密码', true);
-  document.querySelectorAll('[data-gopt]').forEach(b => b.onclick = () => {
-    const k = b.dataset.gopt; genOpts[k] = !genOpts[k]; b.classList.toggle('selected', genOpts[k]); refreshGen();
-  });
+  document.getElementById('btnCopyGen').onclick = () => copy(document.getElementById('genOut').textContent, '生成的密码', true);
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { const k = b.dataset.g; genOpts[k] = !genOpts[k]; b.classList.toggle('selected', genOpts[k]); refreshGen(); });
 
-  // ===== More Menu Actions & AES-GCM Backup =====
-  document.getElementById('menuPrivacy').onclick = () => {
-    state.privacy = !state.privacy; save(); applyTheme(); renderWallet(); renderGraph(); closePops();
-    toast(state.privacy ? '已开启隐私打码' : '已关闭隐私打码');
-  };
-  document.getElementById('menuBackup').onclick = () => { closePops(); document.getElementById('modalBackup').classList.add('open'); };
-  document.getElementById('menuRestoreDemo').onclick = () => {
-    closePops(); const d = seedDemo(); state.identities = d.identities; state.accounts = d.accounts; activeCardId = d.identities[0].id;
-    save(); renderWallet(); renderVault(); renderGraph(); toast('已恢复示例数据');
-  };
-  document.getElementById('menuClear').onclick = () => {
-    closePops();
+  // Backup / AES-GCM
+  document.getElementById('setBackup').onclick = () => { closeMenu(); document.getElementById('sheetBackup').classList.add('open'); };
+  document.getElementById('setClear').onclick = () => {
+    closeMenu();
     confirmBox('清空全部数据？', '当前设备的身份卡、账号和密码记录将被清空。', () => {
       state.identities = []; state.accounts = []; activeCardId = null;
-      save(); renderWallet(); renderVault(); renderGraph(); toast('已清空全部数据');
+      save(); renderWallet(); renderVault(); renderGraph(); snack('已清空全部数据');
     });
   };
-
   const te = new TextEncoder(), td = new TextDecoder();
-  const toB64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
-  const frB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  async function dKey(pw, salt) {
+  const toB = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+  const frB = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function dk(pw, salt) {
     const km = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
   }
-  function dlJson(obj, name) {
-    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url);
+  function dl(obj, name) {
+    const u = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
   }
-  document.getElementById('menuExportPlain').onclick = () => {
-    closePops();
-    dlJson({ format: 'keyatlas-plain-v2', identities: state.identities, accounts: state.accounts.map(({ pw, ...r }) => r) }, 'keyatlas-structure.json');
-    toast('已导出不含密码的结构备份');
-  };
+  document.getElementById('btnPlainExport').onclick = () => { dl({ format: 'keyatlas-plain-v3', identities: state.identities, accounts: state.accounts.map(({ pw, ...r }) => r) }, 'keyatlas-structure.json'); snack('已导出不含密码的备份'); };
   document.getElementById('btnEncExport').onclick = async () => {
-    const pw = document.getElementById('inpPassphrase').value.trim();
-    if (pw.length < 4) return toast('请先输入至少 4 位的主密码');
+    const pw = document.getElementById('inpMaster').value.trim();
+    if (pw.length < 4) return snack('请先输入至少 4 位的主密码');
     const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-    const key = await dKey(pw, salt);
-    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(JSON.stringify({ identities: state.identities, accounts: state.accounts })));
-    dlJson({ format: 'keyatlas-enc-v2', alg: 'AES-GCM-256', salt: toB64(salt), iv: toB64(iv), data: toB64(ct) }, 'keyatlas-backup.enc.json');
-    toast('已导出 AES-GCM-256 加密备份');
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await dk(pw, salt), te.encode(JSON.stringify({ identities: state.identities, accounts: state.accounts })));
+    dl({ format: 'keyatlas-enc-v3', alg: 'AES-GCM-256', salt: toB(salt), iv: toB(iv), data: toB(ct) }, 'keyatlas-backup.enc.json');
+    snack('已导出 AES-GCM-256 加密备份');
   };
-  document.getElementById('btnEncImport').onclick = () => document.getElementById('inpImportJson').click();
-  document.getElementById('inpImportJson').onchange = async (e) => {
+  document.getElementById('btnImportBtn').onclick = () => document.getElementById('inpImport').click();
+  document.getElementById('inpImport').onchange = async e => {
     const f = e.target.files?.[0]; if (!f) return;
     try {
-      let data = JSON.parse(await f.text());
-      if (data.format === 'keyatlas-enc-v2') {
-        const pw = document.getElementById('inpPassphrase').value.trim();
-        if (!pw) return toast('请先输入解密主密码再导入');
-        const key = await dKey(pw, frB64(data.salt));
-        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: frB64(data.iv) }, key, frB64(data.data));
-        data = JSON.parse(td.decode(pt));
+      let d = JSON.parse(await f.text());
+      if (d.format === 'keyatlas-enc-v3' || d.format === 'keyatlas-enc-v2') {
+        const pw = document.getElementById('inpMaster').value.trim(); if (!pw) return snack('请先输入解密主密码');
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: frB(d.iv) }, await dk(pw, frB(d.salt)), frB(d.data));
+        d = JSON.parse(td.decode(pt));
       }
-      if (!Array.isArray(data.identities) || !Array.isArray(data.accounts)) return toast('文件格式不匹配');
-      state.identities = data.identities; state.accounts = data.accounts;
-      save(); renderWallet(); renderVault(); renderGraph();
-      document.getElementById('modalBackup').classList.remove('open');
-      toast(`导入成功：${data.identities.length} 张身份卡，${data.accounts.length} 个账号`);
-    } catch (err) { toast('解密或导入失败，请核对主密码'); }
+      if (!Array.isArray(d.identities) || !Array.isArray(d.accounts)) return snack('文件格式不匹配');
+      state.identities = d.identities; state.accounts = d.accounts;
+      save(); renderWallet(); renderVault(); renderGraph(); document.getElementById('sheetBackup').classList.remove('open');
+      snack(`导入成功：${state.identities.length} 张身份卡，${state.accounts.length} 个账号`);
+    } catch (err) { snack('解密或导入失败，请核对主密码'); }
     finally { e.target.value = ''; }
   };
 
-  // Boot
-  applyTheme();
-  renderWallet();
-  renderVault();
-  renderGraph();
+  // Init
+  applyTheme(); renderWallet(); renderVault(); renderGraph();
 })();
 </script>
 </body>
